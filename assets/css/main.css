@@ -4369,3 +4369,51 @@ section,
 .bch-header .navmenu li:last-child a {
   padding-right: 0;
 }
+
+/* Floating WhatsApp Button (Bottom-Right) */
+.bch-whatsapp-fab {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 996;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background-color: #25d366;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 27px;
+  box-shadow: 0 10px 26px rgba(23, 22, 20, 0.25);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+  text-decoration: none;
+}
+
+.bch-whatsapp-fab:hover {
+  background-color: #1fb858;
+  color: #ffffff;
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 14px 32px rgba(37, 211, 102, 0.38);
+}
+
+/* Nudge scroll-top cleanly above WhatsApp button so they never overlap */
+#scroll-top.scroll-top {
+  right: 27px;
+  bottom: 86px;
+}
+
+@media (max-width: 575px) {
+  .bch-whatsapp-fab {
+    right: 14px;
+    bottom: 14px;
+    width: 48px;
+    height: 48px;
+    font-size: 24px;
+  }
+
+  #scroll-top.scroll-top {
+    right: 18px;
+    bottom: 74px;
+  }
+}
