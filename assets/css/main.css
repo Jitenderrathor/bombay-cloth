@@ -3268,6 +3268,24 @@ section,
   color: #2b2926;
 }
 
+.bch-form-status.is-error {
+  border-left-color: #b42318;
+  background: #fef3f2;
+  color: #7a271a;
+}
+
+.bch-form-status.is-success {
+  border-left-color: #067647;
+  background: #ecfdf3;
+  color: #065f46;
+}
+
+.bch-form-status.is-sending {
+  border-left-color: #967244;
+  background: #f6f4ef;
+  color: #3f3d39;
+}
+
 /* Footer Refinements */
 .bch-footer {
   background-color: #141311;
@@ -3888,6 +3906,9 @@ section,
   overflow: hidden;
   border: 1px solid rgba(23, 23, 23, 0.1);
   background: #ffffff;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
   transition: transform 0.35s ease, box-shadow 0.35s ease;
 }
 
@@ -3898,6 +3919,7 @@ section,
 
 .bch-gallery-thumb {
   height: 220px;
+  flex-shrink: 0;
   position: relative;
   background-size: cover;
   background-position: center;
@@ -3910,6 +3932,7 @@ section,
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  flex: 1;
 }
 
 .bch-gallery-meta h3 {

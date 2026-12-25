@@ -3,8 +3,6 @@
 
   /**
    * EmailJS Configuration for Bombay Cloth House (BCH)
-   * Replace the three placeholder values below with your actual EmailJS IDs
-   * from https://dashboard.emailjs.com/
    */
   window.BCH_EMAILJS_CONFIG = {
     PUBLIC_KEY: "g2w1vt6UN1AH6QqGy",
@@ -21,36 +19,122 @@
     );
   }
 
+  function setStatus(el, text, type) {
+    el.classList.remove("is-error", "is-success", "is-sending");
+    if (type) el.classList.add("is-" + type);
+    el.style.display = "block";
+    el.textContent = text;
+  }
+
+  function markField(field, ok) {
+    if (!field) return;
+    field.classList.remove("is-valid", "is-invalid");
+    field.classList.add(ok ? "is-valid" : "is-invalid");
+  }
+
+  function validateQueryForm(form) {
+    var errors = [];
+    var firstInvalid = null;
+
+    var nameField = form.elements.name;
+    var emailField = form.elements.email;
+    var phoneField = form.elements.phone;
+    var messageField = form.elements.message;
+
+    // Name: required, min 2 characters, must contain at least one letter
+    var nameVal = nameField ? nameField.value.trim() : "";
+    var nameOk = nameVal.length >= 2 && /[a-zA-Z]/.test(nameVal);
+    markField(nameField, nameOk);
+    if (!nameOk) {
+      errors.push("Enter your full name (at least 2 characters).");
+      if (!firstInvalid) firstInvalid = nameField;
+    }
+
+    // Email: required, valid format
+    var emailVal = emailField ? emailField.value.trim() : "";
+    var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailVal);
+    markField(emailField, emailOk);
+    if (!emailOk) {
+      errors.push("Enter a valid email address.");
+      if (!firstInvalid) firstInvalid = emailField;
+    }
+
+    // Phone: optional, but if provided must contain 10-15 digits
+    var phoneVal = phoneField ? phoneField.value.trim() : "";
+    if (phoneVal.length > 0) {
+      var cleanedPhone = phoneVal.replace(/[\s\-().]/g, "");
+      var phoneOk = /^\+?\d{10,15}$/.test(cleanedPhone);
+      markField(phoneField, phoneOk);
+      if (!phoneOk) {
+        errors.push("Enter a valid phone number (10 to 15 digits).");
+        if (!firstInvalid) firstInvalid = phoneField;
+      }
+    } else if (phoneField) {
+      phoneField.classList.remove("is-valid", "is-invalid");
+    }
+
+    // Message: required, min 10 characters
+    var msgVal = messageField ? messageField.value.trim() : "";
+    var msgOk = msgVal.length >= 10;
+    markField(messageField, msgOk);
+    if (!msgOk) {
+      errors.push("Enter your enquiry message (at least 10 characters).");
+      if (!firstInvalid) firstInvalid = messageField;
+    }
+
+    return {
+      valid: errors.length === 0,
+      errors: errors,
+      firstInvalid: firstInvalid
+    };
+  }
+
   /**
-   * Shared submit handler for both the Contact Us form and the Send Query popup.
-   * Sends these exact template variables to EmailJS:
-   *   name, company, email, phone, product, message, source_page
+   * Shared strict validation & EmailJS submit handler for both
+   * the Contact Us form and the Send Query popup.
    */
   window.bchAttachQueryForm = function (form, statusEl, sourcePage) {
     if (!form || !statusEl) return;
 
+    var isSending = false;
+
+    // Clear invalid highlight immediately when user corrects a field
+    ["input", "change"].forEach(function (evt) {
+      form.addEventListener(evt, function (e) {
+        if (e.target && e.target.classList && e.target.classList.contains("is-invalid")) {
+          e.target.classList.remove("is-invalid");
+        }
+      });
+    });
+
     form.addEventListener("submit", function (e) {
       e.preventDefault();
+      if (isSending) return;
 
-      if (!form.checkValidity()) {
-        form.classList.add("was-validated");
-        statusEl.style.display = "block";
-        statusEl.textContent = "Please fill in your name, a valid email address, and your enquiry message.";
+      var result = validateQueryForm(form);
+      if (!result.valid) {
+        setStatus(statusEl, "Please fix the following: " + result.errors.join(" "), "error");
+        if (result.firstInvalid && typeof result.firstInvalid.focus === "function") {
+          result.firstInvalid.focus();
+        }
         return;
       }
 
       var cfg = window.BCH_EMAILJS_CONFIG;
       if (!isConfigured(cfg) || typeof emailjs === "undefined") {
-        statusEl.style.display = "block";
-        statusEl.textContent = "EmailJS is ready to connect — add your PUBLIC_KEY, SERVICE_ID, and TEMPLATE_ID in assets/js/bch-email.js to enable live submissions.";
+        setStatus(statusEl, "Email service is not loaded right now. Please refresh or call +91-9999427788.", "error");
         return;
       }
 
+      isSending = true;
       var submitBtn = form.querySelector('button[type="submit"]');
-      if (submitBtn) submitBtn.disabled = true;
+      var originalBtnHtml = submitBtn ? submitBtn.innerHTML : "";
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span>Sending...</span>';
+      }
 
-      statusEl.style.display = "block";
-      statusEl.textContent = "Sending your enquiry...";
+      setStatus(statusEl, "Sending your enquiry...", "sending");
 
       var rawMessage = (form.elements.message && form.elements.message.value.trim()) || "";
       var quantity = (form.elements.quantity && form.elements.quantity.value.trim()) || "";
@@ -59,9 +143,9 @@
         : rawMessage;
 
       var templateParams = {
-        name: (form.elements.name && form.elements.name.value.trim()) || "",
+        name: form.elements.name.value.trim(),
         company: (form.elements.company && form.elements.company.value.trim()) || "Not provided",
-        email: (form.elements.email && form.elements.email.value.trim()) || "",
+        email: form.elements.email.value.trim(),
         phone: (form.elements.phone && form.elements.phone.value.trim()) || "Not provided",
         product: (form.elements.product && form.elements.product.value) || "General Enquiry",
         message: fullMessage,
@@ -72,18 +156,22 @@
       emailjs
         .send(cfg.SERVICE_ID, cfg.TEMPLATE_ID, templateParams)
         .then(function () {
-          statusEl.style.display = "block";
-          statusEl.textContent = "Thank you! Your enquiry has been sent to Bombay Cloth House.";
+          setStatus(statusEl, "Thank you! Your enquiry has been sent to Bombay Cloth House.", "success");
           form.reset();
-          form.classList.remove("was-validated");
+          form.querySelectorAll(".is-valid, .is-invalid").forEach(function (el) {
+            el.classList.remove("is-valid", "is-invalid");
+          });
         })
         .catch(function (err) {
           console.error("EmailJS error:", err);
-          statusEl.style.display = "block";
-          statusEl.textContent = "Sorry, something went wrong while sending your enquiry. Please try again.";
+          setStatus(statusEl, "Could not send your enquiry right now. Please try again or call +91-9999427788.", "error");
         })
         .finally(function () {
-          if (submitBtn) submitBtn.disabled = false;
+          isSending = false;
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalBtnHtml;
+          }
         });
     });
   };
