@@ -4511,15 +4511,15 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Softer breathable vertical rhythm */
+/* Tighter, cleaner vertical rhythm across all sections */
 section,
 .section {
-  padding: 72px 0;
+  padding: 52px 0;
 }
 
 section.light-background,
 .section.light-background {
-  background-color: var(--bch-wash);
+  background-color: #f6f2ea;
 }
 
 /* Frosted modern sticky header */
@@ -4676,28 +4676,32 @@ section.light-background,
   background: linear-gradient(95deg, rgba(20, 17, 14, 0.86) 0%, rgba(20, 17, 14, 0.62) 48%, rgba(20, 17, 14, 0.18) 100%);
 }
 
-/* Refined Brand Highlights Strip */
+/* Distinct dark espresso Brand Highlights Strip (anchors hero cleanly) */
 .bch-highlights-strip {
-  background: var(--bch-wash);
-  border-bottom: 1px solid var(--bch-line);
+  background: linear-gradient(135deg, #1b1815 0%, #26211b 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .bch-highlight-tile {
-  padding: 20px 14px;
-  border-right: 1px solid rgba(28, 25, 23, 0.06);
+  padding: 18px 14px;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.bch-highlight-tile:last-child {
+  border-right: 0;
 }
 
 .bch-highlight-title {
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   font-weight: 700;
-  color: var(--bch-ink);
+  color: #ffffff;
   letter-spacing: 0.02em;
 }
 
 .bch-highlight-sub {
-  font-size: 0.72rem;
-  color: var(--bch-brass);
-  letter-spacing: 0.08em;
+  font-size: 0.7rem;
+  color: #dfbf8f;
+  letter-spacing: 0.09em;
   margin-bottom: 0;
 }
 
@@ -4890,11 +4894,24 @@ section.light-background,
 }
 
 .bch-cta-band {
-  padding: 78px 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 58px 0;
+  border-top: 0;
   background:
-    radial-gradient(circle at 50% 0%, rgba(198, 155, 92, 0.16) 0%, transparent 55%),
-    linear-gradient(180deg, #161310 0%, #1d1915 100%);
+    radial-gradient(circle at 85% 20%, rgba(255, 255, 255, 0.12) 0%, transparent 45%),
+    linear-gradient(135deg, #8b683b 0%, #6d502b 100%);
+}
+
+.bch-cta-band .bch-eyebrow-light {
+  color: #f6e7cb;
+}
+
+.bch-cta-band .bch-eyebrow-light::before {
+  background-color: #f6e7cb;
+}
+
+.bch-cta-band p {
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0 auto 24px;
 }
 
 .bch-pillar {
@@ -4967,18 +4984,18 @@ section.light-background,
 @media (max-width: 767px) {
   section,
   .section {
-    padding: 50px 0;
+    padding: 38px 0;
   }
 
   .bch-cat-content {
-    padding: 24px 22px;
+    padding: 22px 20px;
   }
 
   .bch-range-card {
-    padding: 20px;
+    padding: 18px 20px;
   }
 
   .bch-cta-band {
-    padding: 58px 0;
+    padding: 46px 0;
   }
 }
