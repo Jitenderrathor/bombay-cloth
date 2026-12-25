@@ -4488,19 +4488,19 @@ section,
    ========================================================================== */
 
 :root {
-  --bch-ink: #1c1917;
-  --bch-muted: #57534e;
-  --bch-brass: #967244;
-  --bch-brass-light: #c8a26a;
-  --bch-brass-dark: #7a5b33;
+  --bch-ink: #24221f;
+  --bch-muted: #5f5b55;
+  --bch-brass: #8a7355;
+  --bch-brass-light: #bfa888;
+  --bch-brass-dark: #6f5b42;
   --bch-canvas: #ffffff;
-  --bch-wash: #f9f7f3;
-  --bch-line: rgba(28, 25, 23, 0.07);
-  --bch-shadow-sm: 0 4px 20px rgba(28, 25, 23, 0.04);
-  --bch-shadow-md: 0 12px 34px rgba(28, 25, 23, 0.075);
-  --bch-shadow-lg: 0 22px 48px rgba(28, 25, 23, 0.11);
-  --bch-radius-card: 16px;
-  --bch-radius-media: 14px;
+  --bch-wash: #f8f6f2;
+  --bch-line: rgba(36, 34, 31, 0.07);
+  --bch-shadow-sm: 0 3px 16px rgba(36, 34, 31, 0.035);
+  --bch-shadow-md: 0 10px 28px rgba(36, 34, 31, 0.06);
+  --bch-shadow-lg: 0 18px 40px rgba(36, 34, 31, 0.09);
+  --bch-radius-card: 14px;
+  --bch-radius-media: 12px;
   --bch-radius-input: 10px;
 }
 
@@ -4519,7 +4519,7 @@ section,
 
 section.light-background,
 .section.light-background {
-  background-color: #f6f2ea;
+  background-color: #f8f6f2;
 }
 
 /* Frosted modern sticky header */
@@ -4676,15 +4676,15 @@ section.light-background,
   background: linear-gradient(95deg, rgba(20, 17, 14, 0.86) 0%, rgba(20, 17, 14, 0.62) 48%, rgba(20, 17, 14, 0.18) 100%);
 }
 
-/* Distinct dark espresso Brand Highlights Strip (anchors hero cleanly) */
+/* Calm, muted charcoal Brand Highlights Strip */
 .bch-highlights-strip {
-  background: linear-gradient(135deg, #1b1815 0%, #26211b 100%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: #2c2a27;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .bch-highlight-tile {
   padding: 18px 14px;
-  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  border-right: 1px solid rgba(255, 255, 255, 0.07);
 }
 
 .bch-highlight-tile:last-child {
@@ -4692,16 +4692,16 @@ section.light-background,
 }
 
 .bch-highlight-title {
-  font-size: 0.86rem;
-  font-weight: 700;
-  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #f5f3ef;
   letter-spacing: 0.02em;
 }
 
 .bch-highlight-sub {
   font-size: 0.7rem;
-  color: #dfbf8f;
-  letter-spacing: 0.09em;
+  color: #c8b69b;
+  letter-spacing: 0.08em;
   margin-bottom: 0;
 }
 
@@ -4867,51 +4867,76 @@ section.light-background,
   color: var(--bch-ink);
 }
 
-/* Soft modern dark bands with warm espresso gradient & subtle glass tiles */
+/* Soft, soothing muted charcoal dark bands */
 .bch-dark-band,
-.bch-cta-band,
 .bch-page-hero.bch-dark-band {
-  background:
-    radial-gradient(circle at 82% 20%, rgba(198, 155, 92, 0.14) 0%, transparent 48%),
-    linear-gradient(135deg, #1b1815 0%, #27211b 100%);
-  color: #ffffff;
+  background: linear-gradient(160deg, #2b2926 0%, #34312d 100%);
+  color: #f5f3ef;
 }
 
-/* Ensure light headings & copy stay crisp on all dark bands */
+/* Ensure crisp readable headings & copy on dark bands */
 .bch-dark-band .bch-section-heading,
 .bch-dark-band h1,
 .bch-dark-band h2,
 .bch-dark-band h3,
-.bch-page-hero.bch-dark-band h1,
-.bch-cta-band h2 {
-  color: #ffffff;
+.bch-page-hero.bch-dark-band h1 {
+  color: #f7f5f1;
 }
 
 .bch-dark-band .bch-section-sub,
-.bch-page-hero.bch-dark-band p,
-.bch-cta-band p {
-  color: rgba(255, 255, 255, 0.78);
+.bch-page-hero.bch-dark-band p {
+  color: rgba(245, 243, 239, 0.76);
 }
 
+/* Calm, minimalist warm stone CTA band (no loud brass gradient) */
 .bch-cta-band {
   padding: 58px 0;
-  border-top: 0;
-  background:
-    radial-gradient(circle at 85% 20%, rgba(255, 255, 255, 0.12) 0%, transparent 45%),
-    linear-gradient(135deg, #8b683b 0%, #6d502b 100%);
+  border-top: 1px solid rgba(36, 34, 31, 0.06);
+  background: #ede9e1;
+  color: #24221f;
+}
+
+.bch-cta-band h2 {
+  color: #24221f;
+}
+
+.bch-cta-band p {
+  color: #57524a;
+  margin: 0 auto 24px;
 }
 
 .bch-cta-band .bch-eyebrow-light {
-  color: #f6e7cb;
+  color: #8a7355;
 }
 
 .bch-cta-band .bch-eyebrow-light::before {
-  background-color: #f6e7cb;
+  background-color: #8a7355;
 }
 
-.bch-cta-band p {
-  color: rgba(255, 255, 255, 0.9);
-  margin: 0 auto 24px;
+.bch-cta-band .bch-btn-white {
+  background-color: #2c2a27;
+  border-color: #2c2a27;
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(36, 34, 31, 0.14);
+}
+
+.bch-cta-band .bch-btn-white:hover {
+  background-color: #8a7355;
+  border-color: #8a7355;
+  color: #ffffff;
+}
+
+.bch-cta-band .bch-btn-outline-light {
+  background-color: transparent;
+  backdrop-filter: none;
+  border-color: rgba(36, 34, 31, 0.25);
+  color: #24221f;
+}
+
+.bch-cta-band .bch-btn-outline-light:hover {
+  background-color: #24221f;
+  border-color: #24221f;
+  color: #ffffff;
 }
 
 .bch-pillar {
