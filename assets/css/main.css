@@ -17,40 +17,40 @@
   --nav-font: "Montserrat", "Inter", sans-serif;
 }
 
-/* Global Colors - Bombay Cloth House (BCH) Monochrome Industrial Heritage Palette */
+/* Global Colors - Bombay Cloth House (BCH) Warm Heritage Palette */
 :root { 
   --background-color: #ffffff;
-  --default-color: #3f3f3f;
-  --heading-color: #171717;
-  --accent-color: #171717;
-  --warm-ivory: #edebe6;
-  --steel-grey: #777777;
+  --default-color: #3f3d39;
+  --heading-color: #161614;
+  --accent-color: #967244;
+  --warm-ivory: #f6f4ef;
+  --steel-grey: #6b665d;
   --surface-color: #ffffff;
   --contrast-color: #ffffff;
 }
 
 /* Nav Menu Colors */
 :root {
-  --nav-color: #171717;
-  --nav-hover-color: #777777;
+  --nav-color: #2b2926;
+  --nav-hover-color: #967244;
   --nav-mobile-background-color: #ffffff;
   --nav-dropdown-background-color: #ffffff;
-  --nav-dropdown-color: #171717;
-  --nav-dropdown-hover-color: #777777;
+  --nav-dropdown-color: #2b2926;
+  --nav-dropdown-hover-color: #967244;
 }
 
 /* Color Presets */
 
 .light-background {
-  --background-color: #edebe6;
+  --background-color: #f6f4ef;
   --surface-color: #ffffff;
 }
 
 .dark-background {
-  --background-color: #171717;
-  --default-color: #e6e4df;
+  --background-color: #171614;
+  --default-color: #e7e3dc;
   --heading-color: #ffffff;
-  --surface-color: #212121;
+  --surface-color: #22201d;
   --contrast-color: #ffffff;
 }
 
@@ -3593,12 +3593,11 @@ section,
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(108deg, rgba(17, 17, 17, 0.92) 0%, rgba(23, 23, 23, 0.80) 56%, rgba(23, 23, 23, 0.62) 100%);
+  background: linear-gradient(104deg, rgba(20, 19, 17, 0.88) 0%, rgba(20, 19, 17, 0.66) 52%, rgba(20, 19, 17, 0.28) 100%);
 }
 
 .bch-slide-1 {
-  background-image: url("../img/bch/hero-slide-1-heritage.jpg");
-  filter: grayscale(100%) contrast(1.04);
+  background-image: url("../img/bch/hero-slide-1-rolls.jpg");
 }
 
 .bch-slide-bg {
@@ -3610,20 +3609,15 @@ section,
 }
 
 .bch-slide-bg.is-heritage {
-  background-image: url("../img/bch/hero-slide-1-heritage.jpg");
-  filter: grayscale(100%) contrast(1.06) brightness(0.75);
+  background-image: url("../img/bch/hero-slide-1-rolls.jpg");
 }
 
 .bch-slide-bg.is-layers {
-  background-image:
-    repeating-linear-gradient(135deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 10px),
-    url("../img/bch/linen-texture.jpg");
-  filter: grayscale(100%) brightness(0.45) contrast(1.15);
+  background-image: url("../img/bch/hero-slide-2-swatches.jpg");
 }
 
 .bch-slide-bg.is-footwear {
-  background-image: url("../img/bch/shoe-workshop.jpg");
-  filter: grayscale(100%) contrast(1.1) brightness(0.62);
+  background-image: url("../img/bch/hero-slide-3-stitching.jpg");
 }
 
 .bch-slide-badge {
@@ -3633,7 +3627,7 @@ section,
   font-weight: 600;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: #edebe6;
+  color: #d6b687;
   border: 1px solid rgba(237, 235, 230, 0.4);
   padding: 6px 14px;
   margin-bottom: 22px;
@@ -3745,14 +3739,14 @@ section,
 
 /* Override button accent tone to crisp monochrome charcoal */
 .bch-btn-primary {
-  background-color: #171717;
-  border-color: #171717;
+  background-color: #967244;
+  border-color: #967244;
   color: #ffffff;
 }
 
 .bch-btn-primary:hover {
-  background-color: #3a3a3a;
-  border-color: #3a3a3a;
+  background-color: #7e5f36;
+  border-color: #7e5f36;
   color: #ffffff;
 }
 
@@ -3765,28 +3759,82 @@ section,
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  padding: 15px 28px;
-  border-radius: 2px;
+  padding: 14px 28px;
+  border-radius: 4px;
   background-color: #ffffff;
-  color: #171717;
+  color: #171614;
   border: 1px solid #ffffff;
   transition: all 0.3s ease;
   text-decoration: none;
 }
 
 .bch-btn-white:hover {
-  background-color: #edebe6;
-  border-color: #edebe6;
-  color: #171717;
+  background-color: #d6b687;
+  border-color: #d6b687;
+  color: #171614;
   transform: translateY(-1px);
 }
 
 .bch-eyebrow-light {
-  color: #edebe6;
+  color: #d6b687;
 }
 
 .bch-eyebrow-light::before {
-  background-color: #edebe6;
+  background-color: #d6b687;
+}
+
+/* Centered Frosted-Glass Hero Slide Card (matches screenshots) */
+.bch-slide-glass {
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 46px 42px;
+  background: rgba(18, 17, 15, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 10px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+.bch-slide-glass .bch-slide-badge {
+  color: #d6b687;
+  border-color: rgba(214, 182, 135, 0.45);
+  background: rgba(23, 22, 20, 0.45);
+}
+
+.bch-slide-glass .bch-slide-title {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.bch-slide-glass .bch-slide-subtitle {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 560px;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 28px;
+}
+
+.bch-highlights-strip {
+  background-color: #f6f4ef;
+  border-bottom: 1px solid rgba(23, 22, 20, 0.08);
+  padding: 36px 0;
+}
+
+.bch-highlight-title {
+  color: #161614;
+}
+
+.bch-highlight-sub {
+  color: #967244;
+  font-weight: 600;
+}
+
+@media (max-width: 575px) {
+  .bch-slide-glass {
+    padding: 30px 20px;
+  }
 }
 
 /* Filterable Product Gallery (9 Items) */
@@ -3814,9 +3862,9 @@ section,
 
 .bch-filter-btn:hover,
 .bch-filter-btn.is-active {
-  background: #171717;
+  background: #967244;
   color: #ffffff;
-  border-color: #171717;
+  border-color: #967244;
 }
 
 .bch-gallery-card {
@@ -3918,11 +3966,9 @@ section,
 }
 .gal-photo-shoe {
   background-image: url("../img/bch/shoe-workshop.jpg");
-  filter: grayscale(100%) contrast(1.06);
 }
 .gal-photo-linen {
   background-image: url("../img/bch/hero-slide-1-heritage.jpg");
-  filter: grayscale(100%) contrast(1.04);
 }
 
 /* Industries We Serve Cards */
@@ -4099,19 +4145,60 @@ section,
 .bch-eyebrow,
 .bch-pillar i,
 .bch-contact-icon {
-  color: #171717;
+  color: #967244;
 }
 
 .bch-footer h4 {
-  color: #edebe6;
+  color: #d6b687;
 }
 
 .bch-pillar i {
-  color: #edebe6;
+  color: #d6b687;
 }
 
 .bch-eyebrow-light {
-  color: #edebe6;
+  color: #d6b687;
+}
+
+.bch-cat-tag {
+  background: #967244;
+}
+
+.bch-sub-list li {
+  background: #f6f4ef;
+}
+
+.bch-industry-icon {
+  background: #f6f4ef;
+  color: #967244;
+  border-color: rgba(150, 114, 68, 0.35);
+}
+
+.bch-industry-card:hover {
+  border-color: rgba(150, 114, 68, 0.6);
+}
+
+.bch-hero-carousel .carousel-indicators button.active {
+  background-color: #d6b687;
+}
+
+.bch-highlights-strip {
+  background-color: #f6f4ef;
+}
+
+.bch-slide-bg.is-heritage {
+  background-image: url("../img/bch/hero-slide-1-rolls.jpg");
+  background-position: center;
+}
+
+.bch-slide-bg.is-layers {
+  background-image: url("../img/bch/hero-slide-2-swatches.jpg");
+  background-position: center;
+}
+
+.bch-slide-bg.is-footwear {
+  background-image: url("../img/bch/hero-slide-3-stitching.jpg");
+  background-position: center;
 }
 
 @media (max-width: 767px) {
