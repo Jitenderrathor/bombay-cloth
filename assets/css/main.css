@@ -4873,8 +4873,28 @@ section.light-background,
   color: #ffffff;
 }
 
+/* Ensure light headings & copy stay crisp on all dark bands */
+.bch-dark-band .bch-section-heading,
+.bch-dark-band h1,
+.bch-dark-band h2,
+.bch-dark-band h3,
+.bch-page-hero.bch-dark-band h1,
+.bch-cta-band h2 {
+  color: #ffffff;
+}
+
+.bch-dark-band .bch-section-sub,
+.bch-page-hero.bch-dark-band p,
+.bch-cta-band p {
+  color: rgba(255, 255, 255, 0.78);
+}
+
 .bch-cta-band {
   padding: 78px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(198, 155, 92, 0.16) 0%, transparent 55%),
+    linear-gradient(180deg, #161310 0%, #1d1915 100%);
 }
 
 .bch-pillar {
