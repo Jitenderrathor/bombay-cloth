@@ -27,7 +27,7 @@
   <link href="assets/vendor/aos/aos.css" rel="stylesheet">
 
   <!-- Main CSS File -->
-  <link href="assets/css/main.css?v=8" rel="stylesheet">
+  <link href="assets/css/main.css?v=9" rel="stylesheet">
 </head>
 
 <body class="index-page">
@@ -194,7 +194,7 @@
             </h2>
           </div>
           <a href="products.html" class="bch-exp-link text-decoration-none">
-            <span>View Full Catalogue</span>
+            <span>Explore Our Products</span>
             <i class="bi bi-arrow-right"></i>
           </a>
         </div>
@@ -231,7 +231,8 @@
                 <span class="bch-range-arrow"><i class="bi bi-arrow-up-right"></i></span>
               </div>
               <p class="mb-0" style="font-size: 0.9rem; line-height: 1.65; color: #57534e;">
-                Low melt EVA interlinings, self-adhesive glue, water-repellent treated and non-woven fabrics &amp; fillers.
+                Low melt EVA interlinings, self-adhesive glue, water-repellent treated and non-woven fabrics &amp;
+                fillers.
               </p>
             </a>
           </div>
@@ -385,142 +386,129 @@
       </div>
     </section><!-- /Our Product Expertise -->
 
-    <!-- Filterable Product Gallery (9 Items) -->
-    <!-- <section id="collection" class="section">
+    <!-- Compact Hover-Reveal Product Collection (All 9 Real Photos from Downloads/pics + View All) -->
+    <section id="collection" class="section light-background" style="padding: 46px 0;">
       <div class="container">
 
-        <div class="row align-items-end mb-4" data-aos="fade-up">
-          <div class="col-lg-8">
-            <div class="bch-eyebrow">Explore Our Collection</div>
-            <h2 class="bch-section-heading mb-2">Quality in Every Thread. Performance in Every Layer.</h2>
+        <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4" data-aos="fade-up">
+          <div>
+            <div class="bch-eyebrow mb-1">Explore Our Collection</div>
+            <h2 class="bch-section-heading mb-0" style="font-size: clamp(1.35rem, 2.2vw, 1.75rem);">
+              Quality in Every Thread. Performance in Every Layer.
+            </h2>
+          </div>
+
+          <div class="bch-filter-bar" data-bch-filter-bar="#bchCollectionGrid" role="group"
+            aria-label="Filter product collection">
+            <button type="button" class="bch-filter-btn is-active" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="bch-filter-btn" data-filter="linings" aria-pressed="false">Shoe Lining</button>
+            <button type="button" class="bch-filter-btn" data-filter="upper" aria-pressed="false">Upper Fabrics</button>
           </div>
         </div>
 
-        <div class="bch-filter-bar" data-bch-filter-bar="#bchCollectionGrid" role="group" aria-label="Filter product collection">
-          <button type="button" class="bch-filter-btn is-active" data-filter="all" aria-pressed="true">All</button>
-          <button type="button" class="bch-filter-btn" data-filter="linings" aria-pressed="false">Shoe Lining Fabrics</button>
-          <button type="button" class="bch-filter-btn" data-filter="upper" aria-pressed="false">Upper Fabrics</button>
-          <button type="button" class="bch-filter-btn" data-filter="interlinings" aria-pressed="false">Interlinings &amp; Reinforcement</button>
-        </div>
+        <div class="row row-cols-2 row-cols-sm-3 row-cols-lg-5 g-3" id="bchCollectionGrid">
 
-        <div class="row g-4" id="bchCollectionGrid">
-
-          <div class="col-lg-4 col-md-6 bch-gallery-item" data-category="linings">
-            <article class="bch-gallery-card h-100">
-              <div class="bch-gallery-thumb" style="background-image: url('assets/img/bch/gal-cotton.jpg');"></div>
-              <div class="bch-gallery-meta">
-                <div>
-                  <h3>Cotton Linings</h3>
-                  <span class="bch-gallery-cat">Shoe Lining Fabrics</span>
-                </div>
+          <div class="col bch-gallery-item" data-category="linings">
+            <a href="shoe-lining-fabrics.html" class="bch-swatch-tile">
+              <div class="bch-swatch-bg" style="background-image: url('assets/img/bch/prod-cotton-linings.jpg');"></div>
+              <div class="bch-swatch-overlay">
+                <h3 class="bch-swatch-title">Cotton Linings</h3>
+                <span class="bch-swatch-cat">Shoe Lining &rarr;</span>
               </div>
-            </article>
+            </a>
           </div>
 
-          <div class="col-lg-4 col-md-6 bch-gallery-item" data-category="linings">
-            <article class="bch-gallery-card h-100">
-              <div class="bch-gallery-thumb" style="background-image: url('assets/img/bch/gal-poly.jpg');"></div>
-              <div class="bch-gallery-meta">
-                <div>
-                  <h3>Microfiber Suede &amp; Poly Linings</h3>
-                  <span class="bch-gallery-cat">Shoe Lining Fabrics</span>
-                </div>
+          <div class="col bch-gallery-item" data-category="linings">
+            <a href="shoe-lining-fabrics.html" class="bch-swatch-tile">
+              <div class="bch-swatch-bg" style="background-image: url('assets/img/bch/prod-microfiber-suede.jpg');"></div>
+              <div class="bch-swatch-overlay">
+                <h3 class="bch-swatch-title">Microfiber Suede</h3>
+                <span class="bch-swatch-cat">Shoe Lining &rarr;</span>
               </div>
-            </article>
+            </a>
           </div>
 
-          <div class="col-lg-4 col-md-6 bch-gallery-item" data-category="upper">
-            <article class="bch-gallery-card h-100">
-              <div class="bch-gallery-thumb" style="background-image: url('assets/img/bch/gal-mesh.jpg');"></div>
-              <div class="bch-gallery-meta">
-                <div>
-                  <h3>Spacer Mesh &amp; Knitted Uppers</h3>
-                  <span class="bch-gallery-cat">Upper Fabrics</span>
-                </div>
+          <div class="col bch-gallery-item" data-category="linings">
+            <a href="shoe-lining-fabrics.html" class="bch-swatch-tile">
+              <div class="bch-swatch-bg" style="background-image: url('assets/img/bch/prod-breathable-mesh.jpg');"></div>
+              <div class="bch-swatch-overlay">
+                <h3 class="bch-swatch-title">Breathable Mesh</h3>
+                <span class="bch-swatch-cat">Shoe Lining &rarr;</span>
               </div>
-            </article>
+            </a>
           </div>
 
-          <div class="col-lg-4 col-md-6 bch-gallery-item" data-category="linings">
-            <article class="bch-gallery-card h-100">
-              <div class="bch-gallery-thumb gal-printed"></div>
-              <div class="bch-gallery-meta">
-                <div>
-                  <h3>Woolen Checks &amp; Twill Linings</h3>
-                  <span class="bch-gallery-cat">Shoe Lining Fabrics</span>
-                </div>
+          <div class="col bch-gallery-item" data-category="linings">
+            <a href="shoe-lining-fabrics.html" class="bch-swatch-tile">
+              <div class="bch-swatch-bg" style="background-image: url('assets/img/bch/prod-fleece-fur.jpg');"></div>
+              <div class="bch-swatch-overlay">
+                <h3 class="bch-swatch-title">Fleece &amp; Artificial Fur</h3>
+                <span class="bch-swatch-cat">Shoe Lining &rarr;</span>
               </div>
-            </article>
+            </a>
           </div>
 
-          <div class="col-lg-4 col-md-6 bch-gallery-item" data-category="upper">
-            <article class="bch-gallery-card h-100">
-              <div class="bch-gallery-thumb gal-denim"></div>
-              <div class="bch-gallery-meta">
-                <div>
-                  <h3>Washed Denims</h3>
-                  <span class="bch-gallery-cat">Upper Fabrics</span>
-                </div>
+          <div class="col bch-gallery-item" data-category="linings">
+            <a href="shoe-lining-fabrics.html" class="bch-swatch-tile">
+              <div class="bch-swatch-bg" style="background-image: url('assets/img/bch/prod-woollen-checks.jpg');"></div>
+              <div class="bch-swatch-overlay">
+                <h3 class="bch-swatch-title">Woollen Checks &amp; Twill</h3>
+                <span class="bch-swatch-cat">Shoe Lining &rarr;</span>
               </div>
-            </article>
+            </a>
           </div>
 
-          <div class="col-lg-4 col-md-6 bch-gallery-item" data-category="interlinings">
-            <article class="bch-gallery-card h-100">
-              <div class="bch-gallery-thumb gal-coated-rich"></div>
-              <div class="bch-gallery-meta">
-                <div>
-                  <h3>Low Melt EVA &amp; Coated Interlinings</h3>
-                  <span class="bch-gallery-cat">Interlinings &amp; Reinforcement</span>
-                </div>
+          <div class="col bch-gallery-item" data-category="upper">
+            <a href="upper-fabrics.html" class="bch-swatch-tile">
+              <div class="bch-swatch-bg" style="background-image: url('assets/img/bch/prod-durable-canvas.jpg');"></div>
+              <div class="bch-swatch-overlay">
+                <h3 class="bch-swatch-title">Durable Canvas</h3>
+                <span class="bch-swatch-cat">Upper Fabrics &rarr;</span>
               </div>
-            </article>
+            </a>
           </div>
 
-          <div class="col-lg-4 col-md-6 bch-gallery-item" data-category="interlinings">
-            <article class="bch-gallery-card h-100">
-              <div class="bch-gallery-thumb gal-nonwoven-rich"></div>
-              <div class="bch-gallery-meta">
-                <div>
-                  <h3>Non-Woven Fabrics &amp; Fillers</h3>
-                  <span class="bch-gallery-cat">Interlinings &amp; Reinforcement</span>
-                </div>
+          <div class="col bch-gallery-item" data-category="upper">
+            <a href="upper-fabrics.html" class="bch-swatch-tile">
+              <div class="bch-swatch-bg" style="background-image: url('assets/img/bch/prod-washed-denim.jpg');"></div>
+              <div class="bch-swatch-overlay">
+                <h3 class="bch-swatch-title">Washed Denim</h3>
+                <span class="bch-swatch-cat">Upper Fabrics &rarr;</span>
               </div>
-            </article>
+            </a>
           </div>
 
-          <div class="col-lg-4 col-md-6 bch-gallery-item" data-category="upper">
-            <article class="bch-gallery-card h-100">
-              <div class="bch-gallery-thumb" style="background-image: url('assets/img/bch/hero-slide-1-heritage.jpg');"></div>
-              <div class="bch-gallery-meta">
-                <div>
-                  <h3>Durable Canvas Fabric</h3>
-                  <span class="bch-gallery-cat">Upper Fabrics</span>
-                </div>
+          <div class="col bch-gallery-item" data-category="upper">
+            <a href="upper-fabrics.html" class="bch-swatch-tile">
+              <div class="bch-swatch-bg" style="background-image: url('assets/img/bch/prod-spacer-mesh.jpg');"></div>
+              <div class="bch-swatch-overlay">
+                <h3 class="bch-swatch-title">Spacer Mesh</h3>
+                <span class="bch-swatch-cat">Upper Fabrics &rarr;</span>
               </div>
-            </article>
+            </a>
           </div>
 
-          <div class="col-lg-4 col-md-6 bch-gallery-item" data-category="interlinings">
-            <article class="bch-gallery-card h-100">
-              <div class="bch-gallery-thumb" style="background-image: url('assets/img/bch/prod-foam.jpg');"></div>
-              <div class="bch-gallery-meta">
-                <div>
-                  <h3>Self-Adhesive &amp; Water-Repellent</h3>
-                  <span class="bch-gallery-cat">Interlinings &amp; Reinforcement</span>
-                </div>
+          <div class="col bch-gallery-item" data-category="upper">
+            <a href="upper-fabrics.html" class="bch-swatch-tile">
+              <div class="bch-swatch-bg" style="background-image: url('assets/img/bch/prod-knitted-upper.jpg');"></div>
+              <div class="bch-swatch-overlay">
+                <h3 class="bch-swatch-title">Knitted Upper Fabric</h3>
+                <span class="bch-swatch-cat">Upper Fabrics &rarr;</span>
               </div>
-            </article>
+            </a>
+          </div>
+
+          <div class="col bch-gallery-item" data-category="all">
+            <a href="products.html" class="bch-swatch-more">
+              <i class="bi bi-arrow-right-circle"></i>
+              <span>Interlinings &amp;<br>All Products</span>
+            </a>
           </div>
 
         </div>
-
-        <p class="small text-muted mt-4 mb-0">
-          <em>Note: Texture swatches shown above are visual references. Replace with original BCH product photography anytime.</em>
-        </p>
 
       </div>
-    </section> -->
+    </section>
     <!-- /Product Gallery -->
 
     <!-- Why Choose BCH? -->
@@ -529,7 +517,8 @@
         <div class="row mb-4" data-aos="fade-up">
           <div class="col-lg-7">
             <div class="bch-eyebrow bch-eyebrow-light">Why Choose BCH?</div>
-            <h2 class="bch-section-heading mb-0" style="font-size: clamp(1.5rem, 2.5vw, 2rem);">Experience. Quality. Reliability.</h2>
+            <h2 class="bch-section-heading mb-0" style="font-size: clamp(1.5rem, 2.5vw, 2rem);">Experience. Quality.
+              Reliability.</h2>
           </div>
         </div>
 
@@ -538,28 +527,32 @@
             <div class="bch-pillar p-3 h-100">
               <i class="bi bi-hourglass-split mb-2"></i>
               <h3 style="font-size: 0.95rem;">Textile heritage since 1948</h3>
-              <p class="mb-0" style="font-size: 0.84rem; line-height: 1.55;">Generations of dedication to footwear &amp; industrial textiles in Agra.</p>
+              <p class="mb-0" style="font-size: 0.84rem; line-height: 1.55;">Generations of dedication to footwear &amp;
+                industrial textiles in Agra.</p>
             </div>
           </div>
           <div class="col" data-aos="fade-up" data-aos-delay="100">
             <div class="bch-pillar p-3 h-100">
               <i class="bi bi-patch-check mb-2"></i>
               <h3 style="font-size: 0.95rem;">Quality &amp; consistency</h3>
-              <p class="mb-0" style="font-size: 0.84rem; line-height: 1.55;">Dependable texture, strength &amp; performance in every batch.</p>
+              <p class="mb-0" style="font-size: 0.84rem; line-height: 1.55;">Dependable texture, strength &amp;
+                performance in every batch.</p>
             </div>
           </div>
           <div class="col" data-aos="fade-up" data-aos-delay="150">
             <div class="bch-pillar p-3 h-100">
               <i class="bi bi-layers mb-2"></i>
               <h3 style="font-size: 0.95rem;">Industry-specific solutions</h3>
-              <p class="mb-0" style="font-size: 0.84rem; line-height: 1.55;">Aligned to real footwear &amp; industrial requirements.</p>
+              <p class="mb-0" style="font-size: 0.84rem; line-height: 1.55;">Aligned to real footwear &amp; industrial
+                requirements.</p>
             </div>
           </div>
           <div class="col" data-aos="fade-up" data-aos-delay="200">
             <div class="bch-pillar p-3 h-100">
               <i class="bi bi-people mb-2"></i>
               <h3 style="font-size: 0.95rem;">Long-term partnerships</h3>
-              <p class="mb-0" style="font-size: 0.84rem; line-height: 1.55;">Built on trust &amp; responsive service across India.</p>
+              <p class="mb-0" style="font-size: 0.84rem; line-height: 1.55;">Built on trust &amp; responsive service
+                across India.</p>
             </div>
           </div>
         </div>
@@ -575,15 +568,6 @@
           Looking for reliable footwear fabrics, interlinings or specialised textile solutions?
           Connect with Bombay Cloth House for your sourcing and footwear industrial textile requirements.
         </p>
-        <div class="d-flex flex-wrap justify-content-center gap-3">
-          <a href="products.html" class="bch-btn-white">
-            <span>Request a Catalogue</span>
-            <i class="bi bi-arrow-right"></i>
-          </a>
-          <a href="contact.html" class="bch-btn-outline-light">
-            <span>Get a Quote</span>
-          </a>
-        </div>
       </div>
     </section><!-- /Enquiry Banner -->
 
