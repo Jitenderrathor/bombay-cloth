@@ -52,13 +52,19 @@
       statusEl.style.display = "block";
       statusEl.textContent = "Sending your enquiry...";
 
+      var rawMessage = (form.elements.message && form.elements.message.value.trim()) || "";
+      var quantity = (form.elements.quantity && form.elements.quantity.value.trim()) || "";
+      var fullMessage = quantity
+        ? "Quantity Required: " + quantity + "\n\n" + rawMessage
+        : rawMessage;
+
       var templateParams = {
         name: (form.elements.name && form.elements.name.value.trim()) || "",
         company: (form.elements.company && form.elements.company.value.trim()) || "Not provided",
         email: (form.elements.email && form.elements.email.value.trim()) || "",
         phone: (form.elements.phone && form.elements.phone.value.trim()) || "Not provided",
         product: (form.elements.product && form.elements.product.value) || "General Enquiry",
-        message: (form.elements.message && form.elements.message.value.trim()) || "",
+        message: fullMessage,
         source_page: sourcePage || document.title
       };
 

@@ -4,9 +4,9 @@
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>Bombay Cloth House (BCH) — The Strength Behind Every Creation | Estd. 1948</title>
-  <meta name="description" content="Bombay Cloth House (BCH), Agra, India — established in 1948. Supplier of footwear fabrics, lining fabrics, fusible interlinings, non-woven textiles and specialised industrial fabrics.">
-  <meta name="keywords" content="Bombay Cloth House, BCH, Agra, footwear fabrics, lining fabrics, fusible interlinings, non-woven fabrics, strobel fabrics, foam-bonded fabrics, canvas, industrial textiles">
+  <title>Bombay Cloth House – Footwear &amp; Industrial Fabric Supplier</title>
+  <meta name="description" content="Bombay Cloth House, established in 1948, supplies footwear fabrics, lining fabrics, fusible interlinings and specialised industrial textiles in India.">
+  <meta name="keywords" content="Bombay Cloth House, BCH, footwear fabric supplier India, lining fabric supplier Agra, fusible interlining supplier, non-woven fabric, strobel fabric, foam-bonded fabric, canvas, industrial textiles">
 
   <!-- Favicons -->
   <link href="assets/img/favicon.png" rel="icon">
@@ -15,7 +15,7 @@
   <!-- Fonts -->
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Vendor CSS Files -->
   <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
@@ -38,7 +38,8 @@
       <nav id="navmenu" class="navmenu">
         <ul>
           <li><a href="index.html" class="active">Home</a></li>
-          <li><a href="about.html">About</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="products.html">Products</a></li>
           <li><a href="contact.html">Contact Us</a></li>
         </ul>
         <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
@@ -49,112 +50,178 @@
 
   <main class="main">
 
-    <!-- Hero Section -->
-    <section id="hero" class="bch-hero dark-background">
-      <div class="container">
-        <div class="row align-items-center gy-5">
+    <!-- Hero Slider Section (3 Rotating Banners) -->
+    <section id="hero" class="p-0 dark-background">
+      <div id="bchHeroCarousel" class="carousel slide carousel-fade bch-hero-carousel" data-bs-ride="carousel" data-bs-interval="6000">
 
-          <div class="col-lg-7" data-aos="fade-up">
-            <div class="bch-eyebrow bch-eyebrow-light">Estd. 1948 &bull; Agra, India</div>
-            <h1 class="bch-hero-title">The Strength Behind <em>Every Creation.</em></h1>
-            <p class="bch-hero-lead">
-              Bombay Cloth House (BCH) is an established supplier of footwear fabrics, lining fabrics,
-              fusible interlinings, non-woven textiles and specialised industrial fabrics — uniting
-              quality, functionality and innovation for modern footwear manufacturing.
-            </p>
-            <div class="bch-hero-actions">
-              <a href="#products" class="bch-btn-primary">
-                <span>Explore Our Products</span>
-                <i class="bi bi-arrow-down-right"></i>
-              </a>
-              <a href="contact.html" class="bch-btn-outline-light">
-                <span>Connect With Us</span>
-                <i class="bi bi-arrow-right"></i>
-              </a>
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#bchHeroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1: Brand Heritage"></button>
+          <button type="button" data-bs-target="#bchHeroCarousel" data-bs-slide-to="1" aria-label="Slide 2: Product Expertise"></button>
+          <button type="button" data-bs-target="#bchHeroCarousel" data-bs-slide-to="2" aria-label="Slide 3: Industrial Applications"></button>
+        </div>
+
+        <div class="carousel-inner">
+
+          <!-- Slide 01: Brand Heritage -->
+          <div class="carousel-item active">
+            <div class="bch-slide-bg is-heritage" aria-hidden="true"></div>
+            <div class="bch-slide-overlay" aria-hidden="true"></div>
+            <div class="container bch-slide-inner">
+              <div class="row align-items-center w-100 gy-4">
+                <div class="col-lg-8">
+                  <span class="bch-slide-badge">Established 1948 &bull; Agra, India</span>
+                  <h1 class="bch-slide-title">Woven in Heritage.<br>Driven by Innovation.</h1>
+                  <p class="bch-slide-subtitle">Specialised textile solutions for modern manufacturing.</p>
+                  <p class="bch-slide-copy">
+                    Delivering quality footwear fabrics, linings, interlinings and industrial textile solutions since 1948.
+                  </p>
+                  <div class="d-flex flex-wrap gap-3">
+                    <a href="products.html" class="bch-btn-white">
+                      <span>Explore Our Products</span>
+                      <i class="bi bi-arrow-right"></i>
+                    </a>
+                    <a href="contact.html" class="bch-btn-outline-light">
+                      <span>Enquire Now</span>
+                    </a>
+                  </div>
+                </div>
+                <div class="col-lg-4 d-none d-lg-block text-end">
+                  <img src="assets/img/bch/bch-logo-light.png" alt="BCH Estd. 1948" style="max-width: 240px; opacity: 0.92;">
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="col-lg-5" data-aos="fade-up" data-aos-delay="150">
-            <div class="bch-hero-card">
-              <div class="bch-hero-monogram">
-                <img src="assets/img/bch/bch-logo-light.png" alt="BCH Monogram">
-                <div class="bch-hero-badge">
-                  Bombay Cloth House<br>
-                  Material Portfolio
+          <!-- Slide 02: Product Expertise -->
+          <div class="carousel-item">
+            <div class="bch-slide-bg is-layers" aria-hidden="true"></div>
+            <div class="bch-slide-overlay" aria-hidden="true"></div>
+            <div class="container bch-slide-inner">
+              <div class="row align-items-center w-100 gy-5">
+                <div class="col-lg-7">
+                  <span class="bch-slide-badge">Product Expertise</span>
+                  <h2 class="bch-slide-title">Beyond Fabrics.<br>Engineered for Performance.</h2>
+                  <p class="bch-slide-subtitle">Specialised materials for diverse industrial applications.</p>
+                  <p class="bch-slide-copy">
+                    Explore our comprehensive range of footwear lining fabrics, fusible interlinings, non-woven fabrics and technical textiles.
+                  </p>
+                  <div class="d-flex flex-wrap gap-3">
+                    <a href="#collection" class="bch-btn-white">
+                      <span>Discover Our Range</span>
+                      <i class="bi bi-arrow-down-right"></i>
+                    </a>
+                    <a href="products.html" class="bch-btn-outline-light">
+                      <span>View Categories</span>
+                    </a>
+                  </div>
+                </div>
+                <div class="col-lg-5 d-none d-lg-block">
+                  <div class="bch-hero-card">
+                    <div class="bch-swatch-stack">
+                      <div class="bch-swatch-row">
+                        <span class="bch-swatch-chip gal-cotton"></span>
+                        <span class="bch-swatch-label">Footwear Lining Fabrics</span>
+                        <span class="bch-swatch-idx">01</span>
+                      </div>
+                      <div class="bch-swatch-row">
+                        <span class="bch-swatch-chip gal-fusible"></span>
+                        <span class="bch-swatch-label">Fusible &amp; Coated Interlinings</span>
+                        <span class="bch-swatch-idx">02</span>
+                      </div>
+                      <div class="bch-swatch-row">
+                        <span class="bch-swatch-chip gal-mesh"></span>
+                        <span class="bch-swatch-label">Footwear Upper &amp; Mesh</span>
+                        <span class="bch-swatch-idx">03</span>
+                      </div>
+                      <div class="bch-swatch-row">
+                        <span class="bch-swatch-chip gal-nonwoven"></span>
+                        <span class="bch-swatch-label">Non-Woven &amp; Strobel</span>
+                        <span class="bch-swatch-idx">04</span>
+                      </div>
+                      <div class="bch-swatch-row">
+                        <span class="bch-swatch-chip gal-foam"></span>
+                        <span class="bch-swatch-label">Foam-Bonded Fabrics</span>
+                        <span class="bch-swatch-idx">05</span>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
-              <div class="bch-swatch-stack">
-                <div class="bch-swatch-row">
-                  <span class="bch-swatch-chip fabric-lining"></span>
-                  <span class="bch-swatch-label">Footwear Lining &amp; Upper Fabrics</span>
-                  <span class="bch-swatch-idx">01</span>
-                </div>
-                <div class="bch-swatch-row">
-                  <span class="bch-swatch-chip fabric-fusible"></span>
-                  <span class="bch-swatch-label">Fusible &amp; Coated Interlinings</span>
-                  <span class="bch-swatch-idx">02</span>
-                </div>
-                <div class="bch-swatch-row">
-                  <span class="bch-swatch-chip fabric-cotton"></span>
-                  <span class="bch-swatch-label">Cotton &amp; Polyester Fabrics</span>
-                  <span class="bch-swatch-idx">03</span>
-                </div>
-                <div class="bch-swatch-row">
-                  <span class="bch-swatch-chip fabric-nonwoven"></span>
-                  <span class="bch-swatch-label">Non-Woven &amp; Strobel Fabrics</span>
-                  <span class="bch-swatch-idx">04</span>
-                </div>
-                <div class="bch-swatch-row">
-                  <span class="bch-swatch-chip fabric-foam"></span>
-                  <span class="bch-swatch-label">Foam-Bonded Fabrics</span>
-                  <span class="bch-swatch-idx">05</span>
-                </div>
-                <div class="bch-swatch-row">
-                  <span class="bch-swatch-chip fabric-canvas"></span>
-                  <span class="bch-swatch-label">Canvas &amp; Industrial Textiles</span>
-                  <span class="bch-swatch-idx">06</span>
+            </div>
+          </div>
+
+          <!-- Slide 03: Industrial Applications -->
+          <div class="carousel-item">
+            <div class="bch-slide-bg is-footwear" aria-hidden="true"></div>
+            <div class="bch-slide-overlay" aria-hidden="true"></div>
+            <div class="container bch-slide-inner">
+              <div class="row align-items-center w-100">
+                <div class="col-lg-8">
+                  <span class="bch-slide-badge">Industrial Applications</span>
+                  <h2 class="bch-slide-title">The Strength Behind<br>Every Creation.</h2>
+                  <p class="bch-slide-subtitle">Quality materials. Enduring partnerships.</p>
+                  <p class="bch-slide-copy">
+                    Application-focused textile solutions for footwear, leather goods, apparel and industrial manufacturing.
+                  </p>
+                  <div class="d-flex flex-wrap gap-3">
+                    <a href="contact.html" class="bch-btn-white">
+                      <span>Connect With Us</span>
+                      <i class="bi bi-arrow-right"></i>
+                    </a>
+                    <a href="#industries" class="bch-btn-outline-light">
+                      <span>Industries We Serve</span>
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
 
         </div>
-      </div>
-    </section><!-- /Hero Section -->
 
-    <!-- Heritage Metrics Strip -->
-    <section class="bch-metrics light-background">
+        <button class="carousel-control-prev" type="button" data-bs-target="#bchHeroCarousel" data-bs-slide="prev" aria-label="Previous slide">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#bchHeroCarousel" data-bs-slide="next" aria-label="Next slide">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        </button>
+
+      </div>
+    </section><!-- /Hero Slider Section -->
+
+    <!-- Brand Highlights Strip (6 Key Pillars) -->
+    <section class="bch-highlights-strip">
       <div class="container">
-        <div class="row gy-3">
-          <div class="col-6 col-md-3">
-            <div class="bch-metric">
-              <div class="bch-metric-value">1948</div>
-              <p class="bch-metric-label">Established Heritage</p>
-            </div>
+        <div class="row g-0">
+          <div class="col-6 col-md-4 col-xl-2 bch-highlight-tile">
+            <div class="bch-highlight-title">Since 1948</div>
+            <p class="bch-highlight-sub">Our Heritage</p>
           </div>
-          <div class="col-6 col-md-3">
-            <div class="bch-metric">
-              <div class="bch-metric-value">06</div>
-              <p class="bch-metric-label">Specialised Categories</p>
-            </div>
+          <div class="col-6 col-md-4 col-xl-2 bch-highlight-tile">
+            <div class="bch-highlight-title">Diverse Textiles</div>
+            <p class="bch-highlight-sub">Product Expertise</p>
           </div>
-          <div class="col-6 col-md-3">
-            <div class="bch-metric">
-              <div class="bch-metric-value">Agra</div>
-              <p class="bch-metric-label">India's Footwear Hub</p>
-            </div>
+          <div class="col-6 col-md-4 col-xl-2 bch-highlight-tile">
+            <div class="bch-highlight-title">Quality First</div>
+            <p class="bch-highlight-sub">Our Commitment</p>
           </div>
-          <div class="col-6 col-md-3">
-            <div class="bch-metric">
-              <div class="bch-metric-value">Pan-India</div>
-              <p class="bch-metric-label">Textile Solutions Partner</p>
-            </div>
+          <div class="col-6 col-md-4 col-xl-2 bch-highlight-tile">
+            <div class="bch-highlight-title">Industry Focused</div>
+            <p class="bch-highlight-sub">B2B Solutions</p>
+          </div>
+          <div class="col-6 col-md-4 col-xl-2 bch-highlight-tile">
+            <div class="bch-highlight-title">Partnerships</div>
+            <p class="bch-highlight-sub">Customer Focus</p>
+          </div>
+          <div class="col-6 col-md-4 col-xl-2 bch-highlight-tile">
+            <div class="bch-highlight-title">Innovation</div>
+            <p class="bch-highlight-sub">Forward Thinking</p>
           </div>
         </div>
       </div>
-    </section><!-- /Heritage Metrics Strip -->
+    </section><!-- /Brand Highlights Strip -->
 
-    <!-- About Section -->
+    <!-- About Us Section -->
     <section id="about" class="section">
       <div class="container">
         <div class="row align-items-center gy-5">
@@ -163,22 +230,25 @@
             <div class="bch-heritage-frame">
               <img src="assets/img/bch/bch-logo-dark.png" alt="Bombay Cloth House — Estd. 1948">
               <p class="bch-frame-tagline">&ldquo;The Strength Behind Every Creation.&rdquo;</p>
-              <p class="bch-frame-meta">Established in 1948 &bull; Agra, India</p>
+              <p class="bch-frame-meta" style="color: #777777;">Established in 1948 &bull; Agra, India</p>
             </div>
           </div>
 
           <div class="col-lg-7 ps-lg-5" data-aos="fade-up" data-aos-delay="120">
-            <div class="bch-eyebrow">About Bombay Cloth House</div>
-            <h2 class="bch-section-heading">Generations of Textile Expertise for Modern Manufacturing</h2>
+            <div class="bch-eyebrow">About Us</div>
+            <h2 class="bch-section-heading">A Legacy of Excellence Since 1948</h2>
             <p class="mb-3" style="line-height: 1.8;">
               Bombay Cloth House (BCH), based in Agra, India, is an established supplier of footwear fabrics,
-              lining fabrics, fusible interlinings, non-woven textiles and specialised industrial fabrics.
-              With generations of textile expertise built since 1948, we bring together quality, functionality
-              and innovation to meet the evolving requirements of modern footwear manufacturing industries.
+              fusible interlinings, lining materials and specialised industrial textiles.
             </p>
-            <p class="mb-4" style="line-height: 1.8;">
-              Built on generations of textile expertise, BCH continues to connect traditional knowledge with
-              contemporary industrial requirements.
+            <ul class="list-unstyled mb-3">
+              <li class="d-flex align-items-center gap-2 mb-2"><i class="bi bi-check2-square" style="color:#171717;"></i><span>Over seven decades of textile expertise.</span></li>
+              <li class="d-flex align-items-center gap-2 mb-2"><i class="bi bi-check2-square" style="color:#171717;"></i><span>Comprehensive range of specialised fabrics.</span></li>
+              <li class="d-flex align-items-center gap-2 mb-2"><i class="bi bi-check2-square" style="color:#171717;"></i><span>Quality-driven, industry-focused solutions.</span></li>
+            </ul>
+            <p class="mb-4" style="line-height: 1.8; color: #555555;">
+              Combining generations of experience with evolving industry requirements, we deliver versatile textile
+              solutions with a commitment to quality, reliability and lasting business relationships.
             </p>
             <a href="about.html" class="bch-btn-outline-dark">
               <span>Discover Our Story</span>
@@ -188,111 +258,310 @@
 
         </div>
       </div>
-    </section><!-- /About Section -->
+    </section><!-- /About Us Section -->
 
-    <!-- Product Expertise Section -->
+    <!-- Our Product Expertise (6 Categories) -->
     <section id="products" class="section light-background">
       <div class="container">
 
         <div class="row align-items-end mb-5" data-aos="fade-up">
           <div class="col-lg-7">
             <div class="bch-eyebrow">Our Product Expertise</div>
-            <h2 class="bch-section-heading mb-2">Specialised Fabrics. Versatile Solutions.</h2>
+            <h2 class="bch-section-heading mb-2">Specialised Textiles. Endless Possibilities.</h2>
           </div>
-          <div class="col-lg-5">
-            <p class="bch-section-sub mb-0">
-              Engineered textile categories selected for consistent quality, strength and dependable performance
-              across footwear and industrial manufacturing.
-            </p>
+          <div class="col-lg-5 text-lg-end">
+            <a href="products.html" class="bch-btn-outline-dark">
+              <span>View All Categories</span>
+              <i class="bi bi-arrow-right"></i>
+            </a>
           </div>
         </div>
 
         <div class="row g-4">
-
           <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="50">
-            <article class="bch-product-card">
-              <div class="bch-product-swatch fabric-lining">
-                <span class="bch-product-num">01</span>
-              </div>
-              <div class="bch-product-body">
-                <h3>Footwear Lining &amp; Upper Fabrics</h3>
-                <p>Durable lining and upper textiles developed for comfort, structure and refined surface finish in modern footwear production.</p>
-              </div>
-            </article>
+            <a href="products.html#lining" class="text-decoration-none d-block h-100">
+              <article class="bch-product-card">
+                <div class="bch-product-swatch gal-cotton">
+                  <span class="bch-product-num">01</span>
+                </div>
+                <div class="bch-product-body">
+                  <h3>Footwear Lining Fabrics</h3>
+                  <p>Cotton, polyester, mesh and printed lining fabrics for diverse footwear manufacturing requirements.</p>
+                </div>
+              </article>
+            </a>
           </div>
 
           <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
-            <article class="bch-product-card">
-              <div class="bch-product-swatch fabric-fusible">
-                <span class="bch-product-num">02</span>
-              </div>
-              <div class="bch-product-body">
-                <h3>Fusible &amp; Coated Interlinings</h3>
-                <p>Precision interlinings engineered to reinforce shape, stability and bonding reliability inside finished creations.</p>
-              </div>
-            </article>
+            <a href="products.html#interlinings" class="text-decoration-none d-block h-100">
+              <article class="bch-product-card">
+                <div class="bch-product-swatch gal-fusible">
+                  <span class="bch-product-num">02</span>
+                </div>
+                <div class="bch-product-body">
+                  <h3>Fusible Interlinings</h3>
+                  <p>Specialised coated interlinings for bonding, reinforcement and structural support.</p>
+                </div>
+              </article>
+            </a>
           </div>
 
           <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="150">
-            <article class="bch-product-card">
-              <div class="bch-product-swatch fabric-cotton">
-                <span class="bch-product-num">03</span>
-              </div>
-              <div class="bch-product-body">
-                <h3>Cotton &amp; Polyester Fabrics</h3>
-                <p>Versatile natural and synthetic woven fabrics offering dependable strength, clean texture and consistent weave quality.</p>
-              </div>
-            </article>
+            <a href="products.html#upper" class="text-decoration-none d-block h-100">
+              <article class="bch-product-card">
+                <div class="bch-product-swatch gal-mesh">
+                  <span class="bch-product-num">03</span>
+                </div>
+                <div class="bch-product-body">
+                  <h3>Footwear Upper Fabrics</h3>
+                  <p>Versatile textile materials combining functionality, durability and contemporary design.</p>
+                </div>
+              </article>
+            </a>
           </div>
 
           <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
-            <article class="bch-product-card">
-              <div class="bch-product-swatch fabric-nonwoven">
-                <span class="bch-product-num">04</span>
-              </div>
-              <div class="bch-product-body">
-                <h3>Non-Woven &amp; Strobel Fabrics</h3>
-                <p>Specialised non-woven and strobel materials tailored for structural support, stitching durability and industrial assembly.</p>
-              </div>
-            </article>
+            <a href="products.html#nonwoven" class="text-decoration-none d-block h-100">
+              <article class="bch-product-card">
+                <div class="bch-product-swatch gal-nonwoven">
+                  <span class="bch-product-num">04</span>
+                </div>
+                <div class="bch-product-body">
+                  <h3>Non-Woven &amp; Strobel Fabrics</h3>
+                  <p>Functional textile solutions for footwear construction, reinforcement and flexibility.</p>
+                </div>
+              </article>
+            </a>
           </div>
 
           <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="250">
-            <article class="bch-product-card">
-              <div class="bch-product-swatch fabric-foam">
-                <span class="bch-product-num">05</span>
-              </div>
-              <div class="bch-product-body">
-                <h3>Foam-Bonded Fabrics</h3>
-                <p>Layered, foam-laminated fabrics combining cushioning, dimensional body and dependable functional performance.</p>
+            <a href="products.html#foam" class="text-decoration-none d-block h-100">
+              <article class="bch-product-card">
+                <div class="bch-product-swatch gal-foam">
+                  <span class="bch-product-num">05</span>
+                </div>
+                <div class="bch-product-body">
+                  <h3>Foam-Bonded Fabrics</h3>
+                  <p>Specialised fabric combinations for cushioning, comfort and functional performance.</p>
+                </div>
+              </article>
+            </a>
+          </div>
+
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+            <a href="products.html#canvas" class="text-decoration-none d-block h-100">
+              <article class="bch-product-card">
+                <div class="bch-product-swatch gal-photo-linen">
+                  <span class="bch-product-num">06</span>
+                </div>
+                <div class="bch-product-body">
+                  <h3>Canvas &amp; Industrial Fabrics</h3>
+                  <p>Versatile woven textiles for footwear, bags, accessories and industrial applications.</p>
+                </div>
+              </article>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section><!-- /Our Product Expertise -->
+
+    <!-- Filterable Product Gallery (9 Items) -->
+    <section id="collection" class="section">
+      <div class="container">
+
+        <div class="row align-items-end mb-4" data-aos="fade-up">
+          <div class="col-lg-8">
+            <div class="bch-eyebrow">Explore Our Collection</div>
+            <h2 class="bch-section-heading mb-2">Quality in Every Thread. Performance in Every Layer.</h2>
+          </div>
+        </div>
+
+        <div class="bch-filter-bar" data-bch-filter-bar="#bchCollectionGrid" role="group" aria-label="Filter product collection">
+          <button type="button" class="bch-filter-btn is-active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="bch-filter-btn" data-filter="linings" aria-pressed="false">Linings</button>
+          <button type="button" class="bch-filter-btn" data-filter="interlinings" aria-pressed="false">Interlinings</button>
+          <button type="button" class="bch-filter-btn" data-filter="industrial" aria-pressed="false">Industrial Fabrics</button>
+        </div>
+
+        <div class="row g-4" id="bchCollectionGrid">
+
+          <div class="col-lg-4 col-md-6 bch-gallery-item" data-category="linings">
+            <article class="bch-gallery-card">
+              <div class="bch-gallery-thumb gal-cotton"></div>
+              <div class="bch-gallery-meta">
+                <div>
+                  <h3>Cotton Lining Fabrics</h3>
+                  <span class="bch-gallery-cat">Linings</span>
+                </div>
+                <a href="products.html#lining" class="text-dark" aria-label="View Cotton Lining Fabrics"><i class="bi bi-arrow-up-right fs-5"></i></a>
               </div>
             </article>
           </div>
 
-          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
-            <article class="bch-product-card">
-              <div class="bch-product-swatch fabric-canvas">
-                <span class="bch-product-num">06</span>
+          <div class="col-lg-4 col-md-6 bch-gallery-item" data-category="linings">
+            <article class="bch-gallery-card">
+              <div class="bch-gallery-thumb gal-poly"></div>
+              <div class="bch-gallery-meta">
+                <div>
+                  <h3>Polyester Lining Fabrics</h3>
+                  <span class="bch-gallery-cat">Linings</span>
+                </div>
+                <a href="products.html#lining" class="text-dark" aria-label="View Polyester Lining Fabrics"><i class="bi bi-arrow-up-right fs-5"></i></a>
               </div>
-              <div class="bch-product-body">
-                <h3>Canvas &amp; Industrial Textiles</h3>
-                <p>Heavy-duty canvas and technical textiles built for demanding industrial and manufacturing applications.</p>
+            </article>
+          </div>
+
+          <div class="col-lg-4 col-md-6 bch-gallery-item" data-category="linings">
+            <article class="bch-gallery-card">
+              <div class="bch-gallery-thumb gal-mesh"></div>
+              <div class="bch-gallery-meta">
+                <div>
+                  <h3>Mesh Fabrics</h3>
+                  <span class="bch-gallery-cat">Linings</span>
+                </div>
+                <a href="products.html#upper" class="text-dark" aria-label="View Mesh Fabrics"><i class="bi bi-arrow-up-right fs-5"></i></a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-lg-4 col-md-6 bch-gallery-item" data-category="linings">
+            <article class="bch-gallery-card">
+              <div class="bch-gallery-thumb gal-printed"></div>
+              <div class="bch-gallery-meta">
+                <div>
+                  <h3>Printed Lining Fabrics</h3>
+                  <span class="bch-gallery-cat">Linings</span>
+                </div>
+                <a href="products.html#lining" class="text-dark" aria-label="View Printed Lining Fabrics"><i class="bi bi-arrow-up-right fs-5"></i></a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-lg-4 col-md-6 bch-gallery-item" data-category="interlinings">
+            <article class="bch-gallery-card">
+              <div class="bch-gallery-thumb gal-fusible"></div>
+              <div class="bch-gallery-meta">
+                <div>
+                  <h3>Fusible Interlinings</h3>
+                  <span class="bch-gallery-cat">Interlinings</span>
+                </div>
+                <a href="products.html#interlinings" class="text-dark" aria-label="View Fusible Interlinings"><i class="bi bi-arrow-up-right fs-5"></i></a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-lg-4 col-md-6 bch-gallery-item" data-category="interlinings">
+            <article class="bch-gallery-card">
+              <div class="bch-gallery-thumb gal-coated"></div>
+              <div class="bch-gallery-meta">
+                <div>
+                  <h3>Coated Interlinings</h3>
+                  <span class="bch-gallery-cat">Interlinings</span>
+                </div>
+                <a href="products.html#interlinings" class="text-dark" aria-label="View Coated Interlinings"><i class="bi bi-arrow-up-right fs-5"></i></a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-lg-4 col-md-6 bch-gallery-item" data-category="industrial">
+            <article class="bch-gallery-card">
+              <div class="bch-gallery-thumb gal-nonwoven"></div>
+              <div class="bch-gallery-meta">
+                <div>
+                  <h3>Non-Woven Fabrics</h3>
+                  <span class="bch-gallery-cat">Industrial Fabrics</span>
+                </div>
+                <a href="products.html#nonwoven" class="text-dark" aria-label="View Non-Woven Fabrics"><i class="bi bi-arrow-up-right fs-5"></i></a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-lg-4 col-md-6 bch-gallery-item" data-category="industrial">
+            <article class="bch-gallery-card">
+              <div class="bch-gallery-thumb gal-strobel"></div>
+              <div class="bch-gallery-meta">
+                <div>
+                  <h3>Strobel Fabrics</h3>
+                  <span class="bch-gallery-cat">Industrial Fabrics</span>
+                </div>
+                <a href="products.html#nonwoven" class="text-dark" aria-label="View Strobel Fabrics"><i class="bi bi-arrow-up-right fs-5"></i></a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-lg-4 col-md-6 bch-gallery-item" data-category="industrial">
+            <article class="bch-gallery-card">
+              <div class="bch-gallery-thumb gal-foam"></div>
+              <div class="bch-gallery-meta">
+                <div>
+                  <h3>Foam-Bonded Fabrics</h3>
+                  <span class="bch-gallery-cat">Industrial Fabrics</span>
+                </div>
+                <a href="products.html#foam" class="text-dark" aria-label="View Foam-Bonded Fabrics"><i class="bi bi-arrow-up-right fs-5"></i></a>
               </div>
             </article>
           </div>
 
         </div>
-      </div>
-    </section><!-- /Product Expertise Section -->
 
-    <!-- Why Choose BCH Section -->
+        <p class="small text-muted mt-4 mb-0">
+          <em>Note: Texture swatches shown above are visual references. Replace with original BCH product photography anytime.</em>
+        </p>
+
+      </div>
+    </section><!-- /Product Gallery -->
+
+    <!-- Industries We Serve -->
+    <section id="industries" class="section light-background">
+      <div class="container">
+        <div class="row mb-5" data-aos="fade-up">
+          <div class="col-lg-8">
+            <div class="bch-eyebrow">Industries We Serve</div>
+            <h2 class="bch-section-heading mb-0">One Textile Partner. Multiple Industries.</h2>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="50">
+            <div class="bch-industry-card">
+              <div class="bch-industry-icon"><i class="bi bi-boxes"></i></div>
+              <h3>Footwear Industry</h3>
+              <p>Specialised fabrics for footwear uppers, linings and internal construction.</p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+            <div class="bch-industry-card">
+              <div class="bch-industry-icon"><i class="bi bi-briefcase"></i></div>
+              <h3>Leather Goods</h3>
+              <p>Lining and reinforcement materials for leather products and accessories.</p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="150">
+            <div class="bch-industry-card">
+              <div class="bch-industry-icon"><i class="bi bi-bag"></i></div>
+              <h3>Bags &amp; Accessories</h3>
+              <p>Functional fabrics for bags, luggage and lifestyle accessories.</p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+            <div class="bch-industry-card">
+              <div class="bch-industry-icon"><i class="bi bi-gear"></i></div>
+              <h3>Industrial Manufacturing</h3>
+              <p>Specialised textile materials for diverse manufacturing applications.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section><!-- /Industries We Serve -->
+
+    <!-- Why Choose Us -->
     <section id="why-bch" class="section bch-dark-band dark-background">
       <div class="container">
-
         <div class="row mb-5" data-aos="fade-up">
           <div class="col-lg-7">
-            <div class="bch-eyebrow bch-eyebrow-light">Why Choose BCH?</div>
-            <h2 class="bch-section-heading mb-0">Experience. Quality. Reliability.</h2>
+            <div class="bch-eyebrow bch-eyebrow-light">Why Bombay Cloth House?</div>
+            <h2 class="bch-section-heading mb-0">Experience That Makes the Difference.</h2>
           </div>
         </div>
 
@@ -300,168 +569,62 @@
           <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="50">
             <div class="bch-pillar">
               <i class="bi bi-hourglass-split"></i>
-              <h3>Textile Heritage Since 1948</h3>
-              <p>Generations of domain understanding guiding every textile recommendation and supply partnership.</p>
+              <h3>Heritage Since 1948</h3>
+              <p>Generations of textile knowledge and expertise.</p>
             </div>
           </div>
-
           <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
             <div class="bch-pillar">
               <i class="bi bi-grid-1x2"></i>
-              <h3>Comprehensive Product Portfolio</h3>
-              <p>Footwear linings, interlinings, cotton, polyester, non-woven, strobel, foam-bonded and canvas under one roof.</p>
+              <h3>Product Diversity</h3>
+              <p>A comprehensive range of specialised fabrics under one name.</p>
             </div>
           </div>
-
           <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="150">
             <div class="bch-pillar">
               <i class="bi bi-patch-check"></i>
-              <h3>Quality &amp; Material Consistency</h3>
-              <p>Unwavering focus on dependable texture, strength and performance across every batch supplied.</p>
+              <h3>Quality Commitment</h3>
+              <p>Focus on consistency, functionality and performance.</p>
             </div>
           </div>
-
           <div class="col-lg-6 col-md-6" data-aos="fade-up" data-aos-delay="200">
             <div class="bch-pillar">
               <i class="bi bi-layers"></i>
-              <h3>Industry-Specific Textile Solutions</h3>
-              <p>Materials thoughtfully aligned to real footwear and industrial manufacturing requirements.</p>
+              <h3>Industry Expertise</h3>
+              <p>Understanding diverse manufacturing requirements across sectors.</p>
             </div>
           </div>
-
           <div class="col-lg-6 col-md-12" data-aos="fade-up" data-aos-delay="250">
             <div class="bch-pillar">
               <i class="bi bi-people"></i>
-              <h3>Long-Term Business Partnerships</h3>
-              <p>Built on trust, responsive customer service and enduring relationships with manufacturers across India.</p>
+              <h3>Customer Focus</h3>
+              <p>Building enduring relationships through dependable service.</p>
             </div>
           </div>
         </div>
-
       </div>
-    </section><!-- /Why Choose BCH Section -->
+    </section><!-- /Why Choose Us -->
 
-    <!-- Approach to Quality Section -->
-    <section id="quality" class="section">
-      <div class="container">
-        <div class="row align-items-center gy-5">
-
-          <div class="col-lg-7" data-aos="fade-up">
-            <div class="bch-eyebrow">Our Approach to Quality</div>
-            <h2 class="bch-section-heading">Quality in Every Layer.</h2>
-            <p class="mb-4" style="line-height: 1.8;">
-              At Bombay Cloth House, quality goes beyond the appearance of a fabric. It is about how the
-              material performs within the finished product.
-            </p>
-
-            <div class="row g-3 mb-4">
-              <div class="col-sm-6">
-                <div class="bch-quality-item">
-                  <i class="bi bi-check2"></i>
-                  <span>Material consistency</span>
-                </div>
-              </div>
-              <div class="col-sm-6">
-                <div class="bch-quality-item">
-                  <i class="bi bi-check2"></i>
-                  <span>Functional performance</span>
-                </div>
-              </div>
-              <div class="col-sm-6">
-                <div class="bch-quality-item">
-                  <i class="bi bi-check2"></i>
-                  <span>Fabric strength and durability</span>
-                </div>
-              </div>
-              <div class="col-sm-6">
-                <div class="bch-quality-item">
-                  <i class="bi bi-check2"></i>
-                  <span>Surface finish and texture</span>
-                </div>
-              </div>
-              <div class="col-sm-6">
-                <div class="bch-quality-item">
-                  <i class="bi bi-check2"></i>
-                  <span>Application-specific material selection</span>
-                </div>
-              </div>
-              <div class="col-sm-6">
-                <div class="bch-quality-item">
-                  <i class="bi bi-check2"></i>
-                  <span>Reliable customer service</span>
-                </div>
-              </div>
-            </div>
-
-            <p class="mb-0" style="line-height: 1.8; color: #5b5750;">
-              We understand the importance of choosing the right textile for every manufacturing application
-              and aim to deliver solutions aligned with our customers&rsquo; requirements.
-            </p>
-          </div>
-
-          <div class="col-lg-5" data-aos="fade-up" data-aos-delay="120">
-            <div class="bch-layer-card">
-              <div class="bch-eyebrow mb-2">Layered Performance</div>
-              <h3 style="font-family: var(--heading-font); font-size: 1.9rem; font-weight: 600; margin-bottom: 6px;">
-                Built From the Inside Out
-              </h3>
-              <p class="mb-0" style="font-size: 14px; color: #5b5750;">
-                Every layer selected for strength, bond integrity and finish.
-              </p>
-
-              <div class="bch-layer-stack">
-                <div class="bch-layer fabric-cotton is-light">
-                  <span>01 &middot; Upper &amp; Surface</span>
-                  <small>Texture &amp; finish</small>
-                </div>
-                <div class="bch-layer fabric-fusible">
-                  <span>02 &middot; Fusible Interlining</span>
-                  <small>Shape &amp; reinforcement</small>
-                </div>
-                <div class="bch-layer fabric-foam is-light">
-                  <span>03 &middot; Foam-Bonded Core</span>
-                  <small>Comfort &amp; body</small>
-                </div>
-                <div class="bch-layer fabric-nonwoven">
-                  <span>04 &middot; Non-Woven &amp; Strobel</span>
-                  <small>Assembly strength</small>
-                </div>
-                <div class="bch-layer fabric-canvas">
-                  <span>05 &middot; Lining &amp; Canvas</span>
-                  <small>Lasting durability</small>
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section><!-- /Approach to Quality Section -->
-
-    <!-- Vision & Closing CTA Section -->
-    <section id="vision" class="section light-background text-center">
+    <!-- Enquiry Banner -->
+    <section class="bch-cta-band text-center">
       <div class="container" data-aos="fade-up">
-        <div class="bch-eyebrow justify-content-center">Our Vision</div>
-        <blockquote class="bch-vision-quote">
-          &ldquo;To be a preferred textile solutions partner across India, delivering quality, versatility
-          and innovation while building enduring customer relationships.&rdquo;
-        </blockquote>
-        <div class="bch-divider"></div>
-        <p class="fw-semibold mb-4" style="letter-spacing: 0.08em; text-transform: uppercase; font-size: 13px; color: #2b2926;">
-          Bombay Cloth House &mdash; The Strength Behind Every Creation.
+        <div class="bch-eyebrow bch-eyebrow-light justify-content-center">Bulk Sourcing &amp; Enquiries</div>
+        <h2>Let&rsquo;s Build Something Better.</h2>
+        <p>
+          Looking for reliable footwear fabrics, interlinings or specialised textile solutions?
+          Connect with Bombay Cloth House for your bulk sourcing and industrial textile requirements.
         </p>
         <div class="d-flex flex-wrap justify-content-center gap-3">
-          <a href="#products" class="bch-btn-primary">
-            <span>Explore Our Products</span>
-            <i class="bi bi-arrow-up-right"></i>
-          </a>
-          <a href="contact.html" class="bch-btn-outline-dark">
-            <span>Connect With Us</span>
+          <a href="products.html" class="bch-btn-white">
+            <span>Request a Catalogue</span>
             <i class="bi bi-arrow-right"></i>
+          </a>
+          <a href="contact.html" class="bch-btn-outline-light">
+            <span>Get a Quote</span>
           </a>
         </div>
       </div>
-    </section><!-- /Vision Section -->
+    </section><!-- /Enquiry Banner -->
 
   </main>
 
@@ -473,36 +636,37 @@
           <a href="index.html" class="logo d-flex align-items-center mb-3" aria-label="Bombay Cloth House">
             <img src="assets/img/bch/bch-logo-light.png" alt="Bombay Cloth House — Estd. 1948">
           </a>
-          <p class="mb-2" style="color: #d6b687; font-style: italic; font-family: var(--heading-font); font-size: 1.25rem;">
-            &ldquo;The Strength Behind Every Creation.&rdquo;
+          <p class="mb-2" style="color: #ffffff; font-family: var(--heading-font); font-size: 0.95rem; font-weight: 600; letter-spacing: 0.06em;">
+            BOMBAY CLOTH HOUSE | ESTD. 1948
           </p>
-          <p class="mb-1" style="font-size: 14px; color: rgba(255,255,255,0.68);">
-            Established in 1948 &bull; Agra, Uttar Pradesh, India
+          <p class="mb-2" style="font-size: 14px; color: rgba(255,255,255,0.72);">
+            Your partner in footwear fabrics, linings, interlinings and specialised industrial textile solutions.
           </p>
           <p class="mb-0" style="font-size: 13px; color: rgba(255,255,255,0.58);">
-            Supplier of footwear fabrics, lining fabrics, fusible interlinings, non-woven textiles and specialised industrial fabrics.
+            Agra, Uttar Pradesh, India &bull; <a href="mailto:bombaycloth@gmail.com" style="color: #edebe6;">bombaycloth@gmail.com</a>
           </p>
         </div>
 
         <div class="col-lg-3 col-md-6 footer-links">
-          <h4>Navigation</h4>
+          <h4>Quick Links</h4>
           <ul>
             <li><i class="bi bi-chevron-right"></i> <a href="index.html">Home</a></li>
-            <li><i class="bi bi-chevron-right"></i> <a href="about.html">About</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="about.html">About Us</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="products.html">Products</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="index.html#industries">Industries</a></li>
             <li><i class="bi bi-chevron-right"></i> <a href="contact.html">Contact Us</a></li>
-            <li><i class="bi bi-chevron-right"></i> <a href="index.html#products">Our Products</a></li>
           </ul>
         </div>
 
         <div class="col-lg-4 col-md-12 footer-links">
-          <h4>Product Expertise</h4>
+          <h4>Our Products</h4>
           <ul>
-            <li><i class="bi bi-chevron-right"></i> <a href="index.html#products">Footwear Lining &amp; Upper Fabrics</a></li>
-            <li><i class="bi bi-chevron-right"></i> <a href="index.html#products">Fusible &amp; Coated Interlinings</a></li>
-            <li><i class="bi bi-chevron-right"></i> <a href="index.html#products">Cotton &amp; Polyester Fabrics</a></li>
-            <li><i class="bi bi-chevron-right"></i> <a href="index.html#products">Non-Woven &amp; Strobel Fabrics</a></li>
-            <li><i class="bi bi-chevron-right"></i> <a href="index.html#products">Foam-Bonded Fabrics</a></li>
-            <li><i class="bi bi-chevron-right"></i> <a href="index.html#products">Canvas &amp; Industrial Textiles</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="products.html#lining">Footwear Lining Fabrics</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="products.html#interlinings">Fusible Interlinings</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="products.html#upper">Footwear Upper Fabrics</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="products.html#nonwoven">Non-Woven &amp; Strobel Fabrics</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="products.html#foam">Foam-Bonded Fabrics</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="products.html#canvas">Canvas &amp; Industrial Textiles</a></li>
           </ul>
         </div>
 
@@ -510,7 +674,7 @@
     </div>
 
     <div class="container copyright text-center mt-4">
-      <p>&copy; 2026 <strong class="px-1">Bombay Cloth House</strong> &mdash; All Rights Reserved.</p>
+      <p>&copy; 2026 <strong class="px-1">Bombay Cloth House</strong>. All Rights Reserved.</p>
     </div>
   </footer>
 
@@ -528,8 +692,9 @@
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <script src="assets/js/bch-email.js"></script>
 
-  <!-- Main JS File -->
+  <!-- Main JS Files -->
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/bch-gallery.js"></script>
   <script src="assets/js/bch-popup.js"></script>
 
 </body>

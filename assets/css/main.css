@@ -12,43 +12,45 @@
 --------------------------------------------------------------*/
 /* Fonts */
 :root {
-  --default-font: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --heading-font: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  --nav-font: "Plus Jakarta Sans", "Poppins", sans-serif;
+  --default-font: "Inter", "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --heading-font: "Montserrat", "Plus Jakarta Sans", sans-serif;
+  --nav-font: "Montserrat", "Inter", sans-serif;
 }
 
-/* Global Colors - Bombay Cloth House (BCH) Heritage Palette */
+/* Global Colors - Bombay Cloth House (BCH) Monochrome Industrial Heritage Palette */
 :root { 
   --background-color: #ffffff;
-  --default-color: #3f3d39;
-  --heading-color: #161614;
-  --accent-color: #967244;
+  --default-color: #3f3f3f;
+  --heading-color: #171717;
+  --accent-color: #171717;
+  --warm-ivory: #edebe6;
+  --steel-grey: #777777;
   --surface-color: #ffffff;
   --contrast-color: #ffffff;
 }
 
 /* Nav Menu Colors */
 :root {
-  --nav-color: #2b2926;
-  --nav-hover-color: #967244;
+  --nav-color: #171717;
+  --nav-hover-color: #777777;
   --nav-mobile-background-color: #ffffff;
   --nav-dropdown-background-color: #ffffff;
-  --nav-dropdown-color: #2b2926;
-  --nav-dropdown-hover-color: #967244;
+  --nav-dropdown-color: #171717;
+  --nav-dropdown-hover-color: #777777;
 }
 
 /* Color Presets */
 
 .light-background {
-  --background-color: #f6f4ef;
+  --background-color: #edebe6;
   --surface-color: #ffffff;
 }
 
 .dark-background {
-  --background-color: #171614;
-  --default-color: #e7e3dc;
+  --background-color: #171717;
+  --default-color: #e6e4df;
   --heading-color: #ffffff;
-  --surface-color: #22201d;
+  --surface-color: #212121;
   --contrast-color: #ffffff;
 }
 
@@ -3558,4 +3560,589 @@ section,
   .bch-footer .footer-top {
     padding: 48px 0 28px;
   }
+}
+
+/*--------------------------------------------------------------
+# BCH v2: Hero Slider, Highlights, Collection Gallery, Industries & Products Page
+--------------------------------------------------------------*/
+.bch-hero-carousel {
+  position: relative;
+  background-color: #171717;
+}
+
+.bch-hero-carousel .carousel-item {
+  min-height: 78vh;
+  max-height: 780px;
+  position: relative;
+  background-color: #171717;
+  background-size: cover;
+  background-position: center;
+}
+
+.bch-slide-inner {
+  min-height: 78vh;
+  max-height: 780px;
+  display: flex;
+  align-items: center;
+  padding: 88px 0 96px;
+  position: relative;
+  z-index: 2;
+}
+
+.bch-slide-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(108deg, rgba(17, 17, 17, 0.92) 0%, rgba(23, 23, 23, 0.80) 56%, rgba(23, 23, 23, 0.62) 100%);
+}
+
+.bch-slide-1 {
+  background-image: url("../img/bch/hero-slide-1-heritage.jpg");
+  filter: grayscale(100%) contrast(1.04);
+}
+
+.bch-slide-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  z-index: 0;
+}
+
+.bch-slide-bg.is-heritage {
+  background-image: url("../img/bch/hero-slide-1-heritage.jpg");
+  filter: grayscale(100%) contrast(1.06) brightness(0.75);
+}
+
+.bch-slide-bg.is-layers {
+  background-image:
+    repeating-linear-gradient(135deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 10px),
+    url("../img/bch/linen-texture.jpg");
+  filter: grayscale(100%) brightness(0.45) contrast(1.15);
+}
+
+.bch-slide-bg.is-footwear {
+  background-image: url("../img/bch/shoe-workshop.jpg");
+  filter: grayscale(100%) contrast(1.1) brightness(0.62);
+}
+
+.bch-slide-badge {
+  display: inline-block;
+  font-family: var(--nav-font);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #edebe6;
+  border: 1px solid rgba(237, 235, 230, 0.4);
+  padding: 6px 14px;
+  margin-bottom: 22px;
+}
+
+.bch-slide-title {
+  font-family: var(--heading-font);
+  font-size: clamp(2.2rem, 4.6vw, 3.9rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  margin-bottom: 16px;
+  max-width: 780px;
+}
+
+.bch-slide-subtitle {
+  font-family: var(--heading-font);
+  font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+  font-weight: 500;
+  color: #edebe6;
+  margin-bottom: 14px;
+}
+
+.bch-slide-copy {
+  font-family: var(--default-font);
+  font-size: 15px;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.78);
+  max-width: 600px;
+  margin-bottom: 32px;
+}
+
+.bch-hero-carousel .carousel-indicators {
+  bottom: 28px;
+  margin-bottom: 0;
+  gap: 8px;
+}
+
+.bch-hero-carousel .carousel-indicators button {
+  width: 34px;
+  height: 3px;
+  border-radius: 0;
+  border: none;
+  background-color: rgba(255, 255, 255, 0.35);
+  opacity: 1;
+  transition: all 0.3s ease;
+}
+
+.bch-hero-carousel .carousel-indicators button.active {
+  width: 56px;
+  background-color: #ffffff;
+}
+
+.bch-hero-carousel .carousel-control-prev,
+.bch-hero-carousel .carousel-control-next {
+  width: 64px;
+  opacity: 0.7;
+  transition: opacity 0.25s ease;
+}
+
+.bch-hero-carousel .carousel-control-prev:hover,
+.bch-hero-carousel .carousel-control-next:hover {
+  opacity: 1;
+}
+
+/* Brand Highlights Strip (replacing Sailor's 6 client logos) */
+.bch-highlights-strip {
+  background-color: #edebe6;
+  border-bottom: 1px solid rgba(23, 23, 23, 0.08);
+  padding: 36px 0;
+}
+
+.bch-highlight-tile {
+  text-align: center;
+  padding: 16px 10px;
+  border-right: 1px solid rgba(23, 23, 23, 0.1);
+}
+
+.bch-highlight-tile:last-child {
+  border-right: none;
+}
+
+.bch-highlight-title {
+  font-family: var(--heading-font);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #171717;
+  margin-bottom: 4px;
+}
+
+.bch-highlight-sub {
+  font-family: var(--default-font);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #777777;
+  margin: 0;
+}
+
+@media (max-width: 1199px) {
+  .bch-highlight-tile {
+    border-right: none;
+    border-bottom: 1px solid rgba(23, 23, 23, 0.08);
+  }
+}
+
+/* Override button accent tone to crisp monochrome charcoal */
+.bch-btn-primary {
+  background-color: #171717;
+  border-color: #171717;
+  color: #ffffff;
+}
+
+.bch-btn-primary:hover {
+  background-color: #3a3a3a;
+  border-color: #3a3a3a;
+  color: #ffffff;
+}
+
+.bch-btn-white {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--nav-font);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 15px 28px;
+  border-radius: 2px;
+  background-color: #ffffff;
+  color: #171717;
+  border: 1px solid #ffffff;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.bch-btn-white:hover {
+  background-color: #edebe6;
+  border-color: #edebe6;
+  color: #171717;
+  transform: translateY(-1px);
+}
+
+.bch-eyebrow-light {
+  color: #edebe6;
+}
+
+.bch-eyebrow-light::before {
+  background-color: #edebe6;
+}
+
+/* Filterable Product Gallery (9 Items) */
+.bch-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 36px;
+}
+
+.bch-filter-btn {
+  font-family: var(--nav-font);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 10px 20px;
+  background: transparent;
+  color: #171717;
+  border: 1px solid rgba(23, 23, 23, 0.22);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.bch-filter-btn:hover,
+.bch-filter-btn.is-active {
+  background: #171717;
+  color: #ffffff;
+  border-color: #171717;
+}
+
+.bch-gallery-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(23, 23, 23, 0.1);
+  background: #ffffff;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.bch-gallery-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px rgba(23, 23, 23, 0.08);
+}
+
+.bch-gallery-thumb {
+  height: 220px;
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  border-bottom: 1px solid rgba(23, 23, 23, 0.08);
+}
+
+.bch-gallery-meta {
+  padding: 20px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.bch-gallery-meta h3 {
+  font-family: var(--heading-font);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #171717;
+  margin: 0 0 4px;
+}
+
+.bch-gallery-cat {
+  font-family: var(--default-font);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #777777;
+}
+
+/* Gallery Fabric Variations (high-contrast monochrome + texture) */
+.gal-cotton {
+  background-color: #f0eee9;
+  background-image: linear-gradient(90deg, rgba(23,23,23,0.06) 50%, transparent 50%), linear-gradient(rgba(23,23,23,0.06) 50%, transparent 50%), url("../img/bch/linen-texture.jpg");
+  background-size: 5px 5px, 5px 5px, 280px;
+  background-blend-mode: multiply;
+}
+.gal-poly {
+  background-color: #b7b5b0;
+  background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.22) 0 1px, transparent 1px 4px), url("../img/bch/linen-texture.jpg");
+  background-blend-mode: multiply;
+}
+.gal-mesh {
+  background-color: #3a3a3a;
+  background-image: radial-gradient(rgba(255,255,255,0.28) 1.5px, transparent 1.5px), radial-gradient(rgba(0,0,0,0.35) 1.5px, transparent 1.5px), url("../img/bch/linen-texture.jpg");
+  background-size: 8px 8px, 8px 8px, 240px;
+  background-position: 0 0, 4px 4px, center;
+  background-blend-mode: multiply;
+}
+.gal-printed {
+  background-color: #dedad1;
+  background-image: repeating-linear-gradient(135deg, rgba(23,23,23,0.12) 0 2px, transparent 2px 12px), url("../img/bch/linen-texture.jpg");
+  background-blend-mode: multiply;
+}
+.gal-fusible {
+  background-color: #2b2b2b;
+  background-image: radial-gradient(rgba(255,255,255,0.36) 1px, transparent 1px), url("../img/bch/linen-texture.jpg");
+  background-size: 7px 7px, 240px;
+  background-blend-mode: multiply;
+}
+.gal-coated {
+  background-color: #5c5b58;
+  background-image: linear-gradient(120deg, rgba(255,255,255,0.16) 0%, transparent 45%, rgba(0,0,0,0.18) 100%), url("../img/bch/linen-texture.jpg");
+  background-blend-mode: multiply;
+}
+.gal-nonwoven {
+  background-color: #9e9c97;
+  background-image: repeating-linear-gradient(-35deg, rgba(255,255,255,0.16) 0 1px, transparent 1px 6px), repeating-linear-gradient(25deg, rgba(0,0,0,0.12) 0 1px, transparent 1px 6px), url("../img/bch/linen-texture.jpg");
+  background-blend-mode: multiply;
+}
+.gal-strobel {
+  background-color: #777777;
+  background-image: repeating-linear-gradient(0deg, rgba(255,255,255,0.14) 0 1px, transparent 1px 5px), url("../img/bch/linen-texture.jpg");
+  background-blend-mode: multiply;
+}
+.gal-foam {
+  background-color: #c8c4bc;
+  background-image: radial-gradient(rgba(23,23,23,0.18) 1.3px, transparent 1.3px), url("../img/bch/linen-texture.jpg");
+  background-size: 6px 6px, 260px;
+  background-blend-mode: multiply;
+}
+.gal-photo-shoe {
+  background-image: url("../img/bch/shoe-workshop.jpg");
+  filter: grayscale(100%) contrast(1.06);
+}
+.gal-photo-linen {
+  background-image: url("../img/bch/hero-slide-1-heritage.jpg");
+  filter: grayscale(100%) contrast(1.04);
+}
+
+/* Industries We Serve Cards */
+.bch-industry-card {
+  padding: 32px 26px;
+  border: 1px solid rgba(23, 23, 23, 0.1);
+  background: #ffffff;
+  height: 100%;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.bch-industry-card:hover {
+  border-color: #171717;
+  transform: translateY(-3px);
+}
+
+.bch-industry-icon {
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(23, 23, 23, 0.18);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: #171717;
+  margin-bottom: 20px;
+  background: #edebe6;
+}
+
+.bch-industry-card h3 {
+  font-family: var(--heading-font);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #171717;
+  margin-bottom: 10px;
+}
+
+.bch-industry-card p {
+  font-size: 14px;
+  line-height: 1.65;
+  color: #666666;
+  margin: 0;
+}
+
+/* Enquiry Banner */
+.bch-cta-band {
+  padding: 76px 0;
+  background-color: #171717;
+  background-image:
+    linear-gradient(rgba(23, 23, 23, 0.9), rgba(23, 23, 23, 0.94)),
+    url("../img/bch/linen-texture.jpg");
+  background-size: cover;
+  color: #ffffff;
+}
+
+.bch-cta-band h2 {
+  font-family: var(--heading-font);
+  font-size: clamp(2rem, 3.6vw, 2.85rem);
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 12px;
+}
+
+.bch-cta-band p {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.78);
+  line-height: 1.75;
+  max-width: 640px;
+  margin: 0 auto 28px;
+}
+
+/* Detailed Product Category Block (products.html) */
+.bch-cat-block {
+  border: 1px solid rgba(23, 23, 23, 0.1);
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.bch-cat-visual {
+  min-height: 260px;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.bch-cat-tag {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  background: #171717;
+  color: #ffffff;
+  font-family: var(--nav-font);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  padding: 6px 12px;
+}
+
+.bch-cat-content {
+  padding: 36px;
+}
+
+.bch-cat-content h2 {
+  font-family: var(--heading-font);
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: #171717;
+  margin-bottom: 12px;
+}
+
+.bch-sub-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.bch-sub-list li {
+  font-size: 12px;
+  font-weight: 500;
+  color: #171717;
+  background: #edebe6;
+  padding: 6px 12px;
+  border: 1px solid rgba(23, 23, 23, 0.08);
+}
+
+/* Header CTA button */
+.bch-header .bch-nav-cta {
+  margin-left: 22px;
+  padding: 10px 20px;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  background: #171717;
+  color: #ffffff;
+  border: 1px solid #171717;
+  font-family: var(--nav-font);
+  font-weight: 600;
+  text-transform: uppercase;
+  border-radius: 2px;
+  white-space: nowrap;
+  transition: all 0.25s ease;
+}
+
+.bch-header .bch-nav-cta:hover {
+  background: #3a3a3a;
+  border-color: #3a3a3a;
+  color: #ffffff;
+}
+
+/* Adjust heading font weights for clean Montserrat hierarchy */
+.bch-section-heading {
+  font-weight: 700;
+  font-size: clamp(1.85rem, 3.1vw, 2.55rem);
+  letter-spacing: -0.02em;
+}
+
+.bch-product-body h3,
+.bch-pillar h3 {
+  font-size: 1.18rem;
+  font-weight: 700;
+}
+
+.bch-vision-quote {
+  font-family: var(--heading-font);
+  font-style: normal;
+  font-weight: 600;
+  font-size: clamp(1.45rem, 2.6vw, 2.15rem);
+}
+
+.bch-footer h4,
+.bch-eyebrow,
+.bch-pillar i,
+.bch-contact-icon {
+  color: #171717;
+}
+
+.bch-footer h4 {
+  color: #edebe6;
+}
+
+.bch-pillar i {
+  color: #edebe6;
+}
+
+.bch-eyebrow-light {
+  color: #edebe6;
+}
+
+@media (max-width: 767px) {
+  .bch-hero-carousel .carousel-item,
+  .bch-slide-inner {
+    min-height: 540px;
+    max-height: none;
+  }
+
+  .bch-slide-inner {
+    padding: 64px 0 84px;
+  }
+
+  .bch-hero-carousel .carousel-control-prev,
+  .bch-hero-carousel .carousel-control-next {
+    display: none;
+  }
+
+  .bch-cat-content {
+    padding: 24px 20px;
+  }
+
+  .bch-cat-visual {
+    min-height: 180px;
+  }
+}
+
+.bch-gallery-item.is-hidden {
+  display: none;
+}
+
+.bch-header .navmenu li:last-child a {
+  padding-right: 0;
 }
