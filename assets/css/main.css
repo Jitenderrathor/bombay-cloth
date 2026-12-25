@@ -3589,6 +3589,12 @@ section,
   z-index: 2;
 }
 
+@media (min-width: 992px) {
+  .bch-slide-col {
+    max-width: 75%;
+  }
+}
+
 .bch-slide-overlay {
   position: absolute;
   inset: 0;
