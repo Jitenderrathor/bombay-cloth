@@ -4976,9 +4976,23 @@ section.light-background,
     height: 36px !important;
   }
 
-  /* Compact Footer on Mobile */
+  /* Compact Footer on Mobile (clears floating bottom buttons cleanly) */
+  .bch-footer {
+    padding-bottom: 66px !important;
+  }
+
   .bch-footer .footer-top {
-    padding-top: 32px !important;
+    padding-top: 28px !important;
+  }
+
+  .bch-footer .footer-links {
+    margin-bottom: 4px !important;
+  }
+
+  .bch-footer .copyright {
+    padding-top: 14px !important;
+    padding-bottom: 12px !important;
+    margin-top: 16px !important;
   }
 
   .bch-footer h4 {
