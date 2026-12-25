@@ -12,43 +12,43 @@
 --------------------------------------------------------------*/
 /* Fonts */
 :root {
-  --default-font: "Roboto",  system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-  --heading-font: "Raleway",  sans-serif;
-  --nav-font: "Poppins",  sans-serif;
+  --default-font: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --heading-font: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --nav-font: "Plus Jakarta Sans", "Poppins", sans-serif;
 }
 
-/* Global Colors - The following color variables are used throughout the website. Updating them here will change the color scheme of the entire website */
+/* Global Colors - Bombay Cloth House (BCH) Heritage Palette */
 :root { 
-  --background-color: #ffffff; /* Background color for the entire website, including individual sections */
-  --default-color: #444444; /* Default color used for the majority of the text content across the entire website */
-  --heading-color: #556270; /* Color for headings, subheadings and title throughout the website */
-  --accent-color: #d9232d; /* Accent color that represents your brand on the website. It's used for buttons, links, and other elements that need to stand out */
-  --surface-color: #ffffff; /* The surface color is used as a background of boxed elements within sections, such as cards, icon boxes, or other elements that require a visual separation from the global background. */
-  --contrast-color: #ffffff; /* Contrast color for text, ensuring readability against backgrounds of accent, heading, or default colors. */
+  --background-color: #ffffff;
+  --default-color: #3f3d39;
+  --heading-color: #161614;
+  --accent-color: #967244;
+  --surface-color: #ffffff;
+  --contrast-color: #ffffff;
 }
 
-/* Nav Menu Colors - The following color variables are used specifically for the navigation menu. They are separate from the global colors to allow for more customization options */
+/* Nav Menu Colors */
 :root {
-  --nav-color: #556270;  /* The default color of the main navmenu links */
-  --nav-hover-color: #d9232d; /* Applied to main navmenu links when they are hovered over or active */
-  --nav-mobile-background-color: #ffffff; /* Used as the background color for mobile navigation menu */
-  --nav-dropdown-background-color: #ffffff; /* Used as the background color for dropdown items that appear when hovering over primary navigation items */
-  --nav-dropdown-color: #556270; /* Used for navigation links of the dropdown items in the navigation menu. */
-  --nav-dropdown-hover-color: #d9232d; /* Similar to --nav-hover-color, this color is applied to dropdown navigation links when they are hovered over. */
+  --nav-color: #2b2926;
+  --nav-hover-color: #967244;
+  --nav-mobile-background-color: #ffffff;
+  --nav-dropdown-background-color: #ffffff;
+  --nav-dropdown-color: #2b2926;
+  --nav-dropdown-hover-color: #967244;
 }
 
-/* Color Presets - These classes override global colors when applied to any section or element, providing reuse of the sam color scheme. */
+/* Color Presets */
 
 .light-background {
-  --background-color: #f2f4f6;
+  --background-color: #f6f4ef;
   --surface-color: #ffffff;
 }
 
 .dark-background {
-  --background-color: #3b4654;
-  --default-color: #ffffff;
+  --background-color: #171614;
+  --default-color: #e7e3dc;
   --heading-color: #ffffff;
-  --surface-color: #444e5b;
+  --surface-color: #22201d;
   --contrast-color: #ffffff;
 }
 
@@ -155,8 +155,14 @@ h6 {
 }
 
 .header .logo img {
-  max-height: 36px;
-  margin-right: 8px;
+  max-height: 50px;
+  width: auto;
+  margin-right: 0;
+  transition: transform 0.3s ease;
+}
+
+.header .logo:hover img {
+  transform: scale(1.02);
 }
 
 .header .logo h1 {
@@ -2492,4 +2498,1064 @@ section,
   padding-left: 5px;
   color: color-mix(in srgb, var(--default-color), transparent 60%);
   font-size: 14px;
+}
+
+/*--------------------------------------------------------------
+# Bombay Cloth House (BCH) Custom Editorial Styles
+--------------------------------------------------------------*/
+.bch-header {
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(22, 22, 20, 0.08);
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+}
+
+.bch-header .navmenu a,
+.bch-header .navmenu a:focus {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 12px 18px;
+  position: relative;
+}
+
+@media (min-width: 1200px) {
+  .bch-header .navmenu li:last-child a {
+    padding-right: 0;
+  }
+
+  .bch-header .navmenu a::after {
+    content: "";
+    position: absolute;
+    left: 18px;
+    right: 18px;
+    bottom: 6px;
+    height: 1.5px;
+    background-color: var(--accent-color);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+
+  .bch-header .navmenu li:last-child a::after {
+    right: 0;
+  }
+
+  .bch-header .navmenu a:hover::after,
+  .bch-header .navmenu a.active::after {
+    transform: scaleX(1);
+  }
+}
+
+/* Eyebrows & Headings */
+.bch-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--nav-font);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent-color);
+  margin-bottom: 16px;
+}
+
+.bch-eyebrow::before {
+  content: "";
+  width: 34px;
+  height: 1px;
+  background-color: var(--accent-color);
+  display: inline-block;
+}
+
+.bch-eyebrow-light {
+  color: #d6b687;
+}
+
+.bch-eyebrow-light::before {
+  background-color: #d6b687;
+}
+
+.bch-section-heading {
+  font-family: var(--heading-font);
+  font-size: clamp(2.1rem, 3.6vw, 3.1rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  margin-bottom: 16px;
+}
+
+.bch-section-sub {
+  font-family: var(--nav-font);
+  font-size: 15px;
+  line-height: 1.7;
+  color: color-mix(in srgb, var(--default-color), transparent 18%);
+  max-width: 660px;
+}
+
+/* Buttons */
+.bch-btn-primary,
+.bch-btn-outline-light,
+.bch-btn-outline-dark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--nav-font);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 15px 28px;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.bch-btn-primary {
+  background-color: var(--accent-color);
+  color: #ffffff;
+  border-color: var(--accent-color);
+}
+
+.bch-btn-primary:hover {
+  background-color: #7e5f36;
+  border-color: #7e5f36;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.bch-btn-outline-light {
+  background-color: transparent;
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.bch-btn-outline-light:hover {
+  background-color: #ffffff;
+  color: #161614;
+  border-color: #ffffff;
+}
+
+.bch-btn-outline-dark {
+  background-color: transparent;
+  color: #161614;
+  border-color: rgba(22, 22, 20, 0.32);
+}
+
+.bch-btn-outline-dark:hover {
+  background-color: #161614;
+  color: #ffffff;
+  border-color: #161614;
+}
+
+/* Hero Section */
+.bch-hero {
+  position: relative;
+  min-height: calc(100vh - 80px);
+  display: flex;
+  align-items: center;
+  padding: 88px 0;
+  background-color: #141311;
+  background-image:
+    linear-gradient(108deg, rgba(16, 15, 13, 0.92) 0%, rgba(20, 19, 16, 0.84) 55%, rgba(24, 22, 19, 0.72) 100%),
+    url("../img/bch/linen-texture.jpg");
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+
+.bch-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 82% 28%, rgba(150, 114, 68, 0.22), transparent 52%);
+}
+
+.bch-hero .container {
+  position: relative;
+  z-index: 2;
+}
+
+.bch-hero-title {
+  font-family: var(--heading-font);
+  font-size: clamp(2.85rem, 5.4vw, 4.75rem);
+  font-weight: 600;
+  line-height: 1.05;
+  color: #ffffff;
+  margin-bottom: 24px;
+  letter-spacing: -0.015em;
+}
+
+.bch-hero-title em {
+  font-style: italic;
+  color: #d6b687;
+  font-weight: 500;
+}
+
+.bch-hero-lead {
+  font-family: var(--nav-font);
+  font-size: 16px;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.82);
+  max-width: 560px;
+  margin-bottom: 36px;
+}
+
+.bch-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.bch-hero-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 36px;
+  backdrop-filter: blur(8px);
+}
+
+.bch-hero-card::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 36px;
+  width: 64px;
+  height: 2px;
+  background-color: #d6b687;
+}
+
+.bch-hero-monogram {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 24px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.bch-hero-monogram img {
+  max-height: 64px;
+  width: auto;
+}
+
+.bch-hero-badge {
+  text-align: right;
+  font-family: var(--nav-font);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #d6b687;
+  line-height: 1.6;
+}
+
+.bch-swatch-stack {
+  display: grid;
+  gap: 10px;
+}
+
+.bch-swatch-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  transition: all 0.3s ease;
+}
+
+.bch-swatch-row:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(214, 182, 135, 0.4);
+  transform: translateX(4px);
+}
+
+.bch-swatch-chip {
+  width: 44px;
+  height: 30px;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background-image: url("../img/bch/linen-texture.jpg");
+  background-size: 160px;
+  background-blend-mode: multiply;
+}
+
+.bch-swatch-label {
+  font-family: var(--nav-font);
+  font-size: 13px;
+  font-weight: 500;
+  color: #f3efe8;
+  margin: 0;
+}
+
+.bch-swatch-idx {
+  margin-left: auto;
+  font-family: var(--heading-font);
+  font-size: 15px;
+  color: #d6b687;
+  letter-spacing: 0.06em;
+}
+
+/* Fabric Tone Helpers (using real linen texture + weave overlays) */
+.fabric-lining {
+  background-color: #d8d0c3;
+  background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.14) 0 1px, transparent 1px 4px), url("../img/bch/linen-texture.jpg");
+  background-blend-mode: multiply;
+}
+
+.fabric-fusible {
+  background-color: #46433e;
+  background-image: radial-gradient(rgba(255,255,255,0.28) 1px, transparent 1px), url("../img/bch/linen-texture.jpg");
+  background-size: 6px 6px, 260px;
+  background-blend-mode: multiply;
+}
+
+.fabric-cotton {
+  background-color: #ebe6dc;
+  background-image: linear-gradient(90deg, rgba(0,0,0,0.04) 50%, transparent 50%), linear-gradient(rgba(0,0,0,0.04) 50%, transparent 50%), url("../img/bch/linen-texture.jpg");
+  background-size: 4px 4px, 4px 4px, 280px;
+  background-blend-mode: multiply;
+}
+
+.fabric-nonwoven {
+  background-color: #8f8a81;
+  background-image: repeating-linear-gradient(-30deg, rgba(255,255,255,0.1) 0 1px, transparent 1px 5px), repeating-linear-gradient(30deg, rgba(0,0,0,0.08) 0 1px, transparent 1px 5px), url("../img/bch/linen-texture.jpg");
+  background-blend-mode: multiply;
+}
+
+.fabric-foam {
+  background-color: #b49a74;
+  background-image: radial-gradient(rgba(255,255,255,0.22) 1.2px, transparent 1.2px), url("../img/bch/linen-texture.jpg");
+  background-size: 5px 5px, 220px;
+  background-blend-mode: multiply;
+}
+
+.fabric-canvas {
+  background-color: #2f2c28;
+  background-image: repeating-linear-gradient(0deg, rgba(255,255,255,0.08) 0 1px, transparent 1px 4px), repeating-linear-gradient(90deg, rgba(255,255,255,0.06) 0 1px, transparent 1px 4px), url("../img/bch/linen-texture.jpg");
+  background-blend-mode: multiply;
+}
+
+/* Heritage Metrics Strip */
+.bch-metrics {
+  padding: 40px 0;
+  border-bottom: 1px solid rgba(22, 22, 20, 0.08);
+}
+
+.bch-metric {
+  padding: 8px 18px;
+  border-left: 1px solid rgba(22, 22, 20, 0.14);
+}
+
+@media (max-width: 767px) {
+  .bch-metric {
+    border-left: none;
+    border-bottom: 1px solid rgba(22, 22, 20, 0.08);
+    padding: 16px 0;
+  }
+}
+
+.bch-metric-value {
+  font-family: var(--heading-font);
+  font-size: 2.3rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--heading-color);
+  margin-bottom: 6px;
+}
+
+.bch-metric-label {
+  font-family: var(--nav-font);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #6b665d;
+  margin: 0;
+}
+
+/* Editorial Framing Card */
+.bch-heritage-frame {
+  position: relative;
+  padding: 52px 40px;
+  background-image:
+    linear-gradient(rgba(246, 244, 239, 0.88), rgba(246, 244, 239, 0.88)),
+    url("../img/bch/linen-texture.jpg");
+  background-size: cover;
+  border: 1px solid rgba(22, 22, 20, 0.1);
+  text-align: center;
+}
+
+.bch-heritage-frame::after {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(150, 114, 68, 0.35);
+  pointer-events: none;
+}
+
+.bch-heritage-frame img {
+  max-width: 240px;
+  width: 75%;
+  height: auto;
+  margin-bottom: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.bch-heritage-frame .bch-frame-tagline {
+  font-family: var(--heading-font);
+  font-size: 1.5rem;
+  font-style: italic;
+  color: #161614;
+  margin-bottom: 8px;
+  position: relative;
+  z-index: 1;
+}
+
+.bch-heritage-frame .bch-frame-meta {
+  font-family: var(--nav-font);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent-color);
+  font-weight: 600;
+  margin: 0;
+  position: relative;
+  z-index: 1;
+}
+
+/* Product Expertise Cards */
+.bch-product-card {
+  background: #ffffff;
+  border: 1px solid rgba(22, 22, 20, 0.09);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+  position: relative;
+}
+
+.bch-product-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(150, 114, 68, 0.55);
+  box-shadow: 0 18px 40px rgba(22, 22, 20, 0.07);
+}
+
+.bch-product-swatch {
+  height: 120px;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(22, 22, 20, 0.08);
+  background-size: cover;
+  background-position: center;
+}
+
+.bch-product-num {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  font-family: var(--heading-font);
+  font-size: 1.35rem;
+  font-weight: 600;
+  padding: 2px 10px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #161614;
+  letter-spacing: 0.05em;
+}
+
+.bch-product-body {
+  padding: 26px 26px 28px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.bch-product-body h3 {
+  font-family: var(--heading-font);
+  font-size: 1.55rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--heading-color);
+  margin-bottom: 12px;
+}
+
+.bch-product-body p {
+  font-family: var(--nav-font);
+  font-size: 14px;
+  line-height: 1.7;
+  color: #5b5750;
+  margin-bottom: 0;
+}
+
+/* Dark Textured Section (Why Choose BCH & Subpage Heroes) */
+.bch-dark-band {
+  background-color: #171614;
+  background-image:
+    linear-gradient(rgba(20, 19, 17, 0.9), rgba(20, 19, 17, 0.92)),
+    url("../img/bch/linen-texture.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+.bch-pillar {
+  padding: 30px 26px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.025);
+  height: 100%;
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.bch-pillar:hover {
+  border-color: rgba(214, 182, 135, 0.55);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.bch-pillar i {
+  font-size: 24px;
+  color: #d6b687;
+  display: inline-block;
+  margin-bottom: 18px;
+}
+
+.bch-pillar h3 {
+  font-family: var(--heading-font);
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 10px;
+}
+
+.bch-pillar p {
+  font-family: var(--nav-font);
+  font-size: 14px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.72);
+  margin: 0;
+}
+
+/* Quality Checklist & Layered Diagram */
+.bch-quality-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  background: #f6f4ef;
+  border-left: 2px solid var(--accent-color);
+  height: 100%;
+}
+
+.bch-quality-item i {
+  color: var(--accent-color);
+  font-size: 17px;
+  line-height: 1.4;
+  flex-shrink: 0;
+}
+
+.bch-quality-item span {
+  font-family: var(--nav-font);
+  font-size: 14px;
+  font-weight: 500;
+  color: #262421;
+  line-height: 1.45;
+}
+
+.bch-layer-card {
+  padding: 36px;
+  border: 1px solid rgba(22, 22, 20, 0.1);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.92)),
+    url("../img/bch/linen-texture.jpg");
+  background-size: cover;
+}
+
+.bch-layer-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.bch-layer {
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid rgba(22, 22, 20, 0.12);
+  background-size: 240px;
+  color: #ffffff;
+  font-family: var(--nav-font);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.bch-layer.is-light {
+  color: #1c1a17;
+}
+
+.bch-layer small {
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  opacity: 0.88;
+}
+
+/* Vision & Closing Quote Band */
+.bch-vision-quote {
+  font-family: var(--heading-font);
+  font-size: clamp(1.75rem, 3.1vw, 2.55rem);
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.38;
+  color: var(--heading-color);
+  max-width: 860px;
+  margin: 0 auto 28px;
+}
+
+.bch-divider {
+  width: 64px;
+  height: 1px;
+  background-color: var(--accent-color);
+  margin: 24px auto;
+}
+
+/* Subpage Hero Banner */
+.bch-page-hero {
+  padding: 76px 0 68px;
+  color: #ffffff;
+  position: relative;
+}
+
+.bch-page-hero h1 {
+  font-family: var(--heading-font);
+  font-size: clamp(2.4rem, 4.4vw, 3.6rem);
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 14px;
+}
+
+.bch-page-hero p {
+  font-family: var(--nav-font);
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.78);
+  max-width: 620px;
+  margin-bottom: 0;
+  line-height: 1.75;
+}
+
+.bch-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--nav-font);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.65);
+  margin-bottom: 18px;
+}
+
+.bch-breadcrumb a {
+  color: #d6b687;
+}
+
+/* Contact Page */
+.bch-contact-card {
+  background: #f6f4ef;
+  border: 1px solid rgba(22, 22, 20, 0.09);
+  padding: 36px;
+  height: 100%;
+}
+
+.bch-contact-info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(22, 22, 20, 0.1);
+}
+
+.bch-contact-info-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.bch-contact-icon {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(150, 114, 68, 0.45);
+  color: var(--accent-color);
+  font-size: 18px;
+  flex-shrink: 0;
+  background: #ffffff;
+}
+
+.bch-contact-info-item h3 {
+  font-family: var(--nav-font);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #161614;
+  margin-bottom: 4px;
+}
+
+.bch-contact-info-item p {
+  font-family: var(--nav-font);
+  font-size: 14px;
+  line-height: 1.65;
+  color: #545049;
+  margin: 0;
+}
+
+.bch-form-card {
+  background: #ffffff;
+  border: 1px solid rgba(22, 22, 20, 0.1);
+  padding: 40px;
+}
+
+.bch-form-card .form-label {
+  font-family: var(--nav-font);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #46433e;
+  margin-bottom: 8px;
+}
+
+.bch-form-card .form-control,
+.bch-form-card .form-select {
+  border-radius: 2px;
+  border: 1px solid rgba(22, 22, 20, 0.18);
+  padding: 12px 14px;
+  font-size: 14px;
+  color: #1c1a17;
+  box-shadow: none;
+}
+
+.bch-form-card .form-control:focus,
+.bch-form-card .form-select:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px rgba(150, 114, 68, 0.14);
+}
+
+.bch-form-status {
+  display: none;
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-left: 3px solid var(--accent-color);
+  background: #f6f4ef;
+  font-size: 14px;
+  color: #2b2926;
+}
+
+/* Footer Refinements */
+.bch-footer {
+  background-color: #141311;
+  background-image:
+    linear-gradient(rgba(18, 17, 15, 0.94), rgba(18, 17, 15, 0.96)),
+    url("../img/bch/linen-texture.jpg");
+  background-size: cover;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.bch-footer .footer-top {
+  padding: 64px 0 40px;
+  border-top: none;
+}
+
+.bch-footer .footer-about .logo img {
+  max-height: 54px;
+  width: auto;
+}
+
+.bch-footer h4 {
+  font-family: var(--nav-font);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #d6b687;
+  margin-bottom: 18px;
+}
+
+.bch-footer .footer-links ul li {
+  padding: 6px 0;
+}
+
+.bch-footer .footer-links ul a {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 14px;
+  transition: color 0.25s ease;
+}
+
+.bch-footer .footer-links ul a:hover {
+  color: #d6b687;
+}
+
+.bch-footer .copyright {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.56);
+  font-size: 13px;
+}
+
+/* Home Query Popup Modal & Floating Trigger */
+.bch-modal .modal-content {
+  border-radius: 2px;
+  border: 1px solid rgba(22, 22, 20, 0.14);
+  box-shadow: 0 28px 80px rgba(16, 15, 13, 0.35);
+  overflow: hidden;
+}
+
+.bch-modal-header {
+  background-color: #171614;
+  background-image:
+    linear-gradient(rgba(20, 19, 17, 0.9), rgba(20, 19, 17, 0.94)),
+    url("../img/bch/linen-texture.jpg");
+  background-size: cover;
+  color: #ffffff;
+  padding: 24px 30px;
+  border-bottom: 2px solid var(--accent-color);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.bch-modal-header h2 {
+  font-family: var(--heading-font);
+  font-size: 2rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 4px;
+  line-height: 1.15;
+}
+
+.bch-modal-header p {
+  font-family: var(--nav-font);
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.74);
+  margin: 0;
+}
+
+.bch-modal-close {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  width: 36px;
+  height: 36px;
+  border-radius: 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.bch-modal-close:hover {
+  background: var(--accent-color);
+  border-color: var(--accent-color);
+  color: #ffffff;
+}
+
+.bch-modal-body {
+  padding: 28px 30px 30px;
+  background: #ffffff;
+}
+
+.bch-modal-body .form-label {
+  font-family: var(--nav-font);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #46433e;
+  margin-bottom: 6px;
+}
+
+.bch-modal-body .form-control,
+.bch-modal-body .form-select {
+  border-radius: 2px;
+  border: 1px solid rgba(22, 22, 20, 0.18);
+  padding: 10px 13px;
+  font-size: 14px;
+  color: #1c1a17;
+  box-shadow: none;
+}
+
+.bch-modal-body .form-control:focus,
+.bch-modal-body .form-select:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px rgba(150, 114, 68, 0.14);
+}
+
+.bch-query-fab {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 995;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #171614;
+  color: #ffffff;
+  border: 1px solid rgba(214, 182, 135, 0.5);
+  padding: 11px 18px;
+  border-radius: 2px;
+  font-family: var(--nav-font);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  box-shadow: 0 10px 26px rgba(16, 15, 13, 0.25);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.bch-query-fab i {
+  color: #d6b687;
+  font-size: 14px;
+}
+
+.bch-query-fab:hover {
+  background-color: var(--accent-color);
+  border-color: var(--accent-color);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.bch-query-fab:hover i {
+  color: #ffffff;
+}
+
+/* Mobile Responsive Refinements */
+@media (max-width: 991px) {
+  .bch-hero {
+    min-height: auto;
+    padding: 64px 0 72px;
+  }
+
+  .bch-hero-card {
+    padding: 28px 24px;
+  }
+
+  .bch-metric {
+    border-left: none;
+    padding: 12px 6px;
+  }
+}
+
+@media (max-width: 575px) {
+  .bch-header {
+    padding: 10px 0;
+  }
+
+  .bch-header .logo img {
+    max-height: 40px;
+  }
+
+  .bch-hero {
+    padding: 48px 0 56px;
+  }
+
+  .bch-hero-lead {
+    font-size: 15px;
+    margin-bottom: 26px;
+  }
+
+  .bch-hero-actions .bch-btn-primary,
+  .bch-hero-actions .bch-btn-outline-light {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .bch-hero-card {
+    padding: 22px 18px;
+  }
+
+  .bch-hero-monogram {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 18px;
+    margin-bottom: 18px;
+  }
+
+  .bch-hero-monogram img {
+    max-height: 48px;
+  }
+
+  .bch-hero-badge {
+    text-align: left;
+    font-size: 10px;
+  }
+
+  .bch-swatch-row {
+    gap: 10px;
+    padding: 10px 10px;
+  }
+
+  .bch-swatch-chip {
+    width: 34px;
+    height: 24px;
+  }
+
+  .bch-swatch-label {
+    font-size: 12px;
+  }
+
+  .bch-heritage-frame,
+  .bch-layer-card,
+  .bch-contact-card,
+  .bch-form-card {
+    padding: 28px 20px;
+  }
+
+  .bch-layer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    padding: 14px 16px;
+    font-size: 12px;
+  }
+
+  .bch-page-hero {
+    padding: 52px 0 46px;
+  }
+
+  .bch-modal-header {
+    padding: 18px 20px;
+  }
+
+  .bch-modal-header h2 {
+    font-size: 1.65rem;
+  }
+
+  .bch-modal-body {
+    padding: 20px;
+  }
+
+  .bch-query-fab {
+    left: 14px;
+    bottom: 14px;
+    padding: 10px 14px;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+  }
+
+  .bch-footer .footer-top {
+    padding: 48px 0 28px;
+  }
 }
