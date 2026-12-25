@@ -8,10 +8,19 @@
 
   function wireHeaderInteractions() {
     var currentPage = getCurrentPage();
+    var categoryPages = [
+      "shoe-lining-fabrics.html",
+      "upper-fabrics.html",
+      "interlinings-reinforcement.html"
+    ];
     var navLinks = document.querySelectorAll("#navmenu > ul > li > a");
     navLinks.forEach(function (link) {
       var href = (link.getAttribute("href") || "").split("#")[0].toLowerCase();
-      if (href === currentPage || (currentPage === "" && href === "index.html")) {
+      var isActive =
+        href === currentPage ||
+        (currentPage === "" && href === "index.html") ||
+        (href === "products.html" && categoryPages.indexOf(currentPage) !== -1);
+      if (isActive) {
         link.classList.add("active");
       } else {
         link.classList.remove("active");
