@@ -4480,3 +4480,485 @@ section,
     height: 40px;
   }
 }
+
+/* ==========================================================================
+   BCH Modern Editorial Web System (v4)
+   Replaces rigid boxed slide-deck aesthetics with soft depth, organic rhythm,
+   rounded geometry, tactile hover states, and refined warm heritage palette.
+   ========================================================================== */
+
+:root {
+  --bch-ink: #1c1917;
+  --bch-muted: #57534e;
+  --bch-brass: #967244;
+  --bch-brass-light: #c8a26a;
+  --bch-brass-dark: #7a5b33;
+  --bch-canvas: #ffffff;
+  --bch-wash: #f9f7f3;
+  --bch-line: rgba(28, 25, 23, 0.07);
+  --bch-shadow-sm: 0 4px 20px rgba(28, 25, 23, 0.04);
+  --bch-shadow-md: 0 12px 34px rgba(28, 25, 23, 0.075);
+  --bch-shadow-lg: 0 22px 48px rgba(28, 25, 23, 0.11);
+  --bch-radius-card: 16px;
+  --bch-radius-media: 14px;
+  --bch-radius-input: 10px;
+}
+
+body {
+  background-color: var(--bch-canvas);
+  color: var(--bch-muted);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Softer breathable vertical rhythm */
+section,
+.section {
+  padding: 72px 0;
+}
+
+section.light-background,
+.section.light-background {
+  background-color: var(--bch-wash);
+}
+
+/* Frosted modern sticky header */
+.bch-header {
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--bch-line);
+  box-shadow: 0 2px 16px rgba(28, 25, 23, 0.03);
+}
+
+.bch-header .navmenu a,
+.bch-header .navmenu a:focus {
+  letter-spacing: 0.08em;
+  font-size: 12.5px;
+  text-transform: none;
+  font-weight: 600;
+}
+
+/* Refined micro-label eyebrow (replaces PPT horizontal bar) */
+.bch-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--nav-font);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bch-brass);
+  margin-bottom: 12px;
+}
+
+.bch-eyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--bch-brass);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.bch-eyebrow-light {
+  color: #dfbf8f;
+}
+
+.bch-eyebrow-light::before {
+  background-color: #dfbf8f;
+}
+
+.bch-section-heading {
+  font-family: var(--heading-font);
+  color: var(--bch-ink);
+  font-weight: 700;
+  font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+}
+
+.bch-section-sub {
+  color: var(--bch-muted);
+  font-size: 15.5px;
+  line-height: 1.75;
+}
+
+/* Soft modern pill buttons */
+.bch-btn-primary,
+.bch-btn-outline-light,
+.bch-btn-outline-dark,
+.bch-btn-white {
+  border-radius: 999px;
+  padding: 13px 26px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: transform 0.22s ease, box-shadow 0.25s ease, background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.bch-btn-primary {
+  background-color: var(--bch-brass);
+  border-color: var(--bch-brass);
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(150, 114, 68, 0.24);
+}
+
+.bch-btn-primary:hover {
+  background-color: var(--bch-brass-dark);
+  border-color: var(--bch-brass-dark);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(150, 114, 68, 0.34);
+}
+
+.bch-btn-outline-dark {
+  background-color: #ffffff;
+  color: var(--bch-ink);
+  border-color: rgba(28, 25, 23, 0.16);
+  box-shadow: var(--bch-shadow-sm);
+}
+
+.bch-btn-outline-dark:hover {
+  background-color: var(--bch-ink);
+  border-color: var(--bch-ink);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: var(--bch-shadow-md);
+}
+
+.bch-btn-white {
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: var(--bch-ink);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.bch-btn-white:hover {
+  background-color: #dfbf8f;
+  border-color: #dfbf8f;
+  color: #1c1917;
+  transform: translateY(-2px);
+}
+
+.bch-btn-outline-light {
+  background-color: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-color: rgba(255, 255, 255, 0.32);
+  color: #ffffff;
+}
+
+.bch-btn-outline-light:hover {
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: var(--bch-ink);
+  transform: translateY(-2px);
+}
+
+/* Hero badge pill & richer cinematic scrim */
+.bch-slide-badge {
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #f3dfbd;
+}
+
+.bch-slide-overlay {
+  background: linear-gradient(95deg, rgba(20, 17, 14, 0.86) 0%, rgba(20, 17, 14, 0.62) 48%, rgba(20, 17, 14, 0.18) 100%);
+}
+
+/* Refined Brand Highlights Strip */
+.bch-highlights-strip {
+  background: var(--bch-wash);
+  border-bottom: 1px solid var(--bch-line);
+}
+
+.bch-highlight-tile {
+  padding: 20px 14px;
+  border-right: 1px solid rgba(28, 25, 23, 0.06);
+}
+
+.bch-highlight-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--bch-ink);
+  letter-spacing: 0.02em;
+}
+
+.bch-highlight-sub {
+  font-size: 0.72rem;
+  color: var(--bch-brass);
+  letter-spacing: 0.08em;
+  margin-bottom: 0;
+}
+
+/* Modern subtle Product Range cards (Homepage top showcase) */
+.bch-range-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 24px;
+  background: var(--bch-wash);
+  border: 1px solid var(--bch-line);
+  border-radius: var(--bch-radius-card);
+  text-decoration: none;
+  box-shadow: var(--bch-shadow-sm);
+  transition: transform 0.26s ease, box-shadow 0.26s ease, background-color 0.26s ease, border-color 0.26s ease;
+}
+
+.bch-range-card:hover {
+  transform: translateY(-4px);
+  background: #ffffff;
+  border-color: rgba(150, 114, 68, 0.28);
+  box-shadow: var(--bch-shadow-md);
+}
+
+.bch-range-card h3 {
+  font-family: var(--heading-font);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--bch-ink);
+  margin: 0;
+  line-height: 1.3;
+}
+
+.bch-range-arrow {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid rgba(28, 25, 23, 0.08);
+  color: var(--bch-brass);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  flex-shrink: 0;
+  transition: background-color 0.24s ease, color 0.24s ease, border-color 0.24s ease, transform 0.24s ease;
+}
+
+.bch-range-card:hover .bch-range-arrow {
+  background: var(--bch-brass);
+  border-color: var(--bch-brass);
+  color: #ffffff;
+  transform: translate(2px, -2px);
+}
+
+.bch-range-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 16px;
+}
+
+.bch-range-chip {
+  font-size: 0.77rem;
+  font-weight: 500;
+  color: #44403c;
+  background: #ffffff;
+  border: 1px solid rgba(28, 25, 23, 0.07);
+  border-radius: 999px;
+  padding: 5px 12px;
+  line-height: 1.2;
+}
+
+.bch-range-card:hover .bch-range-chip {
+  background: var(--bch-wash);
+}
+
+/* Elevated Heritage Frame (Homepage About section) */
+.bch-heritage-frame {
+  border-radius: var(--bch-radius-card);
+  border: 1px solid var(--bch-line);
+  box-shadow: var(--bch-shadow-md);
+  overflow: hidden;
+}
+
+.bch-heritage-frame::after {
+  border-radius: 10px;
+  border-color: rgba(150, 114, 68, 0.24);
+}
+
+/* Tactile modern cards across Home, Products, About & Contact */
+.bch-exp-card,
+.bch-cat-block,
+.bch-gallery-card,
+.bch-contact-card,
+.bch-form-card,
+.bch-industry-card {
+  border-radius: var(--bch-radius-card);
+  border: 1px solid var(--bch-line);
+  box-shadow: var(--bch-shadow-sm);
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.bch-exp-card:hover,
+.bch-cat-block:hover,
+.bch-gallery-card:hover,
+.bch-industry-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(150, 114, 68, 0.26);
+  box-shadow: var(--bch-shadow-md);
+}
+
+.bch-exp-icon {
+  border-radius: 12px;
+  width: 50px;
+  height: 50px;
+  font-size: 22px;
+  background: var(--bch-wash);
+  border: 1px solid rgba(150, 114, 68, 0.16);
+}
+
+.bch-exp-num {
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 4px 11px;
+  background: var(--bch-wash);
+  color: var(--bch-brass);
+}
+
+.bch-exp-link {
+  letter-spacing: 0.1em;
+  font-size: 11px;
+}
+
+/* Category row chips & tags */
+.bch-cat-tag {
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  background: rgba(28, 25, 23, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.bch-sub-list li {
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 12px;
+  background: var(--bch-wash);
+  border: 1px solid rgba(28, 25, 23, 0.07);
+}
+
+.bch-cat-content {
+  padding: 38px 40px;
+}
+
+.bch-cat-content h2 {
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+  color: var(--bch-ink);
+}
+
+/* Soft modern dark bands with warm espresso gradient & subtle glass tiles */
+.bch-dark-band,
+.bch-cta-band,
+.bch-page-hero.bch-dark-band {
+  background:
+    radial-gradient(circle at 82% 20%, rgba(198, 155, 92, 0.14) 0%, transparent 48%),
+    linear-gradient(135deg, #1b1815 0%, #27211b 100%);
+  color: #ffffff;
+}
+
+.bch-cta-band {
+  padding: 78px 0;
+}
+
+.bch-pillar {
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 14px;
+  padding: 24px 20px;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.bch-pillar:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.075);
+  border-color: rgba(214, 182, 135, 0.34);
+}
+
+.bch-pillar h3 {
+  color: #faf8f5;
+  letter-spacing: -0.01em;
+}
+
+.bch-pillar p {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* Quality items & About page rounded photo cards */
+.bch-quality-item {
+  border-radius: 10px;
+  border: 1px solid var(--bch-line);
+  border-left: 3px solid var(--bch-brass);
+  box-shadow: var(--bch-shadow-sm);
+}
+
+/* Modern inputs, contact cards & popup modal */
+.bch-form-card .form-control,
+.bch-form-card .form-select,
+.bch-modal .form-control,
+.bch-modal .form-select {
+  border-radius: var(--bch-radius-input);
+  border-color: rgba(28, 25, 23, 0.12);
+  padding: 12px 15px;
+  background-color: #fbfaf8;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.bch-form-card .form-control:focus,
+.bch-form-card .form-select:focus,
+.bch-modal .form-control:focus,
+.bch-modal .form-select:focus {
+  background-color: #ffffff;
+  border-color: var(--bch-brass);
+  box-shadow: 0 0 0 3px rgba(150, 114, 68, 0.14);
+}
+
+.bch-contact-icon {
+  border-radius: 12px;
+  background: var(--bch-wash);
+  border: 1px solid rgba(150, 114, 68, 0.16);
+}
+
+.bch-modal .modal-content {
+  border-radius: 18px;
+  border: 1px solid var(--bch-line);
+  overflow: hidden;
+  box-shadow: var(--bch-shadow-lg);
+}
+
+@media (max-width: 767px) {
+  section,
+  .section {
+    padding: 50px 0;
+  }
+
+  .bch-cat-content {
+    padding: 24px 22px;
+  }
+
+  .bch-range-card {
+    padding: 20px;
+  }
+
+  .bch-cta-band {
+    padding: 58px 0;
+  }
+}
