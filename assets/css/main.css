@@ -3586,7 +3586,7 @@ section,
   }
 
   .bch-footer .footer-top {
-    padding: 48px 0 28px;
+    padding: 44px 20px 24px;
   }
 }
 
@@ -4686,8 +4686,8 @@ section.light-background,
 
   .container,
   .container-fluid {
-    padding-left: 16px;
-    padding-right: 16px;
+    padding-left: 20px !important;
+    padding-right: 20px !important;
   }
 
   section,
@@ -4767,7 +4767,17 @@ section.light-background,
   }
 
   .bch-slide-inner {
-    padding: 36px 0 50px !important;
+    padding: 36px 20px 50px !important;
+  }
+
+  .bch-slide-inner > .row {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  .bch-slide-inner > .row > [class*="col-"] {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
   }
 
   .bch-slide-badge {
@@ -4982,7 +4992,7 @@ section.light-background,
   }
 
   .bch-footer .footer-top {
-    padding-top: 28px !important;
+    padding: 28px 20px 18px !important;
   }
 
   .bch-footer .footer-links {
@@ -4990,8 +5000,7 @@ section.light-background,
   }
 
   .bch-footer .copyright {
-    padding-top: 14px !important;
-    padding-bottom: 12px !important;
+    padding: 14px 20px 12px !important;
     margin-top: 16px !important;
   }
 
@@ -5161,7 +5170,7 @@ section.light-background,
 }
 
 .bch-slide-inner {
-  padding: 52px 0 64px;
+  padding: 52px 20px 64px;
 }
 
 .bch-slide-badge {
@@ -5206,7 +5215,7 @@ section.light-background,
   }
 
   .bch-slide-inner {
-    padding: 44px 0 60px;
+    padding: 44px 20px 60px;
   }
 }
 
