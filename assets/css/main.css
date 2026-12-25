@@ -3956,6 +3956,31 @@ section,
     linear-gradient(135deg, #1b2d45 0%, #2b4e73 48%, #5e4c3a 100%);
   background-size: 36px 36px, 36px 36px, cover;
 }
+.gal-denim {
+  background-color: #243952;
+  background-image:
+    repeating-linear-gradient(-45deg, rgba(255,255,255,0.08) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(45deg, rgba(10,20,34,0.18) 0 1px, transparent 1px 6px),
+    linear-gradient(135deg, #1a2b40 0%, #2f4d70 52%, #4a6b8c 100%);
+  background-size: 8px 8px, 12px 12px, cover;
+}
+.gal-coated-rich {
+  background-color: #2c2a27;
+  background-image:
+    radial-gradient(rgba(214,182,135,0.42) 1.2px, transparent 1.2px),
+    radial-gradient(rgba(255,255,255,0.14) 1px, transparent 1px),
+    linear-gradient(135deg, #1f1e1b 0%, #3d3933 55%, #5b554c 100%);
+  background-size: 10px 10px, 10px 10px, cover;
+  background-position: 0 0, 5px 5px, center;
+}
+.gal-nonwoven-rich {
+  background-color: #d8d4cb;
+  background-image:
+    repeating-linear-gradient(28deg, rgba(255,255,255,0.38) 0 1px, transparent 1px 9px),
+    repeating-linear-gradient(-38deg, rgba(120,114,104,0.16) 0 1px, transparent 1px 8px),
+    linear-gradient(135deg, #ebe7df 0%, #cfc9be 55%, #b8b1a5 100%);
+  background-size: 20px 20px, 18px 18px, cover;
+}
 .gal-fusible {
   background-color: #2b2b2b;
   background-image: radial-gradient(rgba(255,255,255,0.36) 1px, transparent 1px), url("../img/bch/linen-texture.jpg");
