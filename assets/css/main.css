@@ -4765,10 +4765,44 @@ section.light-background,
   color: #ffffff;
 }
 
+/* Balanced edge-to-edge rows for #bchCollectionGrid (5 Shoe Lining + 4 Upper + 4 Interlinings) */
+#bchCollectionGrid {
+  display: flex;
+  flex-wrap: wrap;
+  margin-left: -6px;
+  margin-right: -6px;
+}
+
+#bchCollectionGrid > .bch-gallery-item {
+  padding: 6px;
+  flex: 0 0 50%;
+  max-width: 50%;
+}
+
+@media (min-width: 576px) {
+  #bchCollectionGrid > .bch-gallery-item {
+    flex: 0 0 33.3333%;
+    max-width: 33.3333%;
+  }
+}
+
+@media (min-width: 992px) {
+  #bchCollectionGrid > .bch-gallery-item[data-category="linings"] {
+    flex: 0 0 20%;
+    max-width: 20%;
+  }
+
+  #bchCollectionGrid > .bch-gallery-item[data-category="upper"],
+  #bchCollectionGrid > .bch-gallery-item[data-category="interlinings"] {
+    flex: 0 0 25%;
+    max-width: 25%;
+  }
+}
+
 .bch-swatch-tile {
   position: relative;
   display: block;
-  height: 152px;
+  height: 128px;
   border-radius: 12px;
   overflow: hidden;
   background-color: #ebe7df;
