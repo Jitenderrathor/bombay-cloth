@@ -4686,13 +4686,13 @@ section.light-background,
 
   .container,
   .container-fluid {
-    padding-left: 20px !important;
-    padding-right: 20px !important;
+    padding-left: 22px !important;
+    padding-right: 22px !important;
   }
 
   section,
   .section {
-    padding: 28px 0 !important;
+    padding: 44px 0 !important;
   }
 
   .bch-header {
@@ -4704,7 +4704,7 @@ section.light-background,
   }
 
   .bch-page-hero.bch-dark-band {
-    padding: 34px 0 30px !important;
+    padding: 44px 0 38px !important;
   }
 
   .bch-page-hero .bch-breadcrumb {
@@ -4809,7 +4809,7 @@ section.light-background,
 
   /* Trimmer CTA Band */
   .bch-cta-band {
-    padding: 30px 0 !important;
+    padding: 44px 0 !important;
   }
 
   .bch-cta-band h2 {
@@ -4868,32 +4868,32 @@ section.light-background,
   }
 
   .bch-heritage-frame {
-    padding: 28px 24px !important;
-  }
-
-  .bch-heritage-frame::after {
-    inset: 10px;
+    padding: 28px 20px !important;
   }
 
   .bch-heritage-frame .bch-frame-tagline {
-    font-size: 0.92rem !important;
+    font-size: 0.86rem !important;
     line-height: 1.45 !important;
-    margin-bottom: 8px !important;
+    margin-bottom: 6px !important;
   }
 
   .bch-heritage-frame .bch-frame-meta {
-    font-size: 9.5px !important;
-    letter-spacing: 0.12em !important;
+    font-size: 8.5px !important;
+    letter-spacing: 0.1em !important;
     white-space: nowrap;
   }
 
   .bch-heritage-frame img {
-    max-width: 135px !important;
-    margin-bottom: 14px !important;
+    max-width: 120px !important;
+    margin-bottom: 12px !important;
   }
 
   .bch-highlight-tile {
-    padding: 10px 8px !important;
+    padding: 12px 10px !important;
+  }
+
+  .bch-highlight-tile:nth-child(2n) {
+    border-right: 0 !important;
   }
 
   .bch-highlight-title {
@@ -5596,9 +5596,10 @@ section.light-background,
   overflow: hidden;
 }
 
+/* Remove inner double border on heritage frame */
 .bch-heritage-frame::after {
-  border-radius: 10px;
-  border-color: rgba(150, 114, 68, 0.24);
+  display: none !important;
+  content: none !important;
 }
 
 /* Tactile modern cards across Home, Products, About & Contact */

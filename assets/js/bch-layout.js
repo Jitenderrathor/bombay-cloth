@@ -90,11 +90,11 @@
           var currentY = window.scrollY || 0;
           var menuOpen = document.body.classList.contains("mobile-nav-active");
 
-          if (menuOpen || currentY <= 80) {
+          if (menuOpen || currentY <= 120) {
             headerEl.classList.remove("bch-header-hidden");
-          } else if (currentY > lastScrollY + 6 && currentY > 120) {
+          } else if (currentY > lastScrollY + 18 && currentY > 180) {
             headerEl.classList.add("bch-header-hidden");
-          } else if (currentY < lastScrollY - 4) {
+          } else if (currentY < lastScrollY - 10) {
             headerEl.classList.remove("bch-header-hidden");
           }
 
