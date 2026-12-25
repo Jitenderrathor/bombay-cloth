@@ -8,7 +8,7 @@
 
   function wireHeaderInteractions() {
     var currentPage = getCurrentPage();
-    var navLinks = document.querySelectorAll("#navmenu a");
+    var navLinks = document.querySelectorAll("#navmenu > ul > li > a");
     navLinks.forEach(function (link) {
       var href = (link.getAttribute("href") || "").split("#")[0].toLowerCase();
       if (href === currentPage || (currentPage === "" && href === "index.html")) {
@@ -18,6 +18,21 @@
       }
     });
 
+    var dropdownToggles = document.querySelectorAll("#navmenu .toggle-dropdown");
+    dropdownToggles.forEach(function (icon) {
+      if (icon.dataset.bchBound) return;
+      icon.dataset.bchBound = "1";
+      icon.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var parentLink = icon.parentNode;
+        var submenu = parentLink.nextElementSibling;
+        parentLink.classList.toggle("active");
+        if (submenu) submenu.classList.toggle("dropdown-active");
+      });
+    });
+
+    var allLinks = document.querySelectorAll("#navmenu a");
     var toggleBtn = document.querySelector(".mobile-nav-toggle");
     if (toggleBtn && !toggleBtn.dataset.bchBound) {
       toggleBtn.dataset.bchBound = "1";
@@ -28,7 +43,7 @@
       });
     }
 
-    navLinks.forEach(function (link) {
+    allLinks.forEach(function (link) {
       if (link.dataset.bchBound) return;
       link.dataset.bchBound = "1";
       link.addEventListener("click", function () {
