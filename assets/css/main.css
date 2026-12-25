@@ -3943,9 +3943,12 @@ section,
   background-blend-mode: multiply;
 }
 .gal-printed {
-  background-color: #dedad1;
-  background-image: repeating-linear-gradient(135deg, rgba(23,23,23,0.12) 0 2px, transparent 2px 12px), url("../img/bch/linen-texture.jpg");
-  background-blend-mode: multiply;
+  background-color: #1f334d;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.16) 0 2px, transparent 2px 18px, rgba(114,166,214,0.22) 18px 24px, transparent 24px 36px),
+    repeating-linear-gradient(0deg, rgba(255,255,255,0.14) 0 2px, transparent 2px 18px, rgba(150,114,68,0.24) 18px 22px, transparent 22px 36px),
+    linear-gradient(135deg, #1b2d45 0%, #2b4e73 48%, #5e4c3a 100%);
+  background-size: 36px 36px, 36px 36px, cover;
 }
 .gal-fusible {
   background-color: #2b2b2b;
