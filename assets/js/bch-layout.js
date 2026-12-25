@@ -64,6 +64,18 @@
       });
     });
 
+    var navmenuEl = document.getElementById("navmenu");
+    if (navmenuEl && !navmenuEl.dataset.bchBackdropBound) {
+      navmenuEl.dataset.bchBackdropBound = "1";
+      navmenuEl.addEventListener("click", function (e) {
+        if (e.target === navmenuEl && document.body.classList.contains("mobile-nav-active") && toggleBtn) {
+          document.body.classList.remove("mobile-nav-active");
+          toggleBtn.classList.add("bi-list");
+          toggleBtn.classList.remove("bi-x");
+        }
+      });
+    }
+
     // Hide header on scroll down, reveal smoothly on scroll up or near top
     var headerEl = document.getElementById("header");
     if (headerEl && !headerEl.dataset.bchScrollBound) {

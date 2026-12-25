@@ -4522,13 +4522,53 @@ section.light-background,
   background-color: #f8f6f2;
 }
 
-/* Frosted modern sticky header */
+/* Solid crisp sticky header (no backdrop-filter/will-change so mobile fixed menu never clips inside header) */
 .bch-header {
-  background-color: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background-color: rgba(255, 255, 255, 0.98);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  will-change: auto;
   border-bottom: 1px solid var(--bch-line);
   box-shadow: 0 2px 16px rgba(28, 25, 23, 0.03);
+}
+
+@media (max-width: 1199px) {
+  body.mobile-nav-active .bch-header {
+    transform: none !important;
+  }
+
+  body.mobile-nav-active .navmenu {
+    position: fixed;
+    inset: 0;
+    background: rgba(24, 21, 18, 0.68);
+    overflow-y: auto;
+    z-index: 9998;
+  }
+
+  body.mobile-nav-active .navmenu > ul {
+    position: fixed;
+    top: 72px;
+    left: 16px;
+    right: 16px;
+    bottom: auto;
+    max-height: calc(100vh - 96px);
+    padding: 12px 0;
+    border-radius: 14px;
+    background-color: #ffffff;
+    box-shadow: 0 20px 48px rgba(24, 21, 18, 0.24);
+    overflow-y: auto;
+    display: block;
+    z-index: 9999;
+  }
+
+  body.mobile-nav-active .mobile-nav-toggle {
+    position: fixed;
+    top: 16px;
+    right: 18px;
+    color: #ffffff;
+    font-size: 32px;
+    z-index: 10001;
+  }
 }
 
 .bch-header .navmenu a,
@@ -4904,6 +4944,29 @@ section.light-background,
   font-family: var(--heading-font);
   font-size: 0.82rem;
   font-weight: 700;
+}
+
+/* Inner page hero background image with crisp readable dark overlay */
+.bch-page-hero.bch-dark-band {
+  position: relative;
+  background-color: #262320;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+}
+
+.bch-page-hero.bch-dark-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, rgba(24, 21, 18, 0.88) 0%, rgba(24, 21, 18, 0.74) 55%, rgba(24, 21, 18, 0.58) 100%);
+  z-index: 0;
+}
+
+.bch-page-hero.bch-dark-band > .container {
+  position: relative;
+  z-index: 1;
 }
 
 /* Header Brand Lockup (Logo + Bombay Cloth House / Established in 1948) */
