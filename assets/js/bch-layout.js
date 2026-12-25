@@ -112,7 +112,7 @@
   }
 
   function loadSharedLayout() {
-    injectFragment("bch-header-mount", "header.html", wireHeaderInteractions);
+    injectFragment("bch-header-mount", "header.html?v=2", wireHeaderInteractions);
     injectFragment("bch-footer-mount", "footer.html");
   }
 

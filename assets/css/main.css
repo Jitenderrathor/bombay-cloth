@@ -4906,6 +4906,60 @@ section.light-background,
   font-weight: 700;
 }
 
+/* Header Brand Lockup (Logo + Bombay Cloth House / Established in 1948) */
+.bch-brand-lockup {
+  gap: 12px;
+  text-decoration: none;
+}
+
+.bch-brand-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-left: 1px solid rgba(36, 34, 31, 0.14);
+  padding-left: 12px;
+  line-height: 1.15;
+}
+
+.bch-brand-name {
+  font-family: var(--heading-font);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--bch-ink);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.bch-brand-estd {
+  font-family: var(--nav-font);
+  font-size: 0.63rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bch-brass);
+  margin-top: 3px;
+  white-space: nowrap;
+}
+
+@media (max-width: 575px) {
+  .bch-brand-lockup {
+    gap: 8px;
+  }
+
+  .bch-brand-text {
+    padding-left: 9px;
+  }
+
+  .bch-brand-name {
+    font-size: 0.84rem;
+  }
+
+  .bch-brand-estd {
+    font-size: 0.56rem;
+    letter-spacing: 0.1em;
+  }
+}
+
 /* Calm, muted charcoal Brand Highlights Strip */
 .bch-highlights-strip {
   background: #2c2a27;
