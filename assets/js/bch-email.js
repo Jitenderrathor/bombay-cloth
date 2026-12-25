@@ -39,6 +39,8 @@
     var nameField = form.elements.name;
     var emailField = form.elements.email;
     var phoneField = form.elements.phone;
+    var companyField = form.elements.company;
+    var productField = form.elements.product;
     var messageField = form.elements.message;
 
     // Name: required, min 2 characters, must contain at least one letter
@@ -46,7 +48,7 @@
     var nameOk = nameVal.length >= 2 && /[a-zA-Z]/.test(nameVal);
     markField(nameField, nameOk);
     if (!nameOk) {
-      errors.push("Enter your full name (at least 2 characters).");
+      errors.push("Enter your name (at least 2 characters).");
       if (!firstInvalid) firstInvalid = nameField;
     }
 
@@ -59,18 +61,32 @@
       if (!firstInvalid) firstInvalid = emailField;
     }
 
-    // Phone: optional, but if provided must contain 10-15 digits
+    // Mobile Number: required, 10-15 digits
     var phoneVal = phoneField ? phoneField.value.trim() : "";
-    if (phoneVal.length > 0) {
-      var cleanedPhone = phoneVal.replace(/[\s\-().]/g, "");
-      var phoneOk = /^\+?\d{10,15}$/.test(cleanedPhone);
-      markField(phoneField, phoneOk);
-      if (!phoneOk) {
-        errors.push("Enter a valid phone number (10 to 15 digits).");
-        if (!firstInvalid) firstInvalid = phoneField;
-      }
-    } else if (phoneField) {
-      phoneField.classList.remove("is-valid", "is-invalid");
+    var cleanedPhone = phoneVal.replace(/[\s\-().]/g, "");
+    var phoneOk = /^\+?\d{10,15}$/.test(cleanedPhone);
+    markField(phoneField, phoneOk);
+    if (!phoneOk) {
+      errors.push("Enter a valid mobile number (10 to 15 digits).");
+      if (!firstInvalid) firstInvalid = phoneField;
+    }
+
+    // Company: required, min 2 characters
+    var companyVal = companyField ? companyField.value.trim() : "";
+    var companyOk = companyVal.length >= 2;
+    markField(companyField, companyOk);
+    if (!companyOk) {
+      errors.push("Enter your company name.");
+      if (!firstInvalid) firstInvalid = companyField;
+    }
+
+    // Product Interested In: required
+    var productVal = productField ? productField.value.trim() : "";
+    var productOk = productVal.length > 0;
+    markField(productField, productOk);
+    if (!productOk) {
+      errors.push("Select a product category.");
+      if (!firstInvalid) firstInvalid = productField;
     }
 
     // Message: required, min 10 characters
@@ -78,7 +94,7 @@
     var msgOk = msgVal.length >= 10;
     markField(messageField, msgOk);
     if (!msgOk) {
-      errors.push("Enter your enquiry message (at least 10 characters).");
+      errors.push("Enter your message (at least 10 characters).");
       if (!firstInvalid) firstInvalid = messageField;
     }
 
