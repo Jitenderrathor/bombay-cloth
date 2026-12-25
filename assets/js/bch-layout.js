@@ -54,6 +54,34 @@
         }
       });
     });
+
+    // Hide header on scroll down, reveal smoothly on scroll up or near top
+    var headerEl = document.getElementById("header");
+    if (headerEl && !headerEl.dataset.bchScrollBound) {
+      headerEl.dataset.bchScrollBound = "1";
+      var lastScrollY = window.scrollY || 0;
+      var ticking = false;
+
+      window.addEventListener("scroll", function () {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(function () {
+          var currentY = window.scrollY || 0;
+          var menuOpen = document.body.classList.contains("mobile-nav-active");
+
+          if (menuOpen || currentY <= 80) {
+            headerEl.classList.remove("bch-header-hidden");
+          } else if (currentY > lastScrollY + 6 && currentY > 120) {
+            headerEl.classList.add("bch-header-hidden");
+          } else if (currentY < lastScrollY - 4) {
+            headerEl.classList.remove("bch-header-hidden");
+          }
+
+          lastScrollY = currentY <= 0 ? 0 : currentY;
+          ticking = false;
+        });
+      }, { passive: true });
+    }
   }
 
   function injectFragment(mountId, url, onDone) {

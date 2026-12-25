@@ -2510,6 +2510,12 @@ section,
   border-bottom: 1px solid rgba(22, 22, 20, 0.08);
   background-color: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(10px);
+  transition: transform 0.32s ease, box-shadow 0.32s ease, background-color 0.32s ease;
+  will-change: transform;
+}
+
+.bch-header.bch-header-hidden {
+  transform: translateY(-100%);
 }
 
 .bch-header .navmenu a,

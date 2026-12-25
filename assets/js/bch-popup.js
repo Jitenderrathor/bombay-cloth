@@ -2,8 +2,8 @@
   "use strict";
 
   // Delay before auto-opening the Send Query popup (in milliseconds).
-  // Set to 10 seconds per requirement; change to 30000 for 30 seconds.
-  var POPUP_DELAY_MS = 10000;
+  // Set to 20 seconds per requirement.
+  var POPUP_DELAY_MS = 20000;
   var DISMISSED_KEY = "bch_query_popup_dismissed";
   var ARRIVAL_KEY = "bch_site_arrival_ts";
 
