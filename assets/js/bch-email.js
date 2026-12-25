@@ -71,13 +71,12 @@
       if (!firstInvalid) firstInvalid = phoneField;
     }
 
-    // Company: required, min 2 characters
-    var companyVal = companyField ? companyField.value.trim() : "";
-    var companyOk = companyVal.length >= 2;
-    markField(companyField, companyOk);
-    if (!companyOk) {
-      errors.push("Enter your company name.");
-      if (!firstInvalid) firstInvalid = companyField;
+    // Company: optional
+    if (companyField) {
+      companyField.classList.remove("is-valid", "is-invalid");
+      if (companyField.value.trim().length > 0) {
+        companyField.classList.add("is-valid");
+      }
     }
 
     // Product Interested In: required
@@ -89,13 +88,12 @@
       if (!firstInvalid) firstInvalid = productField;
     }
 
-    // Message: required, min 10 characters
-    var msgVal = messageField ? messageField.value.trim() : "";
-    var msgOk = msgVal.length >= 10;
-    markField(messageField, msgOk);
-    if (!msgOk) {
-      errors.push("Enter your message (at least 10 characters).");
-      if (!firstInvalid) firstInvalid = messageField;
+    // Message: optional
+    if (messageField) {
+      messageField.classList.remove("is-valid", "is-invalid");
+      if (messageField.value.trim().length > 0) {
+        messageField.classList.add("is-valid");
+      }
     }
 
     return {
@@ -152,7 +150,7 @@
 
       setStatus(statusEl, "Sending your enquiry...", "sending");
 
-      var rawMessage = (form.elements.message && form.elements.message.value.trim()) || "";
+      var rawMessage = (form.elements.message && form.elements.message.value.trim()) || "Not provided";
       var quantity = (form.elements.quantity && form.elements.quantity.value.trim()) || "";
       var fullMessage = quantity
         ? "Quantity Required: " + quantity + "\n\n" + rawMessage
