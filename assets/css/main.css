@@ -4643,6 +4643,160 @@ section.light-background,
   }
 }
 
+/* Mobile Responsive Typography, Button & Spacing Polish (<= 767px) */
+@media (max-width: 767px) {
+  section,
+  .section {
+    padding: 34px 0;
+  }
+
+  .bch-page-hero.bch-dark-band {
+    padding: 40px 0 36px;
+  }
+
+  .bch-page-hero .bch-breadcrumb {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+    row-gap: 2px;
+  }
+
+  .bch-page-hero.bch-dark-band h1 {
+    font-size: 1.55rem !important;
+    line-height: 1.2 !important;
+    margin-bottom: 10px !important;
+  }
+
+  .bch-page-hero.bch-dark-band p {
+    font-size: 0.88rem !important;
+    line-height: 1.6 !important;
+    margin-bottom: 0;
+  }
+
+  .bch-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    margin-bottom: 8px;
+  }
+
+  .bch-section-heading {
+    font-size: 1.32rem !important;
+    line-height: 1.24 !important;
+    margin-bottom: 10px;
+  }
+
+  .bch-section-sub,
+  .section p {
+    font-size: 0.88rem;
+    line-height: 1.65;
+  }
+
+  .bch-slide-title {
+    font-size: 1.5rem !important;
+    line-height: 1.18 !important;
+    margin-bottom: 8px !important;
+  }
+
+  .bch-slide-subtitle {
+    font-size: 0.88rem !important;
+    margin-bottom: 8px !important;
+  }
+
+  .bch-slide-copy {
+    font-size: 0.82rem !important;
+    line-height: 1.55 !important;
+    margin-bottom: 16px !important;
+  }
+
+  .bch-cta-band {
+    padding: 36px 0;
+  }
+
+  .bch-cta-band h2 {
+    font-size: 1.38rem !important;
+    line-height: 1.24;
+    margin-bottom: 8px;
+  }
+
+  .bch-cta-band p {
+    font-size: 0.86rem;
+    line-height: 1.6;
+    margin-bottom: 18px;
+  }
+
+  .bch-btn-primary,
+  .bch-btn-outline-light,
+  .bch-btn-outline-dark,
+  .bch-btn-white,
+  .bch-hero-carousel .bch-btn-white,
+  .bch-hero-carousel .bch-btn-outline-light {
+    padding: 9px 18px;
+    font-size: 10.5px;
+    letter-spacing: 0.07em;
+    gap: 7px;
+  }
+
+  .bch-cat-content {
+    padding: 18px 16px;
+  }
+
+  .bch-cat-content h2 {
+    font-size: 1.15rem;
+    margin-bottom: 8px;
+  }
+
+  .bch-range-card {
+    padding: 16px;
+  }
+
+  .bch-range-card h3 {
+    font-size: 0.94rem;
+  }
+
+  .bch-highlight-tile {
+    padding: 12px 10px;
+  }
+
+  .bch-highlight-title {
+    font-size: 0.78rem;
+  }
+
+  .bch-highlight-sub {
+    font-size: 0.62rem;
+  }
+
+  .bch-pillar {
+    padding: 16px 14px !important;
+  }
+
+  .bch-pillar h3 {
+    font-size: 0.9rem !important;
+  }
+
+  .bch-pillar p {
+    font-size: 0.8rem !important;
+  }
+
+  .bch-filter-btn {
+    padding: 5px 12px;
+    font-size: 10px;
+  }
+
+  .bch-swatch-tile {
+    height: 112px;
+  }
+
+  .bch-swatch-title {
+    font-size: 0.8rem;
+  }
+
+  .bch-sub-list li {
+    padding: 4px 10px;
+    font-size: 11px;
+  }
+}
+
 .bch-header .navmenu a,
 .bch-header .navmenu a:focus {
   letter-spacing: 0.08em;
