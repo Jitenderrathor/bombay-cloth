@@ -4867,12 +4867,28 @@ section.light-background,
     padding: 18px 16px !important;
   }
 
+  .bch-heritage-frame {
+    padding: 28px 24px !important;
+  }
+
+  .bch-heritage-frame::after {
+    inset: 10px;
+  }
+
   .bch-heritage-frame .bch-frame-tagline {
-    font-size: 1.05rem !important;
+    font-size: 0.92rem !important;
+    line-height: 1.45 !important;
+    margin-bottom: 8px !important;
+  }
+
+  .bch-heritage-frame .bch-frame-meta {
+    font-size: 9.5px !important;
+    letter-spacing: 0.12em !important;
+    white-space: nowrap;
   }
 
   .bch-heritage-frame img {
-    max-width: 150px !important;
+    max-width: 135px !important;
     margin-bottom: 14px !important;
   }
 
