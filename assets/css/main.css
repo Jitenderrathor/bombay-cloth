@@ -3664,7 +3664,9 @@ section,
 .bch-hero-carousel .carousel-indicators {
   bottom: 28px;
   margin-bottom: 0;
+  padding: 0;
   gap: 8px;
+  align-items: center;
 }
 
 .bch-hero-carousel .carousel-indicators button {
@@ -3672,6 +3674,8 @@ section,
   height: 3px;
   border-radius: 0;
   border: none;
+  margin: 0;
+  padding: 0;
   background-color: rgba(255, 255, 255, 0.35);
   opacity: 1;
   transition: all 0.3s ease;

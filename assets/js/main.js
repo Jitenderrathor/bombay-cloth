@@ -109,9 +109,10 @@
   window.addEventListener('load', aosInit);
 
   /**
-   * Auto generate the carousel indicators
+   * Auto generate the carousel indicators (only when none are already defined in HTML)
    */
   document.querySelectorAll('.carousel-indicators').forEach((carouselIndicator) => {
+    if (carouselIndicator.children.length > 0) return;
     carouselIndicator.closest('.carousel').querySelectorAll('.carousel-item').forEach((carouselItem, index) => {
       if (index === 0) {
         carouselIndicator.innerHTML += `<li data-bs-target="#${carouselIndicator.closest('.carousel').id}" data-bs-slide-to="${index}" class="active"></li>`;
