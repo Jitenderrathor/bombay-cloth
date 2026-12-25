@@ -10,9 +10,8 @@
   function buildPopupMarkup() {
     var wrapper = document.createElement("div");
     wrapper.innerHTML = [
-      '<button type="button" class="bch-query-fab" data-bs-toggle="modal" data-bs-target="#bchQueryModal" aria-label="Open Send Query form">',
+      '<button type="button" class="bch-query-fab" data-bs-toggle="modal" data-bs-target="#bchQueryModal" aria-label="Send Query" title="Send Query">',
       '  <i class="bi bi-chat-left-text"></i>',
-      '  <span>Send Query</span>',
       '</button>',
       '<div class="modal fade bch-modal" id="bchQueryModal" tabindex="-1" aria-labelledby="bchQueryModalLabel" aria-hidden="true">',
       '  <div class="modal-dialog modal-dialog-centered modal-lg">',

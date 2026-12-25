@@ -3433,34 +3433,34 @@ section,
   left: 20px;
   bottom: 20px;
   z-index: 995;
+  width: 54px;
+  height: 54px;
+  padding: 0;
+  border-radius: 50%;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
   background-color: #171614;
   color: #ffffff;
-  border: 1px solid rgba(214, 182, 135, 0.5);
-  padding: 11px 18px;
-  border-radius: 2px;
-  font-family: var(--nav-font);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  box-shadow: 0 10px 26px rgba(16, 15, 13, 0.25);
+  border: 1.5px solid rgba(214, 182, 135, 0.6);
+  box-shadow: 0 10px 26px rgba(16, 15, 13, 0.28);
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
 }
 
 .bch-query-fab i {
   color: #d6b687;
-  font-size: 14px;
+  font-size: 21px;
+  line-height: 0;
+  transition: color 0.25s ease;
 }
 
 .bch-query-fab:hover {
   background-color: var(--accent-color);
   border-color: var(--accent-color);
   color: #ffffff;
-  transform: translateY(-2px);
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 14px 32px rgba(150, 114, 68, 0.36);
 }
 
 .bch-query-fab:hover i {
@@ -3576,9 +3576,13 @@ section,
   .bch-query-fab {
     left: 14px;
     bottom: 14px;
-    padding: 10px 14px;
-    font-size: 10px;
-    letter-spacing: 0.12em;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+  }
+
+  .bch-query-fab i {
+    font-size: 19px;
   }
 
   .bch-footer .footer-top {
@@ -4453,8 +4457,11 @@ section,
 
 /* Nudge scroll-top cleanly above WhatsApp button so they never overlap */
 #scroll-top.scroll-top {
-  right: 27px;
+  right: 25px;
   bottom: 86px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
 }
 
 @media (max-width: 575px) {
@@ -4469,5 +4476,7 @@ section,
   #scroll-top.scroll-top {
     right: 18px;
     bottom: 74px;
+    width: 40px;
+    height: 40px;
   }
 }
