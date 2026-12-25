@@ -4,8 +4,8 @@
   // Delay before auto-opening the Send Query popup (in milliseconds).
   // Set to 20 seconds per requirement.
   var POPUP_DELAY_MS = 20000;
-  var DISMISSED_KEY = "bch_query_popup_dismissed";
-  var ARRIVAL_KEY = "bch_site_arrival_ts";
+  var DISMISSED_KEY = "bch_query_dismissed_v2";
+  var ARRIVAL_KEY = "bch_site_arrival_v2";
 
   function buildPopupMarkup() {
     var wrapper = document.createElement("div");
@@ -90,7 +90,7 @@
     var form = document.getElementById("bchPopupQueryForm");
     var status = document.getElementById("bchPopupFormStatus");
 
-    if (modalEl && typeof bootstrap !== "undefined") {
+    if (modalEl) {
       modalEl.addEventListener("hidden.bs.modal", function () {
         try {
           sessionStorage.setItem(DISMISSED_KEY, "1");
@@ -104,7 +104,7 @@
       try {
         isDismissed = sessionStorage.getItem(DISMISSED_KEY) === "1";
         var storedArrival = parseInt(sessionStorage.getItem(ARRIVAL_KEY), 10);
-        if (!isNaN(storedArrival)) {
+        if (!isNaN(storedArrival) && Date.now() - storedArrival < POPUP_DELAY_MS) {
           arrivalTs = storedArrival;
         } else {
           sessionStorage.setItem(ARRIVAL_KEY, String(arrivalTs));
@@ -121,8 +121,9 @@
           } catch (err) {
             // Ignore
           }
-          var modal = bootstrap.Modal.getOrCreateInstance(modalEl);
-          modal.show();
+          if (typeof bootstrap !== "undefined" && bootstrap.Modal) {
+            bootstrap.Modal.getOrCreateInstance(modalEl).show();
+          }
         }, remaining);
       }
     }
