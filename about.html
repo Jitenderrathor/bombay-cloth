@@ -60,6 +60,7 @@
               <div style="border: 1px solid rgba(23,22,20,0.1); overflow: hidden; background: #f6f4ef;">
                 <img src="assets/img/bch/hero-slide-3-stitching.jpg"
                   alt="Bombay Cloth House footwear textile craftsmanship" class="img-fluid w-100"
+                  fetchpriority="high" decoding="async"
                   style="aspect-ratio: 4 / 5; object-fit: cover; display: block;">
                 <div class="px-4 py-3" style="border-top: 1px solid rgba(23,22,20,0.08); background: #f6f4ef;">
                   <div
@@ -239,7 +240,8 @@
           <div class="col-lg-5" data-aos="fade-up" data-aos-delay="120">
             <div style="border: 1px solid rgba(23,22,20,0.1); overflow: hidden; background: #ffffff;">
               <img src="assets/img/bch/prod-foam.jpg" alt="Layered quality inspection of bonded textile materials"
-                class="img-fluid w-100" style="aspect-ratio: 4 / 3; object-fit: cover; display: block;">
+                class="img-fluid w-100" loading="lazy" decoding="async"
+                style="aspect-ratio: 4 / 3; object-fit: cover; display: block;">
             </div>
           </div>
 
@@ -354,20 +356,19 @@
   <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"
     aria-label="Scroll to top"><i class="bi bi-arrow-up-short"></i></a>
 
-  <!-- Preloader -->
-  <div id="preloader"></div>
+  <!-- Preloader removed for instant loading -->
 
   <!-- Vendor JS Files -->
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
   <script src="assets/vendor/aos/aos.js"></script>
 
   <!-- EmailJS SDK & Shared Config -->
-  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
   <script src="assets/js/bch-email.js?v=3"></script>
 
   <!-- Main JS Files -->
   <script src="assets/js/bch-layout.js?v=4"></script>
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/main.js?v=2"></script>
   <script src="assets/js/bch-popup.js?v=3"></script>
 
 </body>

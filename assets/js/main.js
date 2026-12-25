@@ -94,19 +94,24 @@
   document.addEventListener('scroll', toggleScrollTop);
 
   /**
-   * Animation on scroll function and init
+   * Animation on scroll function and init (runs on DOMContentLoaded so sections appear immediately)
    */
   function aosInit() {
     if (typeof AOS !== 'undefined') {
       AOS.init({
-        duration: 600,
-        easing: 'ease-in-out',
+        duration: 350,
+        easing: 'ease-out',
+        offset: 40,
         once: true,
         mirror: false
       });
     }
   }
-  window.addEventListener('load', aosInit);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', aosInit);
+  } else {
+    aosInit();
+  }
 
   /**
    * Auto generate the carousel indicators (only when none are already defined in HTML)
