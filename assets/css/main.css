@@ -4554,57 +4554,92 @@ section.light-background,
     right: 0;
     bottom: 0;
     left: auto;
-    width: min(320px, 84vw);
+    width: min(290px, 80vw);
     height: 100vh;
     height: 100dvh;
     margin: 0;
-    padding: 76px 20px 28px;
+    padding: 70px 22px 28px;
     border-radius: 0;
     background-color: #ffffff;
-    box-shadow: -12px 0 40px rgba(24, 21, 18, 0.16);
+    box-shadow: -10px 0 36px rgba(24, 21, 18, 0.14);
     overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(36, 34, 31, 0.16) transparent;
     z-index: 10000;
     transform: translateX(100%);
     visibility: hidden;
     pointer-events: none;
-    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.32s ease;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.3s ease;
+  }
+
+  .bch-header .navmenu > ul::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .bch-header .navmenu > ul::-webkit-scrollbar-thumb {
+    background: rgba(36, 34, 31, 0.16);
+    border-radius: 999px;
   }
 
   .bch-header .navmenu > ul > li {
-    border-bottom: 1px solid rgba(36, 34, 31, 0.07);
+    border-bottom: 1px solid rgba(36, 34, 31, 0.06);
   }
 
   .bch-header .navmenu > ul > li:last-child {
     border-bottom: 0;
   }
 
-  .bch-header .navmenu > ul > li > a {
-    padding: 14px 4px;
-    font-size: 16px;
-    font-weight: 600;
-    color: var(--bch-ink);
+  .bch-header .navmenu > ul > li > a,
+  .bch-header .navmenu > ul > li > a:focus,
+  .bch-header .navmenu > ul > li > a.active,
+  .bch-header .navmenu > ul > li > a.active:focus {
+    padding: 13px 0 !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.02em !important;
+    text-transform: none !important;
+    color: var(--bch-ink) !important;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .bch-header .navmenu > ul > li > a.active {
+    color: var(--bch-brass) !important;
+  }
+
+  .bch-header .navmenu > ul > li > a i,
+  .bch-header .navmenu > ul > li > a.active i {
+    width: 28px !important;
+    height: 28px !important;
+    font-size: 12px !important;
+    background-color: #f4f1eb !important;
+    color: var(--bch-brass) !important;
+    margin-left: 8px;
   }
 
   .bch-header .navmenu .dropdown ul {
     margin: 0 0 12px;
-    padding: 6px 0;
-    border-radius: 10px;
+    padding: 4px 0 4px 12px;
+    border-radius: 0;
     border: 0;
-    background-color: var(--bch-wash);
+    border-left: 2px solid rgba(138, 115, 85, 0.35);
+    background-color: transparent;
     box-shadow: none;
   }
 
   .bch-header .navmenu .dropdown ul a {
-    padding: 10px 16px;
-    font-size: 14.5px;
-    font-weight: 500;
-    color: #4f4b44;
+    padding: 8px 6px !important;
+    font-size: 13.5px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.01em !important;
+    color: #5f5b55 !important;
   }
 
   body.mobile-nav-active .navmenu {
     position: fixed;
     inset: 0;
-    background: rgba(24, 21, 18, 0.52);
+    background: rgba(24, 21, 18, 0.48);
     overflow: hidden;
     z-index: 9998;
     animation: bchBackdropFade 0.25s ease forwards;
@@ -4619,18 +4654,18 @@ section.light-background,
   body.mobile-nav-active .mobile-nav-toggle {
     position: fixed;
     top: 16px;
-    right: 16px;
-    width: 38px;
-    height: 38px;
+    right: 18px;
+    width: 34px;
+    height: 34px;
     border-radius: 50%;
-    background: var(--bch-wash);
+    background: #f4f1eb;
     color: var(--bch-ink);
-    font-size: 24px;
+    font-size: 20px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     z-index: 10002;
-    box-shadow: 0 2px 8px rgba(24, 21, 18, 0.08);
+    box-shadow: none;
   }
 }
 
@@ -4643,157 +4678,319 @@ section.light-background,
   }
 }
 
-/* Mobile Responsive Typography, Button & Spacing Polish (<= 767px) */
+/* Comprehensive Site-Wide Mobile Scale System (<= 767px) */
 @media (max-width: 767px) {
+  body {
+    font-size: 13.5px;
+  }
+
+  .container,
+  .container-fluid {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
   section,
   .section {
-    padding: 34px 0;
+    padding: 28px 0 !important;
+  }
+
+  .bch-header {
+    padding: 10px 0 !important;
+  }
+
+  .bch-header .logo img {
+    max-height: 36px;
   }
 
   .bch-page-hero.bch-dark-band {
-    padding: 40px 0 36px;
+    padding: 34px 0 30px !important;
   }
 
   .bch-page-hero .bch-breadcrumb {
-    font-size: 10px;
-    letter-spacing: 0.1em;
-    margin-bottom: 10px;
+    font-size: 9.5px !important;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
     flex-wrap: wrap;
     row-gap: 2px;
   }
 
-  .bch-page-hero.bch-dark-band h1 {
-    font-size: 1.55rem !important;
+  .bch-page-hero.bch-dark-band h1,
+  main h1 {
+    font-size: 1.4rem !important;
     line-height: 1.2 !important;
-    margin-bottom: 10px !important;
+    margin-bottom: 8px !important;
   }
 
   .bch-page-hero.bch-dark-band p {
-    font-size: 0.88rem !important;
-    line-height: 1.6 !important;
+    font-size: 0.84rem !important;
+    line-height: 1.55 !important;
     margin-bottom: 0;
   }
 
   .bch-eyebrow {
-    font-size: 10px;
+    font-size: 9.5px !important;
     letter-spacing: 0.1em;
+    margin-bottom: 6px !important;
+    gap: 6px;
+  }
+
+  .bch-eyebrow::before {
+    width: 5px;
+    height: 5px;
+  }
+
+  .bch-section-heading,
+  main h2 {
+    font-size: 1.22rem !important;
+    line-height: 1.24 !important;
     margin-bottom: 8px;
   }
 
-  .bch-section-heading {
-    font-size: 1.32rem !important;
-    line-height: 1.24 !important;
-    margin-bottom: 10px;
+  main h3 {
+    font-size: 0.94rem !important;
+    line-height: 1.3;
   }
 
-  .bch-section-sub,
-  .section p {
-    font-size: 0.88rem;
-    line-height: 1.65;
+  main p,
+  main li,
+  .bch-section-sub {
+    font-size: 0.84rem !important;
+    line-height: 1.62 !important;
+  }
+
+  /* Compact Hero Carousel on Mobile */
+  .bch-hero-carousel .carousel-item,
+  .bch-slide-inner {
+    min-height: 360px !important;
+    max-height: none;
+  }
+
+  .bch-slide-inner {
+    padding: 36px 0 50px !important;
+  }
+
+  .bch-slide-badge {
+    font-size: 9px !important;
+    padding: 4px 10px !important;
+    margin-bottom: 10px !important;
   }
 
   .bch-slide-title {
-    font-size: 1.5rem !important;
+    font-size: 1.38rem !important;
     line-height: 1.18 !important;
     margin-bottom: 8px !important;
   }
 
   .bch-slide-subtitle {
-    font-size: 0.88rem !important;
-    margin-bottom: 8px !important;
+    font-size: 0.84rem !important;
+    margin-bottom: 6px !important;
   }
 
   .bch-slide-copy {
-    font-size: 0.82rem !important;
-    line-height: 1.55 !important;
-    margin-bottom: 16px !important;
+    font-size: 0.78rem !important;
+    line-height: 1.5 !important;
+    margin-bottom: 14px !important;
   }
 
+  .bch-hero-carousel .carousel-indicators {
+    bottom: 12px !important;
+  }
+
+  /* Trimmer CTA Band */
   .bch-cta-band {
-    padding: 36px 0;
+    padding: 30px 0 !important;
   }
 
   .bch-cta-band h2 {
-    font-size: 1.38rem !important;
-    line-height: 1.24;
-    margin-bottom: 8px;
+    font-size: 1.24rem !important;
+    margin-bottom: 6px;
   }
 
   .bch-cta-band p {
-    font-size: 0.86rem;
-    line-height: 1.6;
-    margin-bottom: 18px;
+    font-size: 0.82rem !important;
+    margin-bottom: 16px;
   }
 
+  /* Compact Buttons Everywhere */
   .bch-btn-primary,
   .bch-btn-outline-light,
   .bch-btn-outline-dark,
   .bch-btn-white,
   .bch-hero-carousel .bch-btn-white,
-  .bch-hero-carousel .bch-btn-outline-light {
-    padding: 9px 18px;
-    font-size: 10.5px;
-    letter-spacing: 0.07em;
-    gap: 7px;
+  .bch-hero-carousel .bch-btn-outline-light,
+  .bch-form-card button[type="submit"],
+  .bch-modal button[type="submit"] {
+    padding: 7px 15px !important;
+    font-size: 9.5px !important;
+    letter-spacing: 0.06em !important;
+    gap: 5px !important;
   }
 
-  .bch-cat-content {
-    padding: 18px 16px;
-  }
-
-  .bch-cat-content h2 {
-    font-size: 1.15rem;
-    margin-bottom: 8px;
-  }
-
-  .bch-range-card {
-    padding: 16px;
-  }
-
-  .bch-range-card h3 {
-    font-size: 0.94rem;
-  }
-
-  .bch-highlight-tile {
-    padding: 12px 10px;
-  }
-
-  .bch-highlight-title {
-    font-size: 0.78rem;
-  }
-
-  .bch-highlight-sub {
-    font-size: 0.62rem;
-  }
-
-  .bch-pillar {
-    padding: 16px 14px !important;
-  }
-
-  .bch-pillar h3 {
-    font-size: 0.9rem !important;
-  }
-
-  .bch-pillar p {
-    font-size: 0.8rem !important;
+  .bch-btn-primary i,
+  .bch-btn-outline-light i,
+  .bch-btn-outline-dark i,
+  .bch-btn-white i {
+    font-size: 0.82rem !important;
   }
 
   .bch-filter-btn {
-    padding: 5px 12px;
-    font-size: 10px;
+    padding: 4px 11px !important;
+    font-size: 9.5px !important;
+  }
+
+  /* Compact Cards, Icons & Paddings */
+  .bch-cat-visual {
+    min-height: 165px !important;
+  }
+
+  .bch-cat-content {
+    padding: 16px 14px !important;
+  }
+
+  .bch-range-card,
+  .bch-heritage-frame,
+  .bch-contact-card,
+  .bch-form-card,
+  .bch-exp-card,
+  .section .p-4.p-md-5 {
+    padding: 18px 16px !important;
+  }
+
+  .bch-heritage-frame .bch-frame-tagline {
+    font-size: 1.05rem !important;
+  }
+
+  .bch-heritage-frame img {
+    max-width: 150px !important;
+    margin-bottom: 14px !important;
+  }
+
+  .bch-highlight-tile {
+    padding: 10px 8px !important;
+  }
+
+  .bch-highlight-title {
+    font-size: 0.74rem !important;
+  }
+
+  .bch-highlight-sub {
+    font-size: 0.58rem !important;
+  }
+
+  .bch-pillar {
+    padding: 14px 12px !important;
+  }
+
+  .bch-pillar i {
+    font-size: 18px !important;
+    margin-bottom: 6px !important;
+  }
+
+  .bch-pillar h3 {
+    font-size: 0.86rem !important;
+    margin-bottom: 4px !important;
+  }
+
+  .bch-pillar p {
+    font-size: 0.76rem !important;
+  }
+
+  .bch-exp-icon,
+  .bch-contact-icon {
+    width: 38px !important;
+    height: 38px !important;
+    font-size: 16px !important;
+    border-radius: 10px !important;
+  }
+
+  .bch-range-arrow {
+    width: 26px !important;
+    height: 26px !important;
+    font-size: 0.7rem !important;
+  }
+
+  .bch-quality-item {
+    padding: 9px 12px !important;
+    font-size: 0.8rem !important;
   }
 
   .bch-swatch-tile {
-    height: 112px;
+    height: 106px !important;
+    border-radius: 10px !important;
+  }
+
+  .bch-swatch-overlay {
+    padding: 10px !important;
   }
 
   .bch-swatch-title {
-    font-size: 0.8rem;
+    font-size: 0.76rem !important;
+  }
+
+  .bch-sub-list {
+    gap: 5px !important;
+    margin: 12px 0 14px !important;
   }
 
   .bch-sub-list li {
-    padding: 4px 10px;
-    font-size: 11px;
+    padding: 4px 10px !important;
+    font-size: 10.5px !important;
+  }
+
+  .bch-form-card .form-control,
+  .bch-form-card .form-select,
+  .bch-modal .form-control,
+  .bch-modal .form-select {
+    padding: 9px 12px !important;
+    font-size: 13px !important;
+  }
+
+  .bch-vision-quote {
+    font-size: 0.96rem !important;
+    line-height: 1.6 !important;
+  }
+
+  /* Compact Floating Action Buttons */
+  .bch-whatsapp-fab,
+  .bch-query-fab {
+    width: 44px !important;
+    height: 44px !important;
+    font-size: 20px !important;
+  }
+
+  .bch-whatsapp-fab {
+    right: 12px !important;
+    bottom: 12px !important;
+  }
+
+  .bch-query-fab {
+    left: 12px !important;
+    bottom: 12px !important;
+  }
+
+  #scroll-top.scroll-top {
+    right: 16px !important;
+    bottom: 64px !important;
+    width: 36px !important;
+    height: 36px !important;
+  }
+
+  /* Compact Footer on Mobile */
+  .bch-footer .footer-top {
+    padding-top: 32px !important;
+  }
+
+  .bch-footer h4 {
+    font-size: 0.85rem !important;
+    margin-bottom: 10px !important;
+  }
+
+  .bch-footer p,
+  .bch-footer li,
+  .bch-footer a {
+    font-size: 0.8rem !important;
+    line-height: 1.6 !important;
   }
 }
 
@@ -4852,16 +5049,16 @@ section.light-background,
   line-height: 1.75;
 }
 
-/* Soft modern pill buttons */
+/* Soft modern pill buttons (refined compact proportions) */
 .bch-btn-primary,
 .bch-btn-outline-light,
 .bch-btn-outline-dark,
 .bch-btn-white {
   border-radius: 999px;
-  padding: 13px 26px;
-  font-size: 12px;
+  padding: 10px 22px;
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
   transition: transform 0.22s ease, box-shadow 0.25s ease, background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
