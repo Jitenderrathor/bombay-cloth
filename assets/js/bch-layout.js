@@ -11,7 +11,8 @@
     var categoryPages = [
       "shoe-lining-fabrics.html",
       "upper-fabrics.html",
-      "interlinings-reinforcement.html"
+      "interlinings-reinforcement.html",
+      "non-woven-fabrics-fillers.html"
     ];
     var navLinks = document.querySelectorAll("#navmenu > ul > li > a");
     navLinks.forEach(function (link) {
@@ -124,8 +125,8 @@
   }
 
   function loadSharedLayout() {
-    injectFragment("bch-header-mount", "header.html?v=2", wireHeaderInteractions);
-    injectFragment("bch-footer-mount", "footer.html");
+    injectFragment("bch-header-mount", "header.html?v=3", wireHeaderInteractions);
+    injectFragment("bch-footer-mount", "footer.html?v=2");
   }
 
   if (document.readyState === "loading") {
