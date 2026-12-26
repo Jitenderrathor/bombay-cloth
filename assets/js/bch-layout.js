@@ -76,17 +76,16 @@
 
   function updateSelectLabels(selectEl, activeLang) {
     if (!selectEl) return;
-    var isCompact = window.innerWidth < 576;
     var lang = activeLang || selectEl.value || "en";
     var options = selectEl.querySelectorAll("option");
     options.forEach(function (opt) {
-      var code = opt.value;
-      if (isCompact) {
-        opt.textContent = code.toUpperCase();
-      } else {
-        opt.textContent = getLocalizedLabel(code, lang);
-      }
+      // Always show full localized language names on every screen size
+      opt.textContent = getLocalizedLabel(opt.value, lang);
     });
+    var labelEl = document.getElementById("bchLangLabel");
+    if (labelEl) {
+      labelEl.textContent = lang.toUpperCase();
+    }
   }
 
   function applyGoogleLanguage(lang) {
@@ -299,7 +298,7 @@
         wireLanguageSwitcher();
       }
     }
-    injectFragment("bch-header-mount", "header.html?v=9", function () {
+    injectFragment("bch-header-mount", "header.html?v=11", function () {
       wireHeaderInteractions();
       onFragmentReady();
     });

@@ -5167,17 +5167,25 @@ section.light-background,
   line-height: 1;
 }
 
-.bch-lang-select {
-  appearance: none;
-  -webkit-appearance: none;
-  border: 0;
-  background: transparent;
-  color: #24221f;
+.bch-lang-label {
   font-family: var(--nav-font);
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.03em;
   line-height: 1;
+  color: #24221f;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.bch-lang-select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  border: 0;
+  margin: 0;
   padding: 0;
   cursor: pointer;
   outline: none;
@@ -5200,9 +5208,11 @@ section.light-background,
 
 @media (max-width: 575.98px) {
   .bch-lang-wrap {
+    margin-left: 8px;
     margin-right: 8px;
     height: 28px;
-    padding: 0 17px 0 22px;
+    padding: 0 18px 0 22px;
+    max-width: 112px;
   }
 
   .bch-lang-icon {
@@ -5215,19 +5225,29 @@ section.light-background,
     font-size: 9px;
   }
 
-  .bch-lang-select {
-    font-size: 11px;
-    letter-spacing: 0.04em;
+  .bch-lang-label {
+    font-size: 10.5px;
+    letter-spacing: 0.02em;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 }
 
-@media (max-width: 399.98px) {
+@media (max-width: 440px) {
+  .bch-header .logo img {
+    max-height: 32px;
+  }
+
+  .bch-header .bch-brand-name {
+    font-size: 0.74rem;
+  }
+
   .bch-header .bch-brand-estd {
     display: none;
   }
 
   .bch-header .bch-brand-text {
-    min-height: 22px;
+    min-height: 18px;
   }
 }
 
