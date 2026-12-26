@@ -5777,7 +5777,10 @@ section.light-background,
 /* Soft, soothing muted charcoal dark bands */
 .bch-dark-band,
 .bch-page-hero.bch-dark-band {
-  background: linear-gradient(160deg, #2b2926 0%, #34312d 100%);
+  background-color: #2b2926;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   color: #f5f3ef;
 }
 
