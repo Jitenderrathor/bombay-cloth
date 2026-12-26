@@ -27,7 +27,7 @@
   <link href="assets/vendor/aos/aos.css" rel="stylesheet">
 
   <!-- Main CSS File -->
-  <link href="assets/css/main.css?v=19" rel="stylesheet">
+  <link href="assets/css/main.css?v=27" rel="stylesheet">
 </head>
 
 <body class="index-page">
@@ -43,17 +43,28 @@
 
         <div class="carousel-indicators">
           <button type="button" data-bs-target="#bchHeroCarousel" data-bs-slide-to="0" class="active"
-            aria-current="true" aria-label="Slide 1: Brand Heritage"></button>
+            aria-current="true" aria-label="Slide 1: Bombay Cloth House"></button>
           <button type="button" data-bs-target="#bchHeroCarousel" data-bs-slide-to="1"
-            aria-label="Slide 2: Product Expertise"></button>
+            aria-label="Slide 2: Brand Heritage"></button>
           <button type="button" data-bs-target="#bchHeroCarousel" data-bs-slide-to="2"
-            aria-label="Slide 3: Industrial Applications"></button>
+            aria-label="Slide 3: Product Expertise"></button>
+          <button type="button" data-bs-target="#bchHeroCarousel" data-bs-slide-to="3"
+            aria-label="Slide 4: Industrial Applications"></button>
         </div>
 
         <div class="carousel-inner">
 
-          <!-- Slide 01: Brand Heritage -->
-          <div class="carousel-item active">
+          <!-- Slide 01: Official BCH Banner Artwork (full uncropped view) -->
+          <div class="carousel-item active bch-slide-artwork">
+            <div class="bch-slide-artwork-wrap">
+              <img src="assets/img/bch/hero-bch-banner.jpg"
+                alt="Bombay Cloth House — Established 1948: Footwear Textiles, Linings, Interlinings &amp; Upper Fabrics"
+                fetchpriority="high" decoding="async">
+            </div>
+          </div>
+
+          <!-- Slide 02: Brand Heritage -->
+          <div class="carousel-item">
             <div class="bch-slide-bg is-heritage" aria-hidden="true"></div>
             <div class="bch-slide-overlay" aria-hidden="true"></div>
             <div class="container bch-slide-inner">
@@ -287,7 +298,7 @@
       </div>
     </section><!-- /About Us Section -->
 
-    <!-- Compact Hover-Reveal Product Collection (All 3 Categories — 13 Products, Flush Rows) -->
+    <!-- Compact Hover-Reveal Product Collection (All 4 Categories — 16 Products, Equal 4×4 Grid) -->
     <section id="collection" class="section" style="padding: 44px 0; background: #ffffff;">
       <div class="container">
 
@@ -305,12 +316,13 @@
             <button type="button" class="bch-filter-btn" data-filter="linings" aria-pressed="false">Shoe Lining</button>
             <button type="button" class="bch-filter-btn" data-filter="upper" aria-pressed="false">Upper Fabrics</button>
             <button type="button" class="bch-filter-btn" data-filter="interlinings" aria-pressed="false">Interlinings</button>
+            <button type="button" class="bch-filter-btn" data-filter="non-woven" aria-pressed="false">Non-Woven</button>
           </div>
         </div>
 
         <div id="bchCollectionGrid">
 
-          <!-- Shoe Lining Fabrics (5 — full row) -->
+          <!-- Shoe Lining Fabrics (4 — full row) -->
           <div class="bch-gallery-item" data-category="linings">
             <a href="shoe-lining-fabrics.html" class="bch-swatch-tile">
               <div class="bch-swatch-bg" style="background-image: url('assets/img/bch/prod-cotton-linings.jpg');"></div>
@@ -346,16 +358,6 @@
               <div class="bch-swatch-bg" style="background-image: url('assets/img/bch/prod-fleece-fur.jpg');"></div>
               <div class="bch-swatch-overlay">
                 <h3 class="bch-swatch-title">Fleece &amp; Artificial Fur</h3>
-                <span class="bch-swatch-cat">Shoe Lining &rarr;</span>
-              </div>
-            </a>
-          </div>
-
-          <div class="bch-gallery-item" data-category="linings">
-            <a href="shoe-lining-fabrics.html" class="bch-swatch-tile">
-              <div class="bch-swatch-bg" style="background-image: url('assets/img/bch/prod-woollen-checks.jpg');"></div>
-              <div class="bch-swatch-overlay">
-                <h3 class="bch-swatch-title">Woollen Checks &amp; Twill</h3>
                 <span class="bch-swatch-cat">Shoe Lining &rarr;</span>
               </div>
             </a>
@@ -402,12 +404,22 @@
             </a>
           </div>
 
-          <!-- Interlinings & Reinforcement (4 — full row) -->
+          <!-- Interlinings & Reinforced Fabrics (4 — full row) -->
           <div class="bch-gallery-item" data-category="interlinings">
             <a href="interlinings-reinforcement.html" class="bch-swatch-tile">
               <div class="bch-swatch-bg" style="background-image: url('assets/img/bch/hero-slide-2-swatches.jpg');"></div>
               <div class="bch-swatch-overlay">
                 <h3 class="bch-swatch-title">Low Melt EVA Interlinings</h3>
+                <span class="bch-swatch-cat">Interlinings &rarr;</span>
+              </div>
+            </a>
+          </div>
+
+          <div class="bch-gallery-item" data-category="interlinings">
+            <a href="interlinings-reinforcement.html" class="bch-swatch-tile">
+              <div class="bch-swatch-bg" style="background-image: url('assets/img/bch/industry-leather.jpg');"></div>
+              <div class="bch-swatch-overlay">
+                <h3 class="bch-swatch-title">Special Leather Polymers</h3>
                 <span class="bch-swatch-cat">Interlinings &rarr;</span>
               </div>
             </a>
@@ -433,11 +445,42 @@
             </a>
           </div>
 
-          <div class="bch-gallery-item" data-category="interlinings">
+          <!-- Non-Woven Fabrics & Fillers (4 — full row) -->
+          <div class="bch-gallery-item" data-category="non-woven">
             <a href="non-woven-fabrics-fillers.html" class="bch-swatch-tile">
               <div class="bch-swatch-bg" style="background-image: url('assets/img/bch/industry-manufacturing.jpg');"></div>
               <div class="bch-swatch-overlay">
-                <h3 class="bch-swatch-title">Non-Woven &amp; Fillers</h3>
+                <h3 class="bch-swatch-title">Needle Punch Non-Woven</h3>
+                <span class="bch-swatch-cat">Non-Woven &rarr;</span>
+              </div>
+            </a>
+          </div>
+
+          <div class="bch-gallery-item" data-category="non-woven">
+            <a href="non-woven-fabrics-fillers.html" class="bch-swatch-tile">
+              <div class="bch-swatch-bg" style="background-image: url('assets/img/bch/gal-poly.jpg');"></div>
+              <div class="bch-swatch-overlay">
+                <h3 class="bch-swatch-title">Polyester Wadding / Polyfill</h3>
+                <span class="bch-swatch-cat">Non-Woven &rarr;</span>
+              </div>
+            </a>
+          </div>
+
+          <div class="bch-gallery-item" data-category="non-woven">
+            <a href="non-woven-fabrics-fillers.html" class="bch-swatch-tile">
+              <div class="bch-swatch-bg" style="background-image: url('assets/img/bch/shoe-workshop.jpg');"></div>
+              <div class="bch-swatch-overlay">
+                <h3 class="bch-swatch-title">Non-Woven Strobel</h3>
+                <span class="bch-swatch-cat">Non-Woven &rarr;</span>
+              </div>
+            </a>
+          </div>
+
+          <div class="bch-gallery-item" data-category="non-woven">
+            <a href="non-woven-fabrics-fillers.html" class="bch-swatch-tile">
+              <div class="bch-swatch-bg" style="background-image: url('assets/img/bch/hero-slide-1-rolls.jpg');"></div>
+              <div class="bch-swatch-overlay">
+                <h3 class="bch-swatch-title">Water-Repellent Non-Woven</h3>
                 <span class="bch-swatch-cat">Non-Woven &rarr;</span>
               </div>
             </a>
@@ -528,9 +571,9 @@
   <script src="assets/js/bch-email.js?v=3"></script>
 
   <!-- Main JS Files -->
-  <script src="assets/js/bch-layout.js?v=8"></script>
+  <script src="assets/js/bch-layout.js?v=9"></script>
   <script src="assets/js/main.js?v=2"></script>
-  <script src="assets/js/bch-gallery.js"></script>
+  <script src="assets/js/bch-gallery.js?v=5"></script>
   <script src="assets/js/bch-popup.js?v=4"></script>
 
 </body>

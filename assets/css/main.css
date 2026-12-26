@@ -3336,6 +3336,88 @@ section,
   font-size: 13px;
 }
 
+.bch-footer-brand {
+  color: #ffffff;
+  font-family: var(--heading-font);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.bch-footer-brand span {
+  color: rgba(214, 182, 135, 0.65);
+  margin: 0 4px;
+}
+
+.bch-footer-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.bch-footer-contact li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.bch-footer-icon {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: rgba(214, 182, 135, 0.1);
+  border: 1px solid rgba(214, 182, 135, 0.24);
+  color: #d6b687;
+  font-size: 13px;
+  margin-top: 1px;
+}
+
+.bch-footer-phones {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, max-content));
+  gap: 4px 18px;
+}
+
+.bch-footer-phones a {
+  color: rgba(237, 235, 230, 0.88);
+  transition: color 0.2s ease;
+  white-space: nowrap;
+}
+
+.bch-footer-phones a:hover {
+  color: #d6b687;
+}
+
+.bch-footer-email {
+  color: #d6b687;
+  align-self: center;
+  transition: opacity 0.2s ease;
+}
+
+.bch-footer-email:hover {
+  color: #e5cca3;
+}
+
+@media (max-width: 575.98px) {
+  .bch-footer-phones {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+
+  .bch-footer-icon {
+    width: 26px;
+    height: 26px;
+    font-size: 12px;
+  }
+}
+
 /* Home Query Popup Modal & Floating Trigger */
 .bch-modal .modal-content {
   border-radius: 2px;
@@ -5178,11 +5260,16 @@ section.light-background,
   background: linear-gradient(95deg, rgba(20, 17, 14, 0.86) 0%, rgba(20, 17, 14, 0.62) 48%, rgba(20, 17, 14, 0.18) 100%);
 }
 
-/* Compact, well-proportioned Hero Carousel sizing */
+/* Compact, unified Hero Carousel sizing — all slides match the banner height */
+.bch-hero-carousel {
+  --bch-hero-h: 520px;
+}
+
 .bch-hero-carousel .carousel-item,
 .bch-slide-inner {
-  min-height: 490px;
-  max-height: 540px;
+  height: var(--bch-hero-h) !important;
+  min-height: var(--bch-hero-h) !important;
+  max-height: var(--bch-hero-h) !important;
 }
 
 .bch-slide-inner {
@@ -5223,15 +5310,63 @@ section.light-background,
   bottom: 18px;
 }
 
+/* First Slide: Uncropped BCH kraft banner with seamless edge blend */
+.bch-hero-carousel .carousel-item.bch-slide-artwork {
+  background-color: #cbab84;
+  background-image:
+    radial-gradient(ellipse at center, rgba(226, 200, 162, 0.28) 0%, rgba(188, 152, 109, 0.35) 100%);
+}
+
+.bch-slide-artwork-wrap {
+  width: 100%;
+  height: var(--bch-hero-h);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+}
+
+.bch-slide-artwork-wrap img {
+  display: block;
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+}
+
+/* Darker espresso controls while the warm kraft banner slide is active */
+.bch-hero-carousel:has(.bch-slide-artwork.active) .carousel-indicators [data-bs-target] {
+  background-color: #5b4328;
+}
+
+.bch-hero-carousel:has(.bch-slide-artwork.active) .carousel-control-prev-icon,
+.bch-hero-carousel:has(.bch-slide-artwork.active) .carousel-control-next-icon {
+  filter: invert(0.82) sepia(0.45) saturate(0.8) hue-rotate(355deg);
+}
+
 @media (max-width: 767px) {
-  .bch-hero-carousel .carousel-item,
-  .bch-slide-inner {
-    min-height: 420px;
-    max-height: none;
+  .bch-hero-carousel {
+    --bch-hero-h: clamp(420px, calc(100vw + 36px), 520px);
   }
 
   .bch-slide-inner {
-    padding: 44px 20px 60px;
+    padding: 40px 20px 56px;
+  }
+
+  .bch-slide-artwork-wrap {
+    padding: 10px 0 32px;
+  }
+
+  .bch-slide-artwork-wrap img {
+    width: auto;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 }
 
@@ -5267,7 +5402,7 @@ section.light-background,
   color: #ffffff;
 }
 
-/* Balanced edge-to-edge rows for #bchCollectionGrid (5 Shoe Lining + 4 Upper + 4 Interlinings) */
+/* Uniform equal-width, equal-height 4-column grid for #bchCollectionGrid (4 Shoe Lining + 4 Upper + 4 Interlinings + 4 Non-Woven) */
 #bchCollectionGrid {
   display: flex;
   flex-wrap: wrap;
@@ -5283,19 +5418,13 @@ section.light-background,
 
 @media (min-width: 576px) {
   #bchCollectionGrid > .bch-gallery-item {
-    flex: 0 0 33.3333%;
-    max-width: 33.3333%;
+    flex: 0 0 50%;
+    max-width: 50%;
   }
 }
 
 @media (min-width: 992px) {
-  #bchCollectionGrid > .bch-gallery-item[data-category="linings"] {
-    flex: 0 0 20%;
-    max-width: 20%;
-  }
-
-  #bchCollectionGrid > .bch-gallery-item[data-category="upper"],
-  #bchCollectionGrid > .bch-gallery-item[data-category="interlinings"] {
+  #bchCollectionGrid > .bch-gallery-item {
     flex: 0 0 25%;
     max-width: 25%;
   }
@@ -5304,7 +5433,7 @@ section.light-background,
 .bch-swatch-tile {
   position: relative;
   display: block;
-  height: 128px;
+  height: 140px;
   border-radius: 12px;
   overflow: hidden;
   background-color: #ebe7df;
@@ -5713,6 +5842,10 @@ section.light-background,
 .bch-cta-band p {
   color: #57524a;
   margin: 0 auto 24px;
+}
+
+.bch-cta-band p:last-child {
+  margin-bottom: 0;
 }
 
 .bch-cta-band .bch-eyebrow-light {
