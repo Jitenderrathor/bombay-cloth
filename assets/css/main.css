@@ -5594,17 +5594,49 @@ section.light-background,
   }
 }
 
-/* Light-on-dark variant of the brand lockup for the footer */
-.bch-footer .bch-brand-text {
-  border-left-color: rgba(255, 255, 255, 0.22);
+/* Light-on-dark variant of the brand lockup for the footer (overrides .footer .footer-about .logo span) */
+.bch-footer .footer-about .logo.bch-brand-lockup {
+  gap: 12px;
+  margin-bottom: 20px;
 }
 
-.bch-footer .bch-brand-name {
+.bch-footer .footer-about .logo.bch-brand-lockup img {
+  max-height: 46px;
+  margin-right: 0;
+}
+
+.bch-footer .footer-about .logo.bch-brand-lockup .bch-brand-text {
+  border-left-color: rgba(255, 255, 255, 0.22);
+  display: flex;
+  align-items: center;
+  min-height: 30px;
+}
+
+.bch-footer .footer-about .logo.bch-brand-lockup .bch-brand-name {
+  font-family: var(--heading-font);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
   color: #ffffff;
 }
 
-.bch-footer .bch-brand-estd {
-  color: #d6b687;
+@media (max-width: 575px) {
+  .bch-footer .footer-about .logo.bch-brand-lockup {
+    gap: 8px;
+  }
+
+  .bch-footer .footer-about .logo.bch-brand-lockup img {
+    max-height: 38px;
+  }
+
+  .bch-footer .footer-about .logo.bch-brand-lockup .bch-brand-text {
+    min-height: 24px;
+  }
+
+  .bch-footer .footer-about .logo.bch-brand-lockup .bch-brand-name {
+    font-size: 0.96rem;
+  }
 }
 
 /* Calm, muted charcoal Brand Highlights Strip */
@@ -5904,6 +5936,7 @@ section.light-background,
 
 .bch-cta-band p {
   color: #57524a;
+  max-width: 760px;
   margin: 0 auto 24px;
 }
 
