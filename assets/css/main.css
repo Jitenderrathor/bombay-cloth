@@ -3405,12 +3405,14 @@ section,
   color: #e5cca3;
 }
 
-@media (max-width: 575.98px) {
+@media (max-width: 991.98px) {
   .bch-footer-phones {
     grid-template-columns: 1fr;
     gap: 3px;
   }
+}
 
+@media (max-width: 575.98px) {
   .bch-footer-icon {
     width: 26px;
     height: 26px;
@@ -4586,11 +4588,21 @@ section,
   --bch-radius-input: 10px;
 }
 
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
 body {
   background-color: var(--bch-canvas);
   color: var(--bch-muted);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+main {
+  overflow-x: clip;
 }
 
 /* Tighter, cleaner vertical rhythm across all sections */
