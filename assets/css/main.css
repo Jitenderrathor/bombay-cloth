@@ -5582,6 +5582,19 @@ section.light-background,
   }
 }
 
+/* Light-on-dark variant of the brand lockup for the footer */
+.bch-footer .bch-brand-text {
+  border-left-color: rgba(255, 255, 255, 0.22);
+}
+
+.bch-footer .bch-brand-name {
+  color: #ffffff;
+}
+
+.bch-footer .bch-brand-estd {
+  color: #d6b687;
+}
+
 /* Calm, muted charcoal Brand Highlights Strip */
 .bch-highlights-strip {
   background: #2c2a27;
@@ -5597,11 +5610,78 @@ section.light-background,
   border-right: 0;
 }
 
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .bch-highlights-strip {
+    padding: 18px 0;
+  }
+
+  .bch-highlights-strip .bch-highlight-tile {
+    padding: 14px 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  .bch-highlights-strip .bch-highlight-tile:nth-child(3n) {
+    border-right: 0;
+  }
+
+  .bch-highlights-strip .bch-highlight-tile:nth-child(n+4) {
+    border-bottom: 0;
+  }
+}
+
 .bch-highlight-title {
   font-size: 0.85rem;
   font-weight: 600;
   color: #f5f3ef;
   letter-spacing: 0.02em;
+}
+
+@media (max-width: 767.98px) {
+  .bch-highlights-strip {
+    padding: 8px 0 !important;
+  }
+
+  .bch-highlights-strip .row {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .bch-highlights-strip .bch-highlight-tile {
+    flex: 0 0 33.3333% !important;
+    max-width: 33.3333% !important;
+    padding: 10px 6px !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .bch-highlights-strip .bch-highlight-tile:nth-child(2n) {
+    border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+  }
+
+  .bch-highlights-strip .bch-highlight-tile:nth-child(3n) {
+    border-right: 0 !important;
+  }
+
+  .bch-highlights-strip .bch-highlight-tile:nth-child(n+4) {
+    border-bottom: 0 !important;
+  }
+
+  .bch-highlight-title {
+    font-size: 0.66rem !important;
+    line-height: 1.25 !important;
+    letter-spacing: 0.03em !important;
+    margin-bottom: 2px !important;
+  }
+
+  .bch-highlight-sub {
+    font-size: 0.52rem !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0.06em !important;
+    margin-bottom: 0 !important;
+  }
 }
 
 .bch-highlight-sub {

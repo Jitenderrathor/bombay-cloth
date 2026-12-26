@@ -126,7 +126,7 @@
 
   function loadSharedLayout() {
     injectFragment("bch-header-mount", "header.html?v=3", wireHeaderInteractions);
-    injectFragment("bch-footer-mount", "footer.html?v=3");
+    injectFragment("bch-footer-mount", "footer.html?v=4");
   }
 
   if (document.readyState === "loading") {
