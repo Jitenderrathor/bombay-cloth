@@ -5310,63 +5310,31 @@ section.light-background,
   bottom: 18px;
 }
 
-/* First Slide: Uncropped BCH kraft banner with seamless edge blend */
-.bch-hero-carousel .carousel-item.bch-slide-artwork {
+/* Homepage About section kraft diagram artwork */
+.bch-about-artwork {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(150, 114, 68, 0.22);
   background-color: #cbab84;
-  background-image:
-    radial-gradient(ellipse at center, rgba(226, 200, 162, 0.28) 0%, rgba(188, 152, 109, 0.35) 100%);
+  box-shadow: 0 14px 36px rgba(36, 34, 31, 0.1);
 }
 
-.bch-slide-artwork-wrap {
-  width: 100%;
-  height: var(--bch-hero-h);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 20px;
-}
-
-.bch-slide-artwork-wrap img {
+.bch-about-artwork img {
   display: block;
-  height: 100%;
-  width: auto;
-  max-width: 100%;
-  object-fit: contain;
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
-}
-
-/* Darker espresso controls while the warm kraft banner slide is active */
-.bch-hero-carousel:has(.bch-slide-artwork.active) .carousel-indicators [data-bs-target] {
-  background-color: #5b4328;
-}
-
-.bch-hero-carousel:has(.bch-slide-artwork.active) .carousel-control-prev-icon,
-.bch-hero-carousel:has(.bch-slide-artwork.active) .carousel-control-next-icon {
-  filter: invert(0.82) sepia(0.45) saturate(0.8) hue-rotate(355deg);
+  width: 100%;
+  height: auto;
 }
 
 @media (max-width: 767px) {
-  .bch-hero-carousel {
-    --bch-hero-h: clamp(420px, calc(100vw + 36px), 520px);
+  .bch-hero-carousel .carousel-item,
+  .bch-slide-inner {
+    height: auto !important;
+    min-height: 420px !important;
+    max-height: none !important;
   }
 
   .bch-slide-inner {
-    padding: 40px 20px 56px;
-  }
-
-  .bch-slide-artwork-wrap {
-    padding: 10px 0 32px;
-  }
-
-  .bch-slide-artwork-wrap img {
-    width: auto;
-    height: 100%;
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
-    -webkit-mask-image: none;
-    mask-image: none;
+    padding: 44px 20px 60px;
   }
 }
 
