@@ -3724,6 +3724,7 @@ section,
   background-size: cover;
   background-position: center;
   z-index: 0;
+  filter: contrast(1.06) saturate(1.08);
 }
 
 .bch-slide-bg.is-heritage {
@@ -5410,7 +5411,7 @@ body {
 }
 
 .bch-slide-overlay {
-  background: linear-gradient(95deg, rgba(20, 17, 14, 0.86) 0%, rgba(20, 17, 14, 0.62) 48%, rgba(20, 17, 14, 0.18) 100%);
+  background: linear-gradient(95deg, rgba(18, 15, 12, 0.82) 0%, rgba(18, 15, 12, 0.5) 50%, rgba(18, 15, 12, 0.14) 100%);
 }
 
 /* Compact, unified Hero Carousel sizing — all slides match the banner height */
