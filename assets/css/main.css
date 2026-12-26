@@ -3724,7 +3724,6 @@ section,
   background-size: cover;
   background-position: center;
   z-index: 0;
-  filter: contrast(1.06) saturate(1.08);
 }
 
 .bch-slide-bg.is-heritage {
@@ -4466,17 +4465,17 @@ section,
 }
 
 .bch-slide-bg.is-heritage {
-  background-image: url("../img/bch/hero-slide-1-rolls.jpg");
+  background-image: url("../img/bch/hero-banner-1.jpg");
   background-position: center;
 }
 
 .bch-slide-bg.is-layers {
-  background-image: url("../img/bch/hero-slide-2-swatches.jpg");
+  background-image: url("../img/bch/hero-banner-2.jpg");
   background-position: center;
 }
 
 .bch-slide-bg.is-footwear {
-  background-image: url("../img/bch/hero-slide-3-stitching.jpg");
+  background-image: url("../img/bch/hero-banner-3.jpg");
   background-position: center;
 }
 
@@ -5411,7 +5410,7 @@ body {
 }
 
 .bch-slide-overlay {
-  background: linear-gradient(95deg, rgba(18, 15, 12, 0.82) 0%, rgba(18, 15, 12, 0.5) 50%, rgba(18, 15, 12, 0.14) 100%);
+  background: linear-gradient(95deg, rgba(20, 17, 14, 0.86) 0%, rgba(20, 17, 14, 0.62) 48%, rgba(20, 17, 14, 0.18) 100%);
 }
 
 /* Compact, unified Hero Carousel sizing — all slides match the banner height */
