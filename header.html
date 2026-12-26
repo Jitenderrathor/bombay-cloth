@@ -3,16 +3,16 @@
 
     <a href="index.html" class="logo bch-brand-lockup d-flex align-items-center me-auto" aria-label="Bombay Cloth House Home">
       <img src="assets/img/bch/bch-logo-dark.png" alt="Bombay Cloth House — Estd. 1948">
-      <div class="bch-brand-text">
+      <div class="bch-brand-text notranslate" translate="no">
         <span class="bch-brand-name">Bombay Cloth House</span>
         <span class="bch-brand-estd">Established in 1948</span>
       </div>
     </a>
 
-    <nav id="navmenu" class="navmenu">
+    <nav id="navmenu" class="navmenu d-flex align-items-center">
       <ul>
         <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About</a></li>
+        <li><a href="about.html">About Us</a></li>
         <li class="dropdown">
           <a href="products.html"><span>Products</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
           <ul>
@@ -24,8 +24,30 @@
         </li>
         <li><a href="contact.html">Contact Us</a></li>
       </ul>
+
+      <div class="bch-lang-wrap notranslate" translate="no">
+        <i class="bi bi-globe2 bch-lang-icon" aria-hidden="true"></i>
+        <label for="bchLangSelect" class="visually-hidden">Select Language</label>
+        <select id="bchLangSelect" class="bch-lang-select" aria-label="Select Language">
+          <option value="en">EN</option>
+          <option value="hi">HI</option>
+          <option value="ru">RU</option>
+          <option value="de">DE</option>
+          <option value="fr">FR</option>
+          <option value="it">IT</option>
+          <option value="es">ES</option>
+          <option value="pt">PT</option>
+          <option value="nl">NL</option>
+          <option value="pl">PL</option>
+          <option value="cs">CS</option>
+        </select>
+        <i class="bi bi-chevron-down bch-lang-caret" aria-hidden="true"></i>
+      </div>
+
       <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
     </nav>
+
+    <div id="google_translate_element" class="bch-gt-hidden" aria-hidden="true"></div>
 
   </div>
 </header>
