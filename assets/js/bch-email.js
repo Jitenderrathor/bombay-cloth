@@ -136,7 +136,7 @@
 
       var cfg = window.BCH_EMAILJS_CONFIG;
       if (!isConfigured(cfg) || typeof emailjs === "undefined") {
-        setStatus(statusEl, "Email service is not loaded right now. Please refresh or call +91-9999427788.", "error");
+        setStatus(statusEl, "Email service is not loaded right now. Please refresh or call +91-9999427787.", "error");
         return;
       }
 
@@ -178,7 +178,7 @@
         })
         .catch(function (err) {
           console.error("EmailJS error:", err);
-          setStatus(statusEl, "Could not send your enquiry right now. Please try again or call +91-9999427788.", "error");
+          setStatus(statusEl, "Could not send your enquiry right now. Please try again or call +91-9999427787.", "error");
         })
         .finally(function () {
           isSending = false;
