@@ -240,10 +240,29 @@
     el.textContent = text;
   }
 
-  function markField(field, ok) {
+  function setFieldError(field, msg) {
+    if (!field || !field.parentElement) return;
+    var errEl = field.parentElement.querySelector(".bch-field-error");
+    if (msg) {
+      if (!errEl) {
+        errEl = document.createElement("div");
+        errEl.className = "bch-field-error";
+        errEl.setAttribute("role", "alert");
+        field.parentElement.appendChild(errEl);
+      }
+      errEl.textContent = msg;
+      errEl.classList.add("is-visible");
+    } else if (errEl) {
+      errEl.textContent = "";
+      errEl.classList.remove("is-visible");
+    }
+  }
+
+  function markField(field, ok, msg) {
     if (!field) return;
     field.classList.remove("is-valid", "is-invalid");
     field.classList.add(ok ? "is-valid" : "is-invalid");
+    setFieldError(field, ok ? "" : msg);
   }
 
   function validateQueryForm(form) {
@@ -260,7 +279,7 @@
     // Name: required, min 2 characters, must contain at least one letter
     var nameVal = nameField ? nameField.value.trim() : "";
     var nameOk = nameVal.length >= 2 && /[a-zA-Z]/.test(nameVal);
-    markField(nameField, nameOk);
+    markField(nameField, nameOk, "Enter your name (at least 2 characters).");
     if (!nameOk) {
       errors.push("Enter your name (at least 2 characters).");
       if (!firstInvalid) firstInvalid = nameField;
@@ -269,7 +288,7 @@
     // Email: required, valid format
     var emailVal = emailField ? emailField.value.trim() : "";
     var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailVal);
-    markField(emailField, emailOk);
+    markField(emailField, emailOk, "Enter a valid email address.");
     if (!emailOk) {
       errors.push("Enter a valid email address.");
       if (!firstInvalid) firstInvalid = emailField;
@@ -279,7 +298,7 @@
     var phoneVal = phoneField ? phoneField.value.trim() : "";
     var cleanedPhone = phoneVal.replace(/[\s\-().]/g, "");
     var phoneOk = /^\+?\d{10,15}$/.test(cleanedPhone);
-    markField(phoneField, phoneOk);
+    markField(phoneField, phoneOk, "Enter a valid mobile number (10 to 15 digits).");
     if (!phoneOk) {
       errors.push("Enter a valid mobile number (10 to 15 digits).");
       if (!firstInvalid) firstInvalid = phoneField;
@@ -296,7 +315,7 @@
     // Product Interested In: required
     var productVal = productField ? productField.value.trim() : "";
     var productOk = productVal.length > 0;
-    markField(productField, productOk);
+    markField(productField, productOk, "Select a product category.");
     if (!productOk) {
       errors.push("Select a product category.");
       if (!firstInvalid) firstInvalid = productField;
@@ -388,11 +407,12 @@
       }
     }
 
-    // Clear invalid highlight immediately when user corrects a field
+    // Clear invalid highlight and inline error immediately when user corrects a field
     ["input", "change"].forEach(function (evt) {
       form.addEventListener(evt, function (e) {
         if (e.target && e.target.classList && e.target.classList.contains("is-invalid")) {
           e.target.classList.remove("is-invalid");
+          setFieldError(e.target, "");
         }
       });
     });
@@ -402,45 +422,45 @@
       if (isSending) return;
 
       var result = validateQueryForm(form);
-      if (!result.valid) {
-        setStatus(statusEl, "Please fix the following: " + result.errors.join(" "), "error");
-        if (result.firstInvalid && typeof result.firstInvalid.focus === "function") {
-          result.firstInvalid.focus();
-        }
-        return;
-      }
-
       var currentToken = recaptchaToken;
+      var recaptchaErrMsg = "";
+
       if (recaptchaSlot && window.BCH_RECAPTCHA_SITE_KEY) {
         if (recaptchaState.failed) {
-          var failMsg = "Could not load reCAPTCHA. Please refresh the page or call +91-9999427787.";
-          if (recaptchaUI) recaptchaUI.setError(failMsg);
-          setStatus(statusEl, failMsg, "error");
-          return;
-        }
-        if (recaptchaWidgetId === null || typeof window.grecaptcha === "undefined") {
-          var loadingMsg = "reCAPTCHA is still loading. Please wait a moment and try again.";
-          if (recaptchaUI) recaptchaUI.setError(loadingMsg);
-          setStatus(statusEl, loadingMsg, "error");
-          return;
-        }
-        try {
-          currentToken = window.grecaptcha.getResponse(recaptchaWidgetId) || recaptchaToken;
-        } catch (err) {
-          currentToken = recaptchaToken;
-        }
-        if (!currentToken) {
-          var verifyMsg = 'Please check "I\'m not a robot" to verify before submitting.';
-          if (recaptchaUI) {
-            recaptchaUI.setError(verifyMsg);
-            if (typeof recaptchaSlot.scrollIntoView === "function") {
-              recaptchaSlot.scrollIntoView({ behavior: "smooth", block: "center" });
-            }
+          recaptchaErrMsg = "Could not load reCAPTCHA. Please refresh the page or call +91-9999427787.";
+        } else if (recaptchaWidgetId === null || typeof window.grecaptcha === "undefined") {
+          recaptchaErrMsg = "reCAPTCHA is still loading. Please wait a moment and try again.";
+        } else {
+          try {
+            currentToken = window.grecaptcha.getResponse(recaptchaWidgetId) || recaptchaToken;
+          } catch (err) {
+            currentToken = recaptchaToken;
           }
-          setStatus(statusEl, verifyMsg, "error");
-          return;
+          if (!currentToken) {
+            recaptchaErrMsg = 'Please check "I\'m not a robot" to verify before submitting.';
+          }
         }
-        if (recaptchaUI) recaptchaUI.setError("");
+
+        if (recaptchaUI) {
+          recaptchaUI.setError(recaptchaErrMsg);
+        }
+      }
+
+      if (!result.valid || recaptchaErrMsg) {
+        var allErrors = result.errors.slice();
+        if (recaptchaErrMsg) {
+          allErrors.push(recaptchaErrMsg);
+        }
+        var bannerMsg = !result.valid
+          ? "Please fix the following: " + allErrors.join(" ")
+          : recaptchaErrMsg;
+        setStatus(statusEl, bannerMsg, "error");
+        if (result.firstInvalid && typeof result.firstInvalid.focus === "function") {
+          result.firstInvalid.focus();
+        } else if (recaptchaErrMsg && recaptchaSlot && typeof recaptchaSlot.scrollIntoView === "function") {
+          recaptchaSlot.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+        return;
       }
 
       var cfg = window.BCH_EMAILJS_CONFIG;
@@ -484,6 +504,10 @@
           form.reset();
           form.querySelectorAll(".is-valid, .is-invalid").forEach(function (el) {
             el.classList.remove("is-valid", "is-invalid");
+          });
+          form.querySelectorAll(".bch-field-error").forEach(function (el) {
+            el.textContent = "";
+            el.classList.remove("is-visible");
           });
           resetRecaptcha();
         })
