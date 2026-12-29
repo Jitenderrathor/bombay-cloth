@@ -427,7 +427,10 @@
         if (recaptchaUI) {
           recaptchaUI.setError("");
         }
-        setStatus(statusEl, "Please fix the following: " + result.errors.join(" "), "error");
+        // Hide bottom summary banner since each invalid field shows its own inline error
+        statusEl.classList.remove("is-error", "is-success", "is-sending");
+        statusEl.style.display = "none";
+        statusEl.textContent = "";
         if (result.firstInvalid && typeof result.firstInvalid.focus === "function") {
           result.firstInvalid.focus();
         }
