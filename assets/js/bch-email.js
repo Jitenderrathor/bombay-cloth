@@ -421,11 +421,23 @@
       e.preventDefault();
       if (isSending) return;
 
+      // 1. Validate required form fields first
       var result = validateQueryForm(form);
-      var currentToken = recaptchaToken;
-      var recaptchaErrMsg = "";
+      if (!result.valid) {
+        if (recaptchaUI) {
+          recaptchaUI.setError("");
+        }
+        setStatus(statusEl, "Please fix the following: " + result.errors.join(" "), "error");
+        if (result.firstInvalid && typeof result.firstInvalid.focus === "function") {
+          result.firstInvalid.focus();
+        }
+        return;
+      }
 
+      // 2. Only check reCAPTCHA after all form fields are valid
+      var currentToken = recaptchaToken;
       if (recaptchaSlot && window.BCH_RECAPTCHA_SITE_KEY) {
+        var recaptchaErrMsg = "";
         if (recaptchaState.failed) {
           recaptchaErrMsg = "Could not load reCAPTCHA. Please refresh the page or call +91-9999427787.";
         } else if (recaptchaWidgetId === null || typeof window.grecaptcha === "undefined") {
@@ -444,23 +456,14 @@
         if (recaptchaUI) {
           recaptchaUI.setError(recaptchaErrMsg);
         }
-      }
 
-      if (!result.valid || recaptchaErrMsg) {
-        var allErrors = result.errors.slice();
         if (recaptchaErrMsg) {
-          allErrors.push(recaptchaErrMsg);
+          setStatus(statusEl, recaptchaErrMsg, "error");
+          if (recaptchaSlot && typeof recaptchaSlot.scrollIntoView === "function") {
+            recaptchaSlot.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+          return;
         }
-        var bannerMsg = !result.valid
-          ? "Please fix the following: " + allErrors.join(" ")
-          : recaptchaErrMsg;
-        setStatus(statusEl, bannerMsg, "error");
-        if (result.firstInvalid && typeof result.firstInvalid.focus === "function") {
-          result.firstInvalid.focus();
-        } else if (recaptchaErrMsg && recaptchaSlot && typeof recaptchaSlot.scrollIntoView === "function") {
-          recaptchaSlot.scrollIntoView({ behavior: "smooth", block: "center" });
-        }
-        return;
       }
 
       var cfg = window.BCH_EMAILJS_CONFIG;
