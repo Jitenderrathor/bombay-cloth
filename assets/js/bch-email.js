@@ -15,7 +15,7 @@
    * NOTE: Never place the reCAPTCHA secret key in client-side code.
    * Configure the secret key in your EmailJS dashboard for server-side verification.
    */
-  window.BCH_RECAPTCHA_SITE_KEY = "6Le5FVQuAAAAAFo4Lsjr5IpXLqNnr_CRYnqxkL1n";
+  window.BCH_RECAPTCHA_SITE_KEY = "6Le5FVQuAAAAAFo4Lsjr5lpXLqNnr_CRYnqxkL1n";
 
   var recaptchaState = {
     loading: false,
