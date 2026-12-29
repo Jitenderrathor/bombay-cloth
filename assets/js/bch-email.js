@@ -349,6 +349,27 @@
     var recaptchaToken = "";
     var recaptchaUI = null;
 
+    // Inject hidden honeypot field to trap automated spam bots
+    var honeypotInput = form.querySelector('input[name="website"]');
+    if (!honeypotInput) {
+      var hpWrap = document.createElement("div");
+      hpWrap.className = "bch-hp-field";
+      hpWrap.setAttribute("aria-hidden", "true");
+
+      var hpLabel = document.createElement("label");
+      hpLabel.textContent = "Leave this field blank";
+
+      honeypotInput = document.createElement("input");
+      honeypotInput.type = "text";
+      honeypotInput.name = "website";
+      honeypotInput.tabIndex = -1;
+      honeypotInput.setAttribute("autocomplete", "off");
+
+      hpWrap.appendChild(hpLabel);
+      hpWrap.appendChild(honeypotInput);
+      form.appendChild(hpWrap);
+    }
+
     if (recaptchaSlot && window.BCH_RECAPTCHA_SITE_KEY) {
       initRecaptchaChallengeHandler();
       recaptchaUI = buildResponsiveRecaptcha(recaptchaSlot);
@@ -420,6 +441,21 @@
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       if (isSending) return;
+
+      // 0. Honeypot check: silently drop automated spam submissions without calling EmailJS
+      if (honeypotInput && honeypotInput.value.trim() !== "") {
+        setStatus(statusEl, "Thank you! Your enquiry has been sent to Bombay Cloth House.", "success");
+        form.reset();
+        form.querySelectorAll(".is-valid, .is-invalid").forEach(function (el) {
+          el.classList.remove("is-valid", "is-invalid");
+        });
+        form.querySelectorAll(".bch-field-error").forEach(function (el) {
+          el.textContent = "";
+          el.classList.remove("is-visible");
+        });
+        resetRecaptcha();
+        return;
+      }
 
       // 1. Validate required form fields first
       var result = validateQueryForm(form);
