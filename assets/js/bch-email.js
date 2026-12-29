@@ -10,6 +10,200 @@
     TEMPLATE_ID: "template_wvqheea"
   };
 
+  /**
+   * Google reCAPTCHA v2 ("I'm not a robot") public site key.
+   * NOTE: Never place the reCAPTCHA secret key in client-side code.
+   * Configure the secret key in your EmailJS dashboard for server-side verification.
+   */
+  window.BCH_RECAPTCHA_SITE_KEY = "6LcGEVQuAAAAABEgoHt1a-KcU5BIwrIBhQu6bluX";
+
+  var recaptchaState = {
+    loading: false,
+    loaded: false,
+    failed: false,
+    queue: [],
+    challengeHandlerInitialized: false
+  };
+
+  function flushRecaptchaQueue() {
+    var callbacks = recaptchaState.queue.slice();
+    recaptchaState.queue = [];
+    callbacks.forEach(function (fn) {
+      try {
+        fn();
+      } catch (err) {
+        console.error("reCAPTCHA init callback error:", err);
+      }
+    });
+  }
+
+  function loadRecaptchaScript(onReady) {
+    if (typeof onReady === "function") {
+      if (recaptchaState.loaded && typeof window.grecaptcha !== "undefined" && typeof window.grecaptcha.render === "function") {
+        onReady();
+        return;
+      }
+      recaptchaState.queue.push(onReady);
+    }
+
+    if (recaptchaState.loaded || recaptchaState.loading) return;
+
+    if (typeof window.grecaptcha !== "undefined" && typeof window.grecaptcha.render === "function") {
+      recaptchaState.loaded = true;
+      flushRecaptchaQueue();
+      return;
+    }
+
+    recaptchaState.loading = true;
+    window.__bchOnRecaptchaLoad = function () {
+      recaptchaState.loading = false;
+      recaptchaState.loaded = true;
+      recaptchaState.failed = false;
+      flushRecaptchaQueue();
+    };
+
+    var script = document.createElement("script");
+    script.src = "https://www.google.com/recaptcha/api.js?onload=__bchOnRecaptchaLoad&render=explicit";
+    script.async = true;
+    script.defer = true;
+    script.onerror = function () {
+      recaptchaState.loading = false;
+      recaptchaState.failed = true;
+      flushRecaptchaQueue();
+    };
+    document.head.appendChild(script);
+  }
+
+  /**
+   * Centers and scales Google's injected reCAPTCHA v2 challenge popup on mobile
+   * or narrow/short viewports so tiles and the VERIFY button never overflow offscreen.
+   */
+  function initRecaptchaChallengeHandler() {
+    if (recaptchaState.challengeHandlerInitialized) return;
+    if (typeof window === "undefined" || typeof document === "undefined") return;
+    recaptchaState.challengeHandlerInitialized = true;
+
+    function adjustPopups() {
+      var iframes = document.querySelectorAll(
+        'iframe[src*="recaptcha/api2/bframe"], iframe[title*="recaptcha challenge"]'
+      );
+
+      iframes.forEach(function (iframe) {
+        var container = iframe.parentElement;
+        while (container && container.parentElement && container.parentElement !== document.body) {
+          if (container.style && container.style.zIndex === "2000000000") {
+            break;
+          }
+          container = container.parentElement;
+        }
+
+        if (!container || container === document.body) {
+          container = (iframe.closest && iframe.closest('div[style*="2000000000"]')) || iframe.parentElement;
+        }
+        if (!container || !container.style) return;
+
+        var vw = window.innerWidth;
+        var vh = window.innerHeight;
+        var rect = container.getBoundingClientRect();
+        var isSmallScreen = vw < 440 || vh < 600;
+        var isOverflowing = rect.right > vw || rect.left < 0;
+
+        if (isSmallScreen || isOverflowing) {
+          var padding = 16;
+          var scaleW = (vw - padding) / 400;
+          var scaleH = (vh - padding) / 580;
+          var scale = Math.min(1, Math.max(0.6, Math.min(scaleW, scaleH)));
+
+          container.style.setProperty("position", "fixed", "important");
+          container.style.setProperty("top", "50%", "important");
+          container.style.setProperty("left", "50%", "important");
+          container.style.setProperty("transform", "translate(-50%, -50%) scale(" + scale.toFixed(3) + ")", "important");
+          container.style.setProperty("-webkit-transform", "translate(-50%, -50%) scale(" + scale.toFixed(3) + ")", "important");
+          container.style.setProperty("transform-origin", "center center", "important");
+          container.style.setProperty("-webkit-transform-origin", "center center", "important");
+          container.style.setProperty("max-width", "100vw", "important");
+          container.style.setProperty("box-sizing", "border-box", "important");
+
+          var arrows = container.querySelectorAll(".g-recaptcha-bubble-arrow");
+          arrows.forEach(function (arrow) {
+            arrow.style.setProperty("display", "none", "important");
+          });
+        }
+      });
+    }
+
+    adjustPopups();
+
+    if (typeof MutationObserver !== "undefined" && document.body) {
+      var observer = new MutationObserver(adjustPopups);
+      observer.observe(document.body, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ["style", "class"]
+      });
+    }
+
+    window.addEventListener("resize", adjustPopups);
+    window.addEventListener("orientationchange", adjustPopups);
+  }
+
+  /**
+   * Builds a responsive wrapper around a reCAPTCHA v2 checkbox widget (304x78px)
+   * that scales down proportionally when its container is narrower than 304px.
+   */
+  function buildResponsiveRecaptcha(slotEl) {
+    slotEl.innerHTML = "";
+
+    var container = document.createElement("div");
+    container.className = "bch-recaptcha-container";
+
+    var scaler = document.createElement("div");
+    scaler.className = "bch-recaptcha-scaler";
+
+    var inner = document.createElement("div");
+    inner.className = "bch-recaptcha-inner";
+
+    var widgetEl = document.createElement("div");
+    widgetEl.className = "bch-recaptcha-widget";
+
+    inner.appendChild(widgetEl);
+    scaler.appendChild(inner);
+    container.appendChild(scaler);
+    slotEl.appendChild(container);
+
+    function updateScale() {
+      var parentWidth = (container.parentElement && container.parentElement.clientWidth) || container.clientWidth;
+      var scale = 1;
+      if (parentWidth > 0 && parentWidth < 304) {
+        scale = Math.min(1, Math.max(0.65, (parentWidth - 4) / 304));
+        scale = Number(scale.toFixed(3));
+      }
+
+      scaler.style.width = Math.round(304 * scale) + "px";
+      scaler.style.height = Math.round(78 * scale) + "px";
+      inner.style.transform = "scale(" + scale + ")";
+      inner.style.webkitTransform = "scale(" + scale + ")";
+    }
+
+    updateScale();
+
+    if (typeof ResizeObserver !== "undefined") {
+      var targetEl = container.parentElement || container;
+      var ro = new ResizeObserver(updateScale);
+      ro.observe(targetEl);
+    }
+
+    window.addEventListener("resize", updateScale);
+    window.addEventListener("orientationchange", updateScale);
+
+    return {
+      container: container,
+      widgetEl: widgetEl,
+      updateScale: updateScale
+    };
+  }
+
   function isConfigured(cfg) {
     return (
       cfg &&
@@ -111,6 +305,68 @@
     if (!form || !statusEl) return;
 
     var isSending = false;
+    var recaptchaSlot = form.querySelector("[data-bch-recaptcha]");
+    var recaptchaWidgetId = null;
+    var recaptchaToken = "";
+    var recaptchaUI = null;
+
+    if (recaptchaSlot && window.BCH_RECAPTCHA_SITE_KEY) {
+      initRecaptchaChallengeHandler();
+      recaptchaUI = buildResponsiveRecaptcha(recaptchaSlot);
+
+      var modalEl = form.closest && form.closest(".modal");
+      if (modalEl) {
+        modalEl.addEventListener("shown.bs.modal", function () {
+          if (recaptchaUI && typeof recaptchaUI.updateScale === "function") {
+            recaptchaUI.updateScale();
+          }
+        });
+      }
+
+      loadRecaptchaScript(function () {
+        if (recaptchaWidgetId !== null) return;
+        if (typeof window.grecaptcha === "undefined" || typeof window.grecaptcha.render !== "function") {
+          return;
+        }
+        try {
+          recaptchaWidgetId = window.grecaptcha.render(recaptchaUI.widgetEl, {
+            sitekey: window.BCH_RECAPTCHA_SITE_KEY,
+            theme: "light",
+            callback: function (token) {
+              recaptchaToken = token || "";
+              recaptchaUI.container.classList.remove("is-invalid");
+            },
+            "expired-callback": function () {
+              recaptchaToken = "";
+            },
+            "error-callback": function () {
+              recaptchaToken = "";
+            }
+          });
+          recaptchaUI.updateScale();
+        } catch (err) {
+          console.error("reCAPTCHA render error:", err);
+        }
+      });
+    }
+
+    function resetRecaptcha() {
+      recaptchaToken = "";
+      if (recaptchaUI) {
+        recaptchaUI.container.classList.remove("is-invalid");
+      }
+      if (
+        recaptchaWidgetId !== null &&
+        typeof window.grecaptcha !== "undefined" &&
+        typeof window.grecaptcha.reset === "function"
+      ) {
+        try {
+          window.grecaptcha.reset(recaptchaWidgetId);
+        } catch (err) {
+          console.error("reCAPTCHA reset error:", err);
+        }
+      }
+    }
 
     // Clear invalid highlight immediately when user corrects a field
     ["input", "change"].forEach(function (evt) {
@@ -132,6 +388,38 @@
           result.firstInvalid.focus();
         }
         return;
+      }
+
+      var currentToken = recaptchaToken;
+      if (recaptchaSlot && window.BCH_RECAPTCHA_SITE_KEY) {
+        if (recaptchaState.failed) {
+          setStatus(
+            statusEl,
+            "Could not load reCAPTCHA. Please refresh the page or call +91-9999427787.",
+            "error"
+          );
+          return;
+        }
+        if (recaptchaWidgetId === null || typeof window.grecaptcha === "undefined") {
+          setStatus(
+            statusEl,
+            "reCAPTCHA is still loading. Please wait a moment and try again.",
+            "error"
+          );
+          return;
+        }
+        try {
+          currentToken = window.grecaptcha.getResponse(recaptchaWidgetId) || recaptchaToken;
+        } catch (err) {
+          currentToken = recaptchaToken;
+        }
+        if (!currentToken) {
+          if (recaptchaUI) {
+            recaptchaUI.container.classList.add("is-invalid");
+          }
+          setStatus(statusEl, "Please verify that you are not a robot.", "error");
+          return;
+        }
       }
 
       var cfg = window.BCH_EMAILJS_CONFIG;
@@ -163,7 +451,8 @@
         phone: (form.elements.phone && form.elements.phone.value.trim()) || "Not provided",
         product: (form.elements.product && form.elements.product.value) || "General Enquiry",
         message: fullMessage,
-        source_page: sourcePage || document.title
+        source_page: sourcePage || document.title,
+        "g-recaptcha-response": currentToken
       };
 
       emailjs.init({ publicKey: cfg.PUBLIC_KEY });
@@ -175,10 +464,12 @@
           form.querySelectorAll(".is-valid, .is-invalid").forEach(function (el) {
             el.classList.remove("is-valid", "is-invalid");
           });
+          resetRecaptcha();
         })
         .catch(function (err) {
           console.error("EmailJS error:", err);
           setStatus(statusEl, "Could not send your enquiry right now. Please try again or call +91-9999427787.", "error");
+          resetRecaptcha();
         })
         .finally(function () {
           isSending = false;
