@@ -167,10 +167,28 @@
     var widgetEl = document.createElement("div");
     widgetEl.className = "bch-recaptcha-widget";
 
+    var errorEl = document.createElement("div");
+    errorEl.className = "bch-recaptcha-error";
+    errorEl.setAttribute("role", "alert");
+    errorEl.setAttribute("aria-live", "polite");
+
     inner.appendChild(widgetEl);
     scaler.appendChild(inner);
     container.appendChild(scaler);
     slotEl.appendChild(container);
+    slotEl.appendChild(errorEl);
+
+    function setError(msg) {
+      if (msg) {
+        container.classList.add("is-invalid");
+        errorEl.textContent = msg;
+        errorEl.classList.add("is-visible");
+      } else {
+        container.classList.remove("is-invalid");
+        errorEl.textContent = "";
+        errorEl.classList.remove("is-visible");
+      }
+    }
 
     function updateScale() {
       var parentWidth = (container.parentElement && container.parentElement.clientWidth) || container.clientWidth;
@@ -200,6 +218,8 @@
     return {
       container: container,
       widgetEl: widgetEl,
+      errorEl: errorEl,
+      setError: setError,
       updateScale: updateScale
     };
   }
@@ -334,7 +354,7 @@
             theme: "light",
             callback: function (token) {
               recaptchaToken = token || "";
-              recaptchaUI.container.classList.remove("is-invalid");
+              recaptchaUI.setError("");
             },
             "expired-callback": function () {
               recaptchaToken = "";
@@ -353,7 +373,7 @@
     function resetRecaptcha() {
       recaptchaToken = "";
       if (recaptchaUI) {
-        recaptchaUI.container.classList.remove("is-invalid");
+        recaptchaUI.setError("");
       }
       if (
         recaptchaWidgetId !== null &&
@@ -393,19 +413,15 @@
       var currentToken = recaptchaToken;
       if (recaptchaSlot && window.BCH_RECAPTCHA_SITE_KEY) {
         if (recaptchaState.failed) {
-          setStatus(
-            statusEl,
-            "Could not load reCAPTCHA. Please refresh the page or call +91-9999427787.",
-            "error"
-          );
+          var failMsg = "Could not load reCAPTCHA. Please refresh the page or call +91-9999427787.";
+          if (recaptchaUI) recaptchaUI.setError(failMsg);
+          setStatus(statusEl, failMsg, "error");
           return;
         }
         if (recaptchaWidgetId === null || typeof window.grecaptcha === "undefined") {
-          setStatus(
-            statusEl,
-            "reCAPTCHA is still loading. Please wait a moment and try again.",
-            "error"
-          );
+          var loadingMsg = "reCAPTCHA is still loading. Please wait a moment and try again.";
+          if (recaptchaUI) recaptchaUI.setError(loadingMsg);
+          setStatus(statusEl, loadingMsg, "error");
           return;
         }
         try {
@@ -414,12 +430,17 @@
           currentToken = recaptchaToken;
         }
         if (!currentToken) {
+          var verifyMsg = 'Please check "I\'m not a robot" to verify before submitting.';
           if (recaptchaUI) {
-            recaptchaUI.container.classList.add("is-invalid");
+            recaptchaUI.setError(verifyMsg);
+            if (typeof recaptchaSlot.scrollIntoView === "function") {
+              recaptchaSlot.scrollIntoView({ behavior: "smooth", block: "center" });
+            }
           }
-          setStatus(statusEl, "Please verify that you are not a robot.", "error");
+          setStatus(statusEl, verifyMsg, "error");
           return;
         }
+        if (recaptchaUI) recaptchaUI.setError("");
       }
 
       var cfg = window.BCH_EMAILJS_CONFIG;

@@ -6280,6 +6280,19 @@ body {
   box-shadow: 0 0 0 2px rgba(180, 35, 24, 0.45);
 }
 
+.bch-recaptcha-error {
+  display: none;
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #b42318;
+}
+
+.bch-recaptcha-error.is-visible {
+  display: block;
+}
+
 .bch-recaptcha-inner {
   width: 304px;
   height: 78px;
