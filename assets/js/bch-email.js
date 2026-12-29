@@ -458,7 +458,10 @@
         }
 
         if (recaptchaErrMsg) {
-          setStatus(statusEl, recaptchaErrMsg, "error");
+          // Hide the bottom status banner so the message only appears once below the reCAPTCHA box
+          statusEl.classList.remove("is-error", "is-success", "is-sending");
+          statusEl.style.display = "none";
+          statusEl.textContent = "";
           if (recaptchaSlot && typeof recaptchaSlot.scrollIntoView === "function") {
             recaptchaSlot.scrollIntoView({ behavior: "smooth", block: "center" });
           }
